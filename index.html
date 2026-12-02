@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<!-- Планер задач · сборка 25 -->
+<!-- Планер задач · сборка 26 -->
 <html lang="ru">
 <head>
 <script>
 /* Самообновление. Номер сборки ОДИН и тот же здесь и в version.json — при каждом релизе поднимай оба.
    Если на сайте сборка новее, страница перезагружается с ?v=N и обходит кэш Telegram.
    Проверка идёт при запуске и каждый раз, когда мини-апп снова открывают из свёрнутого состояния. */
-window.APP_BUILD=25;
+window.APP_BUILD=26;
 (function(){
   function check(){ try{
     fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -21,6 +21,7 @@ window.APP_BUILD=25;
   document.addEventListener("DOMContentLoaded",function(){
     var el=document.getElementById("verN"); if(el) el.textContent=window.APP_BUILD;
   });
+
 })();
 </script>
 
@@ -629,6 +630,45 @@ button:active{transform:scale(.97)}
 @media(max-width:650px){.bday-grid{grid-template-columns:minmax(0,1fr)}.profile-card{grid-template-columns:auto minmax(0,1fr)}.reward-list{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.bday-cake,.birthday-modal-cake,.birthday-modal-card,.birthday-mode .top::after{animation:none!important}}
 
+
+/* ---------- Build 26: refined themes, notifications, chains and date locks ---------- */
+.plr-muted{font-size:.77rem;line-height:1.45;color:var(--muted)}
+.plr-wrap{display:flex;gap:6px;flex-wrap:wrap}
+.plr-wrap button{white-space:nowrap}
+.plr-notice-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,.7fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
+.plr-notice-row:last-child{border-bottom:0}
+.plr-notice-row b{font-size:.84rem;display:block}.plr-notice-row small{display:block;color:var(--muted);font-size:.72rem;margin-top:2px}
+.plr-notice-row select{width:100%;max-width:210px;justify-self:end}
+.plr-reminder-form{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(100px,.7fr) minmax(100px,.7fr) auto;gap:7px;align-items:center}
+.plr-reminder-list{display:grid;gap:7px;margin-top:10px}.plr-reminder{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:1px solid var(--border);border-radius:11px;background:var(--soft)}.plr-reminder b{font-size:.82rem}.plr-reminder small{display:block;color:var(--muted);font-size:.7rem}.plr-reminder button{flex:none}
+.plr-weekly-quote{position:relative;overflow:hidden;padding:15px 18px;margin:0 0 14px;background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 10%,var(--surface)),var(--surface) 68%);border:1px solid color-mix(in srgb,var(--accent) 18%,var(--border))}
+.plr-weekly-quote:after{content:'“';position:absolute;right:13px;top:-25px;font:900 100px/1 Georgia,serif;color:color-mix(in srgb,var(--accent) 12%,transparent)}
+.plr-weekly-quote .plr-quote-label{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:800}.plr-weekly-quote blockquote{margin:5px 0 0;font-size:1rem;font-weight:750;letter-spacing:-.02em;max-width:85%}.plr-weekly-quote small{color:var(--muted);font-size:.7rem}
+.plr-advisor{background:linear-gradient(135deg,color-mix(in srgb,#76a9d8 10%,var(--surface)),var(--surface));border:1px solid color-mix(in srgb,#76a9d8 25%,var(--border))}.plr-advisor h3{margin:0 0 5px;font-size:.95rem}.plr-advisor p{margin:0;font-size:.82rem;line-height:1.5;color:var(--muted)}
+.plr-desc{margin:9px 0;padding:9px 10px;border:1px solid var(--border);border-radius:11px;background:var(--soft)}.plr-desc summary{cursor:pointer;font-size:.78rem;font-weight:750}.plr-desc textarea{display:block;width:100%;min-height:64px;margin-top:9px;padding:8px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);font:inherit;font-size:.78rem;resize:vertical}.plr-desc .link{margin-top:6px}
+.plr-chain-builder{margin-top:12px;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--soft)}.plr-chain-builder summary{cursor:pointer;font-weight:750;font-size:.82rem}.plr-chain-form{display:grid;gap:9px;margin:10px 0}.plr-chain-form label{display:grid;gap:5px;font-size:.75rem;font-weight:700;color:var(--muted)}.plr-chain-form textarea{resize:vertical}.plr-chain-active{display:grid;gap:8px}.plr-chain-card{padding:13px;border:1px solid color-mix(in srgb,var(--accent) 26%,var(--border));border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 8%,var(--surface)),var(--surface))}.plr-chain-card h3{margin:0;font-size:.92rem}.plr-chain-step{margin:8px 0;font-weight:800;font-size:1rem}.plr-chain-card small{color:var(--muted)}.plr-chain-manage{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);font-size:.78rem}
+.plr-locked-day{opacity:.34!important;filter:grayscale(.4);cursor:not-allowed!important;box-shadow:none!important}.day:disabled{cursor:not-allowed}
+.plr-hardday{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid color-mix(in srgb,#d28d55 32%,var(--border));border-radius:13px;background:color-mix(in srgb,#d28d55 8%,var(--surface));margin-top:12px}.plr-hardday select{max-width:100%;margin-top:7px}
+.plr-plan-row{display:grid;grid-template-columns:minmax(110px,1fr) minmax(90px,1.2fr) 64px;gap:9px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:.78rem}.plr-plan-row:last-child{border-bottom:0}.plr-plan-track{height:8px;background:var(--soft);border-radius:99px;overflow:hidden}.plr-plan-track i{height:100%;display:block;border-radius:inherit;background:linear-gradient(90deg,var(--accent),var(--ok));box-shadow:0 0 10px color-mix(in srgb,var(--accent) 30%,transparent)}
+.plr-soft-return{padding:13px;border-radius:14px;border:1px solid color-mix(in srgb,#72a68c 36%,var(--border));background:linear-gradient(130deg,color-mix(in srgb,#72a68c 11%,var(--surface)),var(--surface))}.plr-soft-return b{display:block;margin-bottom:4px}
+.plr-flash{animation:plr-flash .75s ease-out}.plr-number-pop{animation:plr-number-pop .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes plr-flash{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 0%,transparent)}35%{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 17%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes plr-number-pop{0%{opacity:.65;transform:translateY(4px) scale(.98)}65%{opacity:1;transform:translateY(-1px) scale(1.025)}100%{transform:none}}
+.card h2,.dec-section-head h2{position:relative}.card h2:after{content:'';display:block;width:clamp(22px,6vw,42px);height:2px;margin-top:5px;border-radius:4px;background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 0%,transparent));opacity:.5;transform-origin:left;transition:width .35s ease,opacity .35s ease}.card:hover h2:after{width:58px;opacity:.85}
+.bar>div,.dec-ring,.dec-meter i{filter:drop-shadow(0 0 4px color-mix(in srgb,var(--accent) 24%,transparent))}
+button,.card,.dec-panel,.dec-challenge,.stat{transition:background-color .22s,border-color .22s,box-shadow .25s,transform .22s}
+body[data-visual-theme="premium"]{--p-shadow:0 14px 34px rgba(28,38,57,.09)}body[data-visual-theme="premium"] .card,body[data-visual-theme="premium"] .dec-panel{border:1px solid color-mix(in srgb,var(--text) 9%,var(--border));border-radius:19px;box-shadow:0 12px 30px rgba(25,35,55,.075)}body[data-visual-theme="premium"] h1,body[data-visual-theme="premium"] h2{letter-spacing:-.04em}
+body[data-visual-theme="ambient"] .card:hover,body[data-visual-theme="ambient"] .dec-panel:hover{box-shadow:0 10px 32px color-mix(in srgb,var(--accent) 13%,transparent),0 0 0 1px color-mix(in srgb,var(--accent) 13%,var(--border))}body[data-visual-theme="ambient"] .tab.on{filter:drop-shadow(0 4px 10px color-mix(in srgb,var(--accent) 35%,transparent))}
+body[data-visual-theme="layered"] .card,body[data-visual-theme="layered"] .dec-panel{box-shadow:0 2px 3px rgba(15,25,40,.04),0 9px 18px rgba(15,25,40,.055),0 22px 40px rgba(15,25,40,.045)}body[data-visual-theme="layered"] .stat{box-shadow:0 5px 15px rgba(15,25,40,.06)}
+body[data-visual-theme="neon"] .card,body[data-visual-theme="neon"] .dec-panel{border:1px solid color-mix(in srgb,var(--accent) 25%,var(--border));box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 7%,transparent),0 8px 26px rgba(20,35,65,.06)}body[data-visual-theme="neon"] .tab.on{box-shadow:0 0 14px color-mix(in srgb,var(--accent) 30%,transparent)}
+body[data-card-style="soft"] .card,body[data-card-style="soft"] .dec-panel{border:0;border-radius:24px;box-shadow:0 12px 28px rgba(35,50,80,.075)}
+body[data-card-style="outline"] .card,body[data-card-style="outline"] .dec-panel{border:1px solid color-mix(in srgb,var(--accent) 34%,var(--border));box-shadow:inset 0 1px rgba(255,255,255,.25)}
+body[data-card-style="luxe"] .card,body[data-card-style="luxe"] .dec-panel{border:1px solid color-mix(in srgb,#c3a36a 36%,var(--border));box-shadow:0 14px 32px rgba(31,35,48,.09),inset 0 1px rgba(255,255,255,.55)}
+body[data-card-style="prism"] .card,body[data-card-style="prism"] .dec-panel{border:1px solid color-mix(in srgb,var(--accent) 32%,var(--border));box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 9%,transparent),0 12px 30px color-mix(in srgb,var(--accent) 11%,transparent)}
+#plrQuickBtn{position:fixed;right:18px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:111;width:48px;height:48px;border:0;border-radius:16px;background:linear-gradient(145deg,var(--accent),color-mix(in srgb,var(--accent) 68%,#9c67d9));color:#fff;font-size:1.2rem;font-weight:900;box-shadow:0 9px 24px color-mix(in srgb,var(--accent) 26%,transparent);cursor:pointer}#plrQuickPanel{position:fixed;right:18px;bottom:calc(135px + env(safe-area-inset-bottom,0px));z-index:112;width:min(250px,calc(100vw - 30px));padding:9px;border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:0 18px 48px rgba(10,20,35,.23);display:grid;gap:5px}#plrQuickPanel[hidden]{display:none}#plrQuickPanel button{text-align:left;padding:9px 10px;border:0;border-radius:10px;background:var(--soft);color:var(--text);font:inherit;font-size:.82rem;font-weight:700}
+@media(max-width:650px){.plr-reminder-form{grid-template-columns:minmax(0,1fr) minmax(90px,.55fr)}.plr-reminder-form select,.plr-reminder-form button{grid-row:auto}.plr-notice-row{grid-template-columns:minmax(0,1fr) minmax(120px,.7fr)}.plr-plan-row{grid-template-columns:minmax(88px,1fr) minmax(72px,1fr) 52px;font-size:.7rem}#plrQuickBtn{right:12px;bottom:calc(70px + env(safe-area-inset-bottom,0px))}#plrQuickPanel{right:12px;bottom:calc(126px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){.plr-flash,.plr-number-pop{animation:none!important}body[data-visual-theme] .card,body[data-card-style] .card{transition:none!important}}
+
 </style>
 
 <style id="build25-premium">
@@ -793,6 +833,7 @@ body.dec-winter .tabs{border-color:rgba(117,166,208,.22)}
       </div>
     </section>
     <div class="searchbar"><input class="fld" id="q" type="search" placeholder="Поиск по задачам во всех днях" aria-label="Поиск по задачам" autocomplete="off"></div>
+    <section class="card plr-weekly-quote" id="plrWeeklyQuote" aria-label="Цитата недели"></section>
     <section class="card" id="results" hidden aria-label="Результаты поиска">
       <div class="head"><h2 id="resTitle"></h2><button class="link" id="resClear">Сбросить поиск</button></div>
       <ul id="resList"></ul>
@@ -921,6 +962,22 @@ body.dec-winter .tabs{border-color:rgba(117,166,208,.22)}
     </div>
     <div class="empty" id="chEmpty">В этом месяце пока нет испытаний.</div>
     <div class="chgrid" id="chList"></div>
+    <section class="card plr-advisor" id="plrChallengeAdvisor" style="margin-top:16px"></section>
+    <section class="card plr-chain-panel" id="plrDailyChains" style="margin-top:16px">
+      <div class="head"><h2>⛓ Ежедневные цепочки</h2><span class="plr-muted">Следующий шаг откроется после текущего</span></div>
+      <div id="plrChainActive"></div>
+      <details class="plr-chain-builder"><summary>Настроить цепочку заданий</summary>
+        <div class="plr-chain-form">
+          <label>Название цепочки<input class="fld" id="plrChainName" maxlength="60" placeholder="Например, чтение каждый день"></label>
+          <label>Шаги — каждый с новой строки<textarea class="fld" id="plrChainSteps" rows="4" maxlength="1600" placeholder="Прочитать 1 час
+Прочитать ещё 1 час
+Записать короткий вывод"></textarea></label>
+          <button type="button" class="btn" id="plrChainCreate">Создать цепочку</button>
+        </div>
+        <div class="plr-muted">В ежедневном режиме виден только текущий шаг. Остальные не показываются, пока предыдущий не отмечен.</div>
+        <div id="plrChainManage"></div>
+      </details>
+    </section>
   </div>
 
   <!-- ========== DECEMBER EDITION · локальные данные, не отправляются в Telegram CloudStorage ========== -->
@@ -928,7 +985,7 @@ body.dec-winter .tabs{border-color:rgba(117,166,208,.22)}
     <section class="dec-hero">
       <span class="dec-kicker">❄ DECEMBER EDITION · 2026</span>
       <h2>Четыре испытания.<br>Один месяц.</h2>
-      <p>Личная панель декабря: отмечай привычки, веди дневник, учитывай время и собирай историю месяца. Данные этого раздела хранятся отдельно на этом устройстве и не занимают место в облаке Telegram.</p>
+      <p>Личная панель декабря: отмечай испытания, фиксируй время и собирай историю месяца. Записи личного дневника остаются вне приложения. Данные этого раздела хранятся отдельно на этом устройстве и не занимают место в облаке Telegram.</p>
       <div class="dec-hero-actions">
         <button class="primary" data-dec-action="export">↓ Скачать копию данных</button>
         <button data-dec-action="archive">Сохранить снимок в архив</button>
@@ -947,12 +1004,14 @@ body.dec-winter .tabs{border-color:rgba(117,166,208,.22)}
       <section class="dec-panel dec-boss" id="decBoss"></section>
       <section class="dec-panel dec-quest" id="decQuest"></section>
     </div>
-    <section class="dec-panel"><div class="dec-section-head"><div><h2>🌙 Вечерний отчёт</h2><div class="dec-muted">Коротко зафиксируй, каким получился день</div></div></div><div id="decReport"></div></section>
-    <section class="dec-panel"><div class="dec-section-head"><div><h2>📓 Мой дневник</h2><div class="dec-muted">Лента записей, настроений и музыкальных заметок</div></div></div><div id="decJournalFeed" class="dec-feed"></div></section>
+    <section class="dec-panel"><div class="dec-section-head"><div><h2>📓 Личный дневник</h2><div class="dec-muted">Текст остаётся в твоём личном дневнике — здесь только отметка о записи</div></div></div><div id="decJournalFeed" class="dec-feed"></div></section>
+    <section class="dec-panel" id="decPlanRealityPanel"><div class="dec-section-head"><div><h2>🎯 План и факт</h2><div class="dec-muted">Как текущий прогресс соотносится с темпом месяца</div></div></div><div id="decPlanReality"></div></section>
+    <section class="dec-panel" id="decAdvisorPanel"><div class="dec-section-head"><div><h2>🧭 Персональная рекомендация</h2><div class="dec-muted">Совет на основе конкретных отметок и темпа испытаний</div></div></div><div id="decAdvisor"></div></section>
+    <section class="dec-panel" id="decSoftReturn" hidden></section>
     <section class="dec-panel"><div class="dec-section-head"><div><h2>📊 Центр активности</h2><div class="dec-muted">Сводка по выбранному месяцу</div></div></div><div id="decActivity"></div></section>
     <section class="dec-panel"><div class="dec-section-head"><div><h2>🏅 Достижения месяца</h2><div class="dec-muted">Отдельная коллекция — без списания и начисления XP</div></div></div><div id="decAchievements" class="dec-achievements"></div></section>
     <section class="dec-panel"><div class="dec-section-head"><div><h2>✨ Зимние артефакты</h2><div class="dec-muted">Открываются за этапы босса и результаты месяца</div></div></div><div id="decArtifacts" class="dec-artifacts"></div></section>
-    <section class="dec-panel dec-wrapped"><div class="dec-section-head"><div><h2>🎁 December Wrapped</h2><div class="dec-muted">Итоги декабря и финальный экзамен месяца</div></div><button class="today-btn" data-dec-action="wrapped">Обновить итоги</button></div><div id="decWrapped"></div><div class="dec-report-grid" id="decFinalExam" style="margin-top:12px"></div><div class="dec-actions"><button class="primary" data-dec-action="save-exam">Сохранить ответы финального экзамена</button><button data-dec-action="print">Сохранить отчёт в PDF</button></div></section>
+    <section class="dec-panel dec-wrapped"><div class="dec-section-head"><div><h2>🎁 December Wrapped</h2><div class="dec-muted">Итоги декабря и финальный экзамен месяца</div></div><button class="today-btn" data-dec-action="wrapped">Обновить итоги</button></div><div id="decWrapped"></div><div class="dec-report-grid" id="decFinalExam" style="margin-top:12px"></div><div class="dec-actions"><button class="primary" data-dec-action="save-exam">Сохранить отметки итогового обзора</button><button data-dec-action="print">Сохранить отчёт в PDF</button></div></section>
     <section class="dec-panel"><div class="dec-section-head"><div><h2>🗄 Архив испытаний</h2><div class="dec-muted">Снимки добавляются в архив, исходные записи не удаляются</div></div></div><div id="decArchive"></div></section>
     <div class="dec-local-note"><span>🔒</span><span><b>Локальное хранилище.</b> Декабрьские записи, дневник, таймеры и архив не отправляются в Telegram CloudStorage. Они не увеличивают число облачных ключей и не меняют старые данные. Чтобы перенести их на другое устройство или сохранить отдельно, скачивай локальную копию этой панели.</span></div>
     <input type="file" id="decImportFile" accept=".json,application/json" hidden>
@@ -1006,6 +1065,8 @@ body.dec-winter .tabs{border-color:rgba(117,166,208,.22)}
       <section class="card" id="uxSettings">
         <h2>Персонализация Planer</h2>
         <div class="srow"><b>Стиль интерфейса</b><div class="seg" id="uiStyleSeg"><button data-ui-style="standard">Обычный</button><button data-ui-style="glass">Стекло</button></div></div>
+        <div class="srow"><b>Визуальная тема</b><div class="seg plr-wrap" id="visualThemeSeg"><button data-visual-theme="current">Текущая</button><button data-visual-theme="premium">Premium</button><button data-visual-theme="ambient">Ambient Glow</button><button data-visual-theme="layered">Layered</button><button data-visual-theme="neon">Neon Minimal</button></div><div class="plr-muted">Новые темы меняют оформление, не затрагивая данные и привычный режим.</div></div>
+        <div class="srow"><b>Стиль карточек</b><div class="seg plr-wrap" id="cardStyleSeg"><button data-card-style="standard">Классика</button><button data-card-style="soft">Мягкие</button><button data-card-style="outline">Контурные · ур. 10</button><button data-card-style="luxe">Luxe · ур. 20</button><button data-card-style="prism">Prism · ур. 35</button></div><div class="plr-muted">Некоторые варианты открываются по мере повышения уровня.</div></div>
         <div class="srow"><b>Расположение главной страницы</b><div class="seg" id="homeLayoutSeg"><button data-home-layout="classic">Классика</button><button data-home-layout="bento">Bento</button></div></div>
         <div class="srow"><b>Плотность интерфейса</b><div class="seg" id="densitySeg"><button data-density="compact">Компактно</button><button data-density="normal">Обычно</button><button data-density="comfortable">Свободно</button></div></div>
         <div class="srow"><b>Свой акцентный цвет</b><input type="color" id="customAccent" aria-label="Свой акцентный цвет" value="#3558c8" style="width:54px;height:38px;padding:2px;border:1px solid var(--border);border-radius:9px;background:var(--surface)"> <button class="link" id="resetCustomAccent">Сбросить цвет</button></div>
@@ -1023,6 +1084,17 @@ body.dec-winter .tabs{border-color:rgba(117,166,208,.22)}
         <label class="chk" style="margin-top:10px"><input type="checkbox" id="setSeason"> Сезонные эффекты (листья, снег, цветы)</label>
         <div class="srow" style="margin:12px 0 0"><b>Стиль конфетти</b><div class="seg" id="cfSeg"><button data-cf="classic">Классика</button><button data-cf="emoji">Эмодзи</button><button data-cf="hearts">Сердца</button><button data-cf="stars">Звёзды</button></div></div>
         <label class="chk" style="margin-top:10px"><input type="checkbox" id="setSnd"> Мягкие звуки при отметках</label>
+      </section>
+      <section class="card" id="plrNotificationSettings">
+        <h2>Уведомления и советы</h2>
+        <p class="muted">Все уведомления показываются внутри Planer. Частоту каждого типа можно настроить отдельно. Настройки хранятся локально и не добавляют записи в Telegram CloudStorage.</p>
+        <div id="plrNoticePrefs"></div>
+      </section>
+      <section class="card" id="plrReminderSettings">
+        <h2>Личные напоминания</h2>
+        <p class="muted">Напоминания срабатывают, пока Planer открыт. В фоне закрытого приложения локальный таймер работать не может.</p>
+        <div class="plr-reminder-form"><input class="fld" id="plrReminderText" maxlength="100" placeholder="О чём напомнить?"/><input class="fld" id="plrReminderTime" type="time" aria-label="Время напоминания"/><select class="fld" id="plrReminderRepeat"><option value="once">Один раз</option><option value="daily">Каждый день</option><option value="weekdays">По будням</option></select><button class="btn" id="plrReminderAdd" type="button">Добавить</button></div>
+        <div id="plrReminderList" class="plr-reminder-list"></div>
       </section>
       <section class="card">
         <h2>Категории</h2>
@@ -1808,6 +1880,21 @@ function curRun(set,endKey,allowSkip){
   while(set[j]&&c<4000){ c++; j=addDays(j,-1); }
   return c;
 }
+function canEditChallengeDay(y,m,d){
+  var today=new Date(), target=new Date(y,m,d), t=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()), q=Date.UTC(target.getFullYear(),target.getMonth(),target.getDate());
+  var diff=Math.round((t-q)/86400000); return diff===0||diff===1;
+}
+function challengeDescriptionSuggestion(name){
+  var n=norm(name);
+  if(/спорт|тренир|зал|заряд|бег|ходьб|фитнес/.test(n)) return 'Цель: поддерживать регулярную физическую активность.\nКак засчитываю: записываю конкретный вид активности и фактическую продолжительность.\nМинимальный вариант: короткая прогулка или лёгкая разминка, если полноценная тренировка сегодня не подходит.';
+  if(/чит|книг|учеб|курс|обуч/.test(n)) return 'Цель: регулярно уделять время чтению или обучению.\nКак засчитываю: учитываю только фактически проведённое за материалом время.\nМинимальный шаг: один короткий учебный блок без параллельной ленты и уведомлений.';
+  if(/музык|песн|альбом/.test(n)) return 'Цель: выделять отдельное время для осознанного прослушивания музыки.\nКак засчитываю: фиксирую фактические минуты прослушивания.\nУсловие: фоновое время, когда музыка не была основным занятием, можно не учитывать.';
+  if(/соцсет|телефон|экран|интернет|порно|недроч|no.?nut/.test(n)) return 'Цель: осознанно управлять цифровыми привычками.\nКак засчитываю: отмечаю результат по заранее выбранному правилу, а не по ощущению.\nПодготовка: заранее определяю, что буду делать в моменты привычного автоматического открытия приложения.';
+  if(/дневник|замет|запис/.test(n)) return 'Цель: регулярно фиксировать мысли и события в личном дневнике.\nКак засчитываю: отмечаю день после того, как запись действительно сделана.\nМинимальный шаг: короткая запись своими словами — объём не важен.';
+  if(/сон|режим|подъём|встав/.test(n)) return 'Цель: выстроить более устойчивый режим сна.\nКак засчитываю: отмечаю соблюдение заранее выбранного времени отхода ко сну или подъёма.\nВажно: выбираю реалистичное окно времени и не пытаюсь резко сдвинуть режим.';
+  if(/вода|пить/.test(n)) return 'Цель: поддерживать регулярное употребление воды в течение дня.\nКак засчитываю: фиксирую фактический объём или число порций.\nОриентир подбираю под свои условия, без принуждения пить сверх потребности.';
+  return 'Цель: '+(String(name||'этот челлендж').trim()||'выполнять выбранную привычку')+'.\nКак засчитываю: заранее определяю одно конкретное действие, после которого ставлю отметку.\nМинимальный вариант: указываю самый небольшой реалистичный шаг для загруженного дня.';
+}
 function fmtN(v){ v=+v||0; if(v>=10000) return Math.round(v/1000)+"к"; if(v>=1000) return (Math.round(v/100)/10)+"к"; return String(Math.round(v*10)/10); }
 function fmtFull(v){ return (Math.round(v*100)/100).toLocaleString("ru-RU"); }
 
@@ -1823,12 +1910,13 @@ function cardHTML(it,ctx){
     +'<button class="del" data-a="del" aria-label="Удалить испытание">×</button></div>'
     +'<div class="chset"><select class="fld" data-f="type" aria-label="Тип"><option value="check"'+(num?"":" selected")+'>Сделал / не сделал</option><option value="num"'+(num?" selected":"")+'>Число за день</option></select>';
   if(num) h+='<input class="g" type="number" min="0" step="any" inputmode="decimal" data-f="goal" value="'+(goal||"")+'" placeholder="Цель на месяц" aria-label="Цель на месяц"><input class="u" type="text" maxlength="14" data-f="unit" value="'+esc(it.unit)+'" placeholder="Единица" aria-label="Единица измерения">';
-  h+='</div><div class="bar"><div style="width:'+Math.min(100,pv)+'%"></div></div><div class="dow">'+ctx.dows+'</div><div class="days">';
+  h+='</div><details class="plr-desc"><summary>Описание и правила челленджа</summary><textarea data-f="description" maxlength="500" placeholder="Опиши, что считается выполнением и какой минимум подходит на сложный день…">'+esc(it.description||'')+'</textarea><button type="button" class="link" data-a="suggest-desc">Предложить описание</button></details><div class="bar"><div style="width:'+Math.min(100,pv)+'%"></div></div><div class="dow">'+ctx.dows+'</div><div class="days">';
   var i;
   for(i=0;i<ctx.off;i++) h+='<button class="day out" tabindex="-1" aria-hidden="true"></button>';
   for(d=1;d<=ctx.count;d++){
     var on=itOn(it,d);
-    h+='<button class="day'+(on?" all":"")+(ctx.isCur&&d===now.getDate()?" today":"")+(num&&d===selDay?" sel":"")+'" data-d="'+d+'" aria-label="'+d+" "+MONTHS_GEN[chM]+(on?", выполнено":", не отмечено")+'">'
+    var canEdit=canEditChallengeDay(chY,chM,d);
+    h+='<button type="button" class="day'+(on?" all":"")+(ctx.isCur&&d===now.getDate()?" today":"")+(num&&d===selDay?" sel":"")+(!canEdit?" plr-locked-day":"")+'" data-d="'+d+'"'+(!canEdit?' disabled title="Можно отмечать только сегодня или вчера"':'')+' aria-label="'+d+" "+MONTHS_GEN[chM]+(on?", выполнено":", не отмечено")+'">'
       +d+(on?"<small>"+(num?fmtN(it.vals[d]):"✓")+"</small>":"")+"</button>";
   }
   h+='</div>';
@@ -1873,6 +1961,7 @@ function updateChallengeCardView(card,it){
 }
 function saveVal(card,it){
   var inp=card.querySelector('[data-f="val"]'), d=selDayOf(it);
+  if(!canEditChallengeDay(chY,chM,d)){ toast10("Отметить можно только за сегодня или вчера."); return; }
   var v=parseFloat(String(inp.value).replace(",","."));
   var before=bestRun(chainSet(it));
   if(!(v>0)) delete it.vals[d]; else it.vals[d]=Math.round(v*100)/100;
@@ -1886,7 +1975,8 @@ $("chList").addEventListener("click",function(e){
   var act=e.target.closest("[data-a]");
   if(act){
     var a=act.dataset.a;
-    if(a==="del"){
+    if(a==="suggest-desc"){ var ta=card.querySelector('[data-f="description"]'); if(ta){ta.value=challengeDescriptionSuggestion(it.name); it.description=ta.value; save(); ta.focus(); toast10("Подготовил черновик описания — можешь отредактировать его.");} }
+    else if(a==="del"){
       if(confirm("Удалить испытание «"+(it.name||"без названия")+"» вместе с отметками?")){
         chStore[mKey(chY,chM)].items=chItems(chY,chM).filter(function(x){return x.id!==it.id;}); save(); renderCh();
       }
@@ -1897,6 +1987,7 @@ $("chList").addEventListener("click",function(e){
   }
   var b=e.target.closest("[data-d]"); if(!b) return;
   var d=+b.dataset.d;
+  if(!canEditChallengeDay(chY,chM,d)){ toast10("Отметить можно только за сегодня или вчера."); return; }
   if(it.type==="num"){
     chSel[it.id]=d; haptic("select");
     card.querySelectorAll(".day[data-d]").forEach(function(x){x.classList.toggle("sel",+x.dataset.d===d);});
@@ -1918,6 +2009,7 @@ $("chList").addEventListener("change",function(e){
   var f=e.target.dataset.f; if(!f||f==="val") return;
   var card=e.target.closest(".chc"), it=card&&chFind(card.dataset.id); if(!it) return;
   if(f==="name") it.name=e.target.value.slice(0,80);
+  else if(f==="description") it.description=e.target.value.slice(0,500);
   else if(f==="type"){it.type=e.target.value==="num"?"num":"check";save();renderCh();return;}
   else if(f==="goal") it.goal=Math.max(0,parseFloat(String(e.target.value).replace(",","."))||0);
   else if(f==="unit") it.unit=e.target.value.slice(0,14);
@@ -1929,7 +2021,7 @@ $("chList").addEventListener("keydown",function(e){
   }
 });
 $("chAdd").addEventListener("click",function(){
-  var it={id:uid(),name:"",type:"check",goal:0,unit:"",done:{},vals:{}};
+  var it={id:uid(),name:"",description:"",type:"check",goal:0,unit:"",done:{},vals:{}};
   chItems(chY,chM,true).push(it); save(); chFocus={id:it.id,f:"name"}; renderCh();
 });
 $("chCopy").addEventListener("click",function(){
@@ -1940,7 +2032,7 @@ $("chCopy").addEventListener("click",function(){
   var added=0;
   prev.forEach(function(x){
     if(have[norm(x.name)]) return;
-    cur.push({id:uid(),name:x.name,type:x.type,goal:x.goal,unit:x.unit,done:{},vals:{}}); added++;
+    cur.push({id:uid(),name:x.name,description:x.description||"",type:x.type,goal:x.goal,unit:x.unit,done:{},vals:{}}); added++;
   });
   if(!added) alert("Все испытания прошлого месяца уже добавлены.");
   save(); renderCh();
@@ -2183,11 +2275,11 @@ $("planerNewsBtn").addEventListener("click",function(){ news.hidden=false; });
 news.addEventListener("click",function(e){ if(e.target===news||e.target.closest(".news-close")) news.hidden=true; });
 document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!news.hidden) news.hidden=true; });
 
-/* Ненавязчивая пасхалка: семь нажатий на заголовок Planer. */
+/* Ненавязчивая пасхалка: семь нажатий на заголовок Planer открывают одно послание месяца. */
 var eggClicks=0,eggTimer=0;
 $("hello").addEventListener("click",function(){
   eggClicks++; clearTimeout(eggTimer); eggTimer=setTimeout(function(){ eggClicks=0; },1800);
-  if(eggClicks>=7){ eggClicks=0; try{ toast10("🪄 Секрет найден! Planer всегда на твоей стороне."); if(S.set.fx) burst(36,.55); haptic("success"); }catch(e){} }
+  if(eggClicks>=7){ eggClicks=0; try{ showMonthlySecret(); }catch(e){ try{toast10("🪄 Секрет найден! Planer всегда на твоей стороне.");}catch(_){}} }
 });
 
 /* Месяц календаря мягко уходит и появляется снова. */
@@ -5004,7 +5096,7 @@ var decLocal=decLoadLocal();
 function decMonth(){return decLocal.months[decMonthKey];}
 function decKey(d){return decYear+"-12-"+pad(d);}
 function decDateName(d){return new Date(decYear,11,d).toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});}
-function decDay(d,create){var m=decMonth(),k=decKey(d);if(!m.days[k]&&create!==false)m.days[k]={noPorn:null,coldShower:0,sport:0,sportType:"",sportMinutes:0,journal:"",mood:"",musicDiary:"",musicMinutes:0,socialMinutes:"",report:{good:"",hard:"",next:""},scaleValue:5,secretDone:0,_touched:{}};if(m.days[k]&&!m.days[k]._touched)m.days[k]._touched={};return m.days[k]||null;}
+function decDay(d,create){var m=decMonth(),k=decKey(d);if(!m.days[k]&&create!==false)m.days[k]={noPorn:null,coldShower:0,sport:0,sportType:"",sportMinutes:0,journal:"",journalDone:false,hardDay:false,hardReason:"",mood:"",musicDiary:"",musicMinutes:0,socialMinutes:"",report:{good:"",hard:"",next:""},scaleValue:5,secretDone:0,_touched:{}};if(m.days[k]){if(m.days[k].journalDone===undefined)m.days[k].journalDone=!!String(m.days[k].journal||"").trim();if(m.days[k].hardDay===undefined)m.days[k].hardDay=false;if(!m.days[k]._touched)m.days[k]._touched={};}return m.days[k]||null;}
 function decSave(show){
   clearTimeout(decSaveTimer);decSaveTimer=setTimeout(function(){try{localStorage.setItem(DEC_LOCAL_KEY,JSON.stringify(decLocal));var el=document.getElementById("decSaveStatus");if(el)el.textContent="✓ Сохранено локально · "+new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});}catch(e){var el=document.getElementById("decSaveStatus");if(el)el.textContent="Не удалось сохранить: возможно, закончилось место браузера. Скачай локальную копию.";}},show?0:450);
 }
@@ -5012,18 +5104,18 @@ function decEnsureSaved(){clearTimeout(decSaveTimer);try{localStorage.setItem(DE
 function decEsc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function decNum(v,min,max){var n=parseFloat(String(v==null?"":v).replace(",","."));if(!isFinite(n))return min;return Math.max(min,Math.min(max,n));}
 function decProgress(){
-  var m=decMonth(),days=m.days,limit=decNum(m.settings.socialLimit,0,1440),out={noPorn:0,health:0,journal:0,digital:0,filled:0,sportMinutes:0,musicMinutes:0,socialMinutes:0,moodTotal:0,moodCount:0,points:0,allDays:0,byDay:{}};
+  var m=decMonth(),days=m.days,limit=decNum(m.settings.socialLimit,0,1440),out={noPorn:0,health:0,journal:0,digital:0,filled:0,sportMinutes:0,musicMinutes:0,socialMinutes:0,moodTotal:0,moodCount:0,hardDays:0,points:0,allDays:0,byDay:{}};
   for(var d=1;d<=31;d++){
     var x=days[decKey(d)]||{},score=0;
     if(x.noPorn===true){out.noPorn++;score++;}
     if(x.coldShower&&x.sport){out.health++;score++;}
-    if(String(x.journal||"").trim()){out.journal++;score++;}
+    if(x.journalDone===true||(x.journalDone===undefined&&String(x.journal||"").trim())){out.journal++;score++;}
     var social=x.socialMinutes===""||x.socialMinutes==null?null:decNum(x.socialMinutes,0,1440);
     var digital=(+x.musicMinutes>=90)&&(social!==null&&social<=limit);
     if(digital){out.digital++;score++;}
-    out.sportMinutes+=decNum(x.sportMinutes,0,1440);out.musicMinutes+=decNum(x.musicMinutes,0,1440);if(social!==null)out.socialMinutes+=social;
+    out.sportMinutes+=decNum(x.sportMinutes,0,1440);out.musicMinutes+=decNum(x.musicMinutes,0,1440);if(social!==null)out.socialMinutes+=social;if(x.hardDay)out.hardDays++;
     var mds=["😞","🙁","😐","🙂","😄"].indexOf(x.mood);if(mds>=0){out.moodTotal+=mds+1;out.moodCount++;}
-    if(x.journal||x.noPorn!==null||x.coldShower||x.sport||social!==null||+x.musicMinutes>0||x.report&&Object.keys(x.report).some(function(k){return !!x.report[k];}))out.filled++;
+    if(x.journalDone===true||(x.journalDone===undefined&&x.journal)||x.noPorn!==null||x.coldShower||x.sport||social!==null||+x.musicMinutes>0||x.hardDay)out.filled++;
     out.byDay[d]=score;out.points+=score;if(score===4)out.allDays++;
   }
   out.rings=[Math.round(out.noPorn/31*100),Math.round(out.health/31*100),Math.round(out.journal/31*100),Math.round(out.digital/31*100)];
@@ -5062,13 +5154,13 @@ function decRenderDetail(){
   var r=document.getElementById("decReport"); if(r){r.innerHTML='<div class="dec-report-grid"><div class="dec-field"><label>Что сегодня получилось?</label><textarea data-dec-field="report.good" maxlength="1000" placeholder="Даже небольшой результат имеет значение…">'+decEsc(x.report.good)+'</textarea></div><div class="dec-field"><label>Что было сложным?</label><textarea data-dec-field="report.hard" maxlength="1000" placeholder="Что помешало или потребовало усилий?">'+decEsc(x.report.hard)+'</textarea></div><div class="dec-field"><label>Что хочу попробовать завтра?</label><textarea data-dec-field="report.next" maxlength="1000" placeholder="Один небольшой следующий шаг…">'+decEsc(x.report.next)+'</textarea></div></div><div class="dec-muted">Отчёт за '+decEsc(decDateName(d))+'. Записи сохраняются автоматически.</div>';}
 }
 function decStatsHTML(){
-  var p=decProgress(),m=decMonth(),limit=decNum(m.settings.socialLimit,0,1440),avgMood=p.moodCount?(p.moodTotal/p.moodCount).toFixed(1):"—";
-  return '<div class="dec-metrics"><div class="dec-metric"><b>'+p.filled+'</b><small>дней с записями</small></div><div class="dec-metric"><b>'+p.sportMinutes+' мин</b><small>спортивной активности</small></div><div class="dec-metric"><b>'+p.musicMinutes+' мин</b><small>музыки прослушано</small></div><div class="dec-metric"><b>'+p.socialMinutes+' мин</b><small>времени в соцсетях</small></div></div><div class="dec-muted" style="margin-top:9px">Средняя оценка настроения: '+avgMood+' / 5 · дневной лимит соцсетей: '+limit+' мин · выполнено четырёх направлений в один день: '+p.allDays+'.</div>';
+  var p=decProgress(),m=decMonth(),limit=decNum(m.settings.socialLimit,0,1440);
+  return '<div class="dec-metrics"><div class="dec-metric"><b>'+p.journal+'</b><small>отметок личного дневника</small></div><div class="dec-metric"><b>'+p.sportMinutes+' мин</b><small>спортивной активности</small></div><div class="dec-metric"><b>'+p.musicMinutes+' мин</b><small>музыки прослушано</small></div><div class="dec-metric"><b>'+p.socialMinutes+' мин</b><small>времени в соцсетях</small></div><div class="dec-metric"><b>'+p.hardDays+'</b><small>отмеченных сложных дней</small></div><div class="dec-metric"><b>'+p.allDays+'</b><small>дней со всеми 4 отметками</small></div></div><div class="dec-muted" style="margin-top:9px">Дневной лимит соцсетей: '+limit+' мин. Личные тексты в Planer не сохраняются — только отметка о записи.</div>';
 }
 function decRenderFeed(){
   var box=document.getElementById("decJournalFeed");if(!box)return;var m=decMonth(),rows=[];
-  Object.keys(m.days).sort().reverse().forEach(function(k){var x=m.days[k];if(String(x.journal||"").trim()||String(x.musicDiary||"").trim()||x.mood){rows.push('<div class="dec-feed-item"><b>'+decEsc(new Date(k+"T12:00:00").toLocaleDateString("ru-RU",{day:"numeric",month:"long",weekday:"short"}))+' '+(x.mood||"")+'</b>'+(x.journal?'<p>'+decEsc(x.journal.slice(0,650))+(x.journal.length>650?'…':'')+'</p>':'')+(x.musicDiary?'<p>🎧 '+decEsc(x.musicDiary.slice(0,250))+'</p>':'')+'</div>');}});
-  box.innerHTML=rows.length?rows.join(""):'<div class="dec-muted">Пока нет записей. Первая заметка появится здесь.</div>';
+  Object.keys(m.days).sort().reverse().forEach(function(k){var x=m.days[k],done=x.journalDone===true||(x.journalDone===undefined&&String(x.journal||"").trim());if(done||x.hardDay){rows.push('<div class="dec-feed-item"><b>'+decEsc(new Date(k+"T12:00:00").toLocaleDateString("ru-RU",{day:"numeric",month:"long",weekday:"short"}))+'</b><p>'+(done?'✓ Запись в личном дневнике отмечена':'Дневник не отмечен')+(x.hardDay?' · День отмечен как сложный':'')+'</p></div>');}});
+  box.innerHTML=rows.length?rows.join(""):'<div class="dec-muted">Пока нет отметок. После записи в своём дневнике поставь галочку в карточке соответствующего дня.</div>';
 }
 function decQuestForDay(d){
   var tasks=["Запиши одну мысль, которую не хочется забывать.","Сделай короткую разминку и отметь, как изменилось самочувствие.","Послушай одну композицию без параллельной ленты.","Наведи порядок в одном небольшом месте.","Найди пять минут для спокойной прогулки.","Запиши три вещи, за которые благодарен сегодняшнему дню.","Сделай паузу от экрана на десять минут.","Узнай что-нибудь новое и сохрани одну полезную мысль.","Подготовь одну небольшую вещь для завтрашнего дня.","Сделай доброе сообщение человеку, о котором вспомнил.","Выбери одно дело и удели ему 15 минут полного внимания.","Сохрани любимую песню дня в музыкальный дневник.","Проведи короткую растяжку после сидячего времени.","Запиши маленькую победу сегодняшнего дня.","Выдели время на отдых без чувства вины.","Убери одно цифровое отвлечение на ближайший час."];
@@ -5093,7 +5185,7 @@ function decRenderBossQuest(){
 }
 function decRenderAchievements(){
   var box=document.getElementById("decAchievements");if(!box)return;var p=decProgress(),journal=0,sport=0,music=0,noporn=0,full=0;
-  for(var d=1;d<=31;d++){var x=decDay(d,false)||{};if(String(x.journal||"").trim())journal++;if(x.coldShower&&x.sport)sport++;if(+x.musicMinutes>=90)music++;if(x.noPorn===true)noporn++;if(p.byDay[d]===4)full++;}
+  for(var d=1;d<=31;d++){var x=decDay(d,false)||{};if(x.journalDone===true||(x.journalDone===undefined&&String(x.journal||"").trim()))journal++;if(x.coldShower&&x.sport)sport++;if(+x.musicMinutes>=90)music++;if(x.noPorn===true)noporn++;if(p.byDay[d]===4)full++;}
   var a=[["Первая запись","Сделать первую запись в дневнике",journal>=1,journal+" / 1"],["Неделя дневника","Заполнить дневник 7 дней",journal>=7,journal+" / 7"],["Спорт в ритме","Совместить душ и спорт 7 дней",sport>=7,sport+" / 7"],["Музыкальная неделя","Набрать 90 минут музыки в 7 дней",music>=7,music+" / 7"],["Осознанный выбор","Отметить 7 дней без порно",noporn>=7,noporn+" / 7"],["Четыре в одном","Закрыть все четыре направления за день",full>=1,full+" / 1"]];
   box.innerHTML=a.map(function(x){return '<div class="dec-ach'+(x[2]?' unlocked':'')+'"><b>'+(x[2]?'🏅 ':'🔒 ')+decEsc(x[0])+'</b><small>'+decEsc(x[1])+' · '+x[3]+'</small></div>';}).join("");
 }
@@ -5137,7 +5229,7 @@ function decImportFile(file){
         if(day.noPorn!==null&&day.noPorn!==undefined)return true;
         if(day._touched&&Object.keys(day._touched).length)return true;
         if(day.coldShower||day.sport||String(day.sportType||"").trim()||+day.sportMinutes>0)return true;
-        if(String(day.journal||"").trim()||String(day.mood||"").trim()||String(day.musicDiary||"").trim())return true;
+        if(day.journalDone===true||String(day.journal||"").trim()||String(day.mood||"").trim()||String(day.musicDiary||"").trim()||day.hardDay)return true;
         if(+day.musicMinutes>0||(day.socialMinutes!==""&&day.socialMinutes!=null))return true;
         if(day.report&&Object.keys(day.report).some(function(k){return !!day.report[k];}))return true;
         return !!(day.sessions&&day.sessions.length);
@@ -5152,6 +5244,7 @@ function decImportFile(file){
           }
           var empty=cur===undefined||cur===null||cur==="";
           if((f==="coldShower"||f==="sport")&&(cur===0||cur===false)&&!touched)empty=true;
+          if((f==="journalDone"||f==="hardDay")&&cur===false&&!touched)empty=true;
           if((f==="sportMinutes"||f==="musicMinutes")&&cur===0&&!touched)empty=true;
           if(empty&&!touched)dst[f]=clone(incoming);
         });
@@ -5219,6 +5312,273 @@ document.addEventListener("visibilitychange",function(){if(document.hidden){decE
 if(decMonth().timer)decStartClock();
 /* Данные декабрьской панели никогда не вызывают touch()/schedulePush(): они не попадают в Telegram CloudStorage. */
 if(decMonth().settings.winter&&(new Date()).getMonth()===11)document.body.classList.add("dec-winter");
+
+
+/* ---------- Build 26 extensions: notifications, challenge helpers, local chains, styles ---------- */
+
+/* Apply additional visual themes without changing stored task data. */
+var _applyUX26=applyUXSettings;
+applyUXSettings=function(){
+  _applyUX26();
+  document.body.dataset.visualTheme=(S.set&&S.set.visualTheme)||"current";
+  document.body.dataset.cardStyle=(S.set&&S.set.cardStyle)||"standard";
+};
+var _syncUX26=syncUXSettings;
+syncUXSettings=function(){
+  _syncUX26();
+  var vt=(S.set&&S.set.visualTheme)||"current", cs=(S.set&&S.set.cardStyle)||"standard";
+  var vbox=$("visualThemeSeg"), cbox=$("cardStyleSeg"), level=0;
+  try{level=levelInfo().L||0;}catch(e){}
+  if(vbox)vbox.querySelectorAll("button").forEach(function(b){var req=+b.dataset.level||0;b.setAttribute("aria-pressed",String(b.dataset.visualTheme===vt));b.disabled=level<req;if(req&&level<req)b.title="Откроется на уровне "+req;});
+  if(cbox)cbox.querySelectorAll("button").forEach(function(b){var req=+b.dataset.level||0;b.setAttribute("aria-pressed",String(b.dataset.cardStyle===cs));b.disabled=level<req;if(req&&level<req)b.title="Откроется на уровне "+req;});
+};
+var vThemeBox=$("visualThemeSeg");
+if(vThemeBox)vThemeBox.addEventListener("click",function(e){var b=e.target.closest("button[data-visual-theme]");if(!b||b.disabled)return;S.set.visualTheme=b.dataset.visualTheme;applyUXSettings();syncUXSettings();save();});
+var cardStyleBox=$("cardStyleSeg");
+if(cardStyleBox)cardStyleBox.addEventListener("click",function(e){var b=e.target.closest("button[data-card-style]");if(!b||b.disabled)return;S.set.cardStyle=b.dataset.cardStyle;applyUXSettings();syncUXSettings();save();});
+applyUXSettings();syncUXSettings();
+
+/* Level locks for selected card styles are progressive cosmetics only. */
+if(cardStyleBox){
+  var reqs={standard:0,soft:0,outline:10,luxe:20,prism:35};
+  cardStyleBox.querySelectorAll("button[data-card-style]").forEach(function(b){b.dataset.level=reqs[b.dataset.cardStyle]||0;});
+  syncUXSettings();
+}
+if(vThemeBox){
+  var vreq={current:0,premium:0,ambient:10,layered:20,neon:35};
+  vThemeBox.querySelectorAll("button[data-visual-theme]").forEach(function(b){b.dataset.level=vreq[b.dataset.visualTheme]||0;});
+  syncUXSettings();
+}
+
+/* High-quality, data-based advice for current challenges. */
+function challengeAdviceText(){
+  var items=chItems(now.getFullYear(),now.getMonth(),false), day=now.getDate(), monthDays=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+  if(!items.length)return {title:"Сначала задай ориентир",text:"Добавь хотя бы один челлендж и определи точное условие зачёта. Тогда советы смогут опираться на фактический прогресс, а не на общие фразы."};
+  var candidates=[];
+  items.forEach(function(it){
+    var desc=String(it.description||"").trim();
+    if(!desc)candidates.push({score:4,title:"Уточни правило челленджа «"+(it.name||"Без названия")+"»",text:"У этого испытания пока нет описания. Запиши, какое конкретное действие считается выполнением и какой минимальный вариант допустим в загруженный день — это уберёт спорные отметки."});
+    if(it.type==="num"&&+it.goal>0){
+      var total=0;Object.keys(it.vals||{}).forEach(function(k){total+=+it.vals[k]||0;});
+      var expected=+it.goal*Math.min(day,monthDays)/monthDays, left=Math.max(0,monthDays-day), pace=left?Math.max(0,(+it.goal-total)/left):0;
+      if(total<expected*.72)candidates.push({score:3,title:"Подстрой темп «"+(it.name||"числового челленджа")+"»",text:"Сейчас набрано "+fmtFull(total)+(it.unit?" "+it.unit:"")+" из "+fmtFull(it.goal)+"; по календарному темпу ориентир — около "+fmtFull(expected)+". Чтобы закрыть цель, на оставшиеся "+left+" дней нужен средний темп "+fmtFull(pace)+(it.unit?" "+it.unit:" ")+"в день. Проверь, реалистична ли эта нагрузка."});
+    }else if(it.type!=="num"){
+      var done=0,from=Math.max(1,day-6);for(var d=from;d<=day;d++)if(it.done&&it.done[d])done++;
+      if(day>=5&&done<=2)candidates.push({score:2,title:"Сделай выполнение «"+(it.name||"челленджа")+"» конкретнее",text:"За последние "+(day-from+1)+" доступных дней отметка стоит "+done+" раз. Попробуй привязать действие к уже существующему событию — например, сразу после завтрака или перед вечерним душем — и заранее определить минимальный вариант."});
+    }
+  });
+  if(candidates.length){candidates.sort(function(a,b){return b.score-a.score;});return candidates[0];}
+  var completed=0,possible=0;items.forEach(function(it){if(it.type==="num"){possible++;var v=0;Object.keys(it.vals||{}).forEach(function(k){v+=+it.vals[k]||0;});if(+it.goal>0&&v>=+it.goal)completed++;}else{possible++;var c=0;for(var d=1;d<=day;d++)if(it.done&&it.done[d])c++;if(c>=Math.max(1,Math.floor(day*.8)))completed++;}});
+  return {title:"Текущие правила работают достаточно ровно",text:"По "+completed+" из "+possible+" челленджей уже достигнут ориентир текущего темпа. Сейчас полезнее не повышать план, а сохранить стабильный объём и не добавлять лишние условия."};
+}
+function renderChallengeAdvisor(){var box=$("plrChallengeAdvisor");if(!box)return;var a=challengeAdviceText();box.innerHTML='<div class="head"><h2>🧭 Персональная рекомендация</h2><span class="plr-muted">По твоим данным</span></div><h3>'+esc(a.title)+'</h3><p>'+esc(a.text)+'</p>'+(chItems(chY,chM,false).length?'':'<p class="plr-muted" style="margin-top:7px">Советы станут точнее, когда появятся отметки и описания правил.</p>');}
+var _renderCh26=renderCh;
+renderCh=function(){_renderCh26();renderChallengeAdvisor();renderDailyChains();};
+
+/* Staged daily tasks: the next step stays hidden until the current step is completed. Local only. */
+var PLR_CHAIN_KEY="planner:daily-chains-local:v1";
+function plrLoadChains(){try{var o=JSON.parse(localStorage.getItem(PLR_CHAIN_KEY)||"null");if(o&&o.version===1&&Array.isArray(o.chains))return o;}catch(e){}return {version:1,chains:[],progress:{}};}
+var plrChains=plrLoadChains();
+function plrSaveChains(){try{localStorage.setItem(PLR_CHAIN_KEY,JSON.stringify(plrChains));}catch(e){toast10("Не удалось сохранить цепочку: проверь свободное место браузера.");}}
+function plrTodayKey(){return dkey(new Date());}
+function plrChainProgress(id){var day=plrTodayKey();plrChains.progress[day]=plrChains.progress[day]||{};return Math.max(0,+plrChains.progress[day][id]||0);}
+function renderDailyChains(){
+  var active=$("plrChainActive"),manage=$("plrChainManage");if(!active)return;
+  if(!plrChains.chains.length){active.innerHTML='<div class="plr-muted">Пока нет цепочек. Создай последовательность шагов ниже — в ежедневном режиме будет показан только первый шаг.</div>';}
+  else active.innerHTML=plrChains.chains.map(function(c){var idx=plrChainProgress(c.id),step=c.steps[idx],done=!step;return '<div class="plr-chain-card" data-chain-card="'+esc(c.id)+'"><h3>'+esc(c.name)+'</h3>'+(done?'<div class="plr-chain-step">✓ Все шаги на сегодня выполнены</div><small>Новая последовательность откроется завтра.</small>':'<small>Текущий шаг · № '+(idx+1)+'</small><div class="plr-chain-step">'+esc(step.text)+'</div><button type="button" class="btn" data-chain-done="'+esc(c.id)+'">Выполнено · открыть следующий шаг</button>')+'</div>';}).join("");
+  if(manage)manage.innerHTML=plrChains.chains.map(function(c){return '<div class="plr-chain-manage"><span><b>'+esc(c.name)+'</b> · '+c.steps.length+' шаг(а/ов)</span><button type="button" class="link" data-chain-delete="'+esc(c.id)+'">Удалить</button></div>';}).join("");
+}
+var chainPanel=$("plrDailyChains");
+if(chainPanel){
+  chainPanel.addEventListener("click",function(e){
+    var done=e.target.closest("[data-chain-done]");if(done){var id=done.dataset.chainDone,c=plrChains.chains.find(function(x){return x.id===id;});if(!c)return;var idx=plrChainProgress(id);if(idx>=c.steps.length)return;plrChains.progress[plrTodayKey()][id]=idx+1;plrSaveChains();renderDailyChains();toast10(idx+1>=c.steps.length?"🏁 Цепочка на сегодня завершена!":"🔓 Следующий шаг открыт.");return;}
+    var del=e.target.closest("[data-chain-delete]");if(del){if(!confirm("Удалить эту цепочку? История отметок останется в локальном хранилище."))return;plrChains.chains=plrChains.chains.filter(function(x){return x.id!==del.dataset.chainDelete;});plrSaveChains();renderDailyChains();}
+  });
+  if($("plrChainCreate"))$("plrChainCreate").addEventListener("click",function(){var name=$("plrChainName").value.trim(),steps=$("plrChainSteps").value.split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean);if(!name){$("plrChainName").focus();return;}if(steps.length<2){toast10("Добавь минимум два последовательных шага.");return;}if(plrChains.chains.length>=8){toast10("Можно создать не более восьми цепочек.");return;}plrChains.chains.push({id:uid(),name:name.slice(0,60),steps:steps.slice(0,30).map(function(text,i){return {id:uid(),text:text.slice(0,180)};})});$("plrChainName").value="";$("plrChainSteps").value="";plrSaveChains();renderDailyChains();toast10("Цепочка создана. На сегодня открыт только первый шаг.");});
+}
+
+/* Date guard for December entries: only today and yesterday can be edited. Older/future days stay viewable. */
+function decCanEditDay(d){var t=new Date(),q=new Date(decYear,11,d),a=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()),b=Date.UTC(q.getFullYear(),q.getMonth(),q.getDate()),diff=Math.round((a-b)/86400000);return diff===0||diff===1;}
+var _decRenderDetail26=decRenderDetail;
+decRenderDetail=function(){
+  _decRenderDetail26();
+  var box=$("decDayDetail");if(!box)return;var d=decSelectedDay,x=decDay(d),can=decCanEditDay(d),disabled=can?"":"disabled";
+  /* The diary text stays in the user's own diary. Planer stores a completion mark only. */
+  var challengeCards=box.querySelectorAll(".dec-challenge");
+  if(challengeCards[2])challengeCards[2].innerHTML='<div class="dec-challenge-top"><span class="dec-challenge-icon">📓</span><div><h3>Дневник заметок</h3><p>Текст остаётся в твоём личном дневнике</p></div></div><label class="dec-checkrow"><input type="checkbox" data-dec-field="journalDone" '+(x.journalDone?'checked ':'')+disabled+'> Запись за выбранный день сделана</label><div class="dec-muted">В Planer сохраняется только отметка — без текста и личных записей.</div>';
+  if(challengeCards[3]){var music=challengeCards[3].querySelector('[data-dec-field="musicDiary"]');if(music){var par=music.closest(".dec-field");if(par)par.remove();}}
+  box.querySelectorAll('[data-dec-field]').forEach(function(el){if(!can)el.disabled=true;});
+  var dateNote=box.querySelector(".dec-day-head");if(dateNote){var p=dateNote.querySelector("p");if(p)p.textContent=can?"Можно отмечать только сегодня или вчера. Данные сохраняются локально на этом устройстве.":"Просмотр прошлой даты. Отметки доступны только за сегодня или вчера.";}
+  var grid=box.querySelector(".dec-challenge-grid");if(grid){var hard=document.createElement("section");hard.className="dec-challenge plr-hardday";hard.innerHTML='<div style="flex:1"><div class="dec-challenge-top"><span class="dec-challenge-icon">🫶</span><div><h3>Сложный день</h3><p>Можно отметить без объяснений и длинных записей</p></div></div><label class="dec-checkrow"><input type="checkbox" data-dec-field="hardDay" '+(x.hardDay?'checked ':'')+(!can?'disabled':'')+'> Сегодня было непросто</label><div id="decHardReasonWrap" '+(x.hardDay?'':'hidden')+'><label class="dec-muted" for="decHardReason">Что больше всего повлияло?</label><select class="fld" id="decHardReason" data-dec-field="hardReason" '+(!can?'disabled':'')+'><option value="">Не указывать</option><option value="load" '+(x.hardReason==="load"?'selected':'')+'>Много дел / нагрузка</option><option value="energy" '+(x.hardReason==="energy"?'selected':'')+'>Мало сил</option><option value="unexpected" '+(x.hardReason==="unexpected"?'selected':'')+'>Непредвиденные обстоятельства</option><option value="health" '+(x.hardReason==="health"?'selected':'')+'>Самочувствие</option><option value="other" '+(x.hardReason==="other"?'selected':'')+'>Другое</option></select></div></div>';
+    grid.parentNode.insertBefore(hard,grid.nextSibling);
+  }
+  box.querySelectorAll("input,select,textarea,button").forEach(function(el){if(!can&&el.matches('[data-dec-field], [data-dec-action="timer-start"], [data-dec-action="timer-stop"], #decScaleName, #decScaleMax, #decScaleValue'))el.disabled=true;});
+};
+/* Preserve old diary text in local storage, but never render or overwrite it. A legacy entry counts as marked. */
+var _decProgress26=decProgress;
+decProgress=function(){var p=_decProgress26();return p;};
+var _decRenderAchievements26=decRenderAchievements;
+decRenderAchievements=function(){
+  var box=$("decAchievements");if(!box)return;var p=decProgress(),journal=p.journal,sport=0,music=0,noporn=0,full=0;
+  for(var d=1;d<=31;d++){var x=decDay(d,false)||{};if(x.coldShower&&x.sport)sport++;if(+x.musicMinutes>=90&&x.socialMinutes!==""&&+x.socialMinutes<=decMonth().settings.socialLimit)music++;if(x.noPorn===true)noporn++;if(p.byDay[d]===4)full++;}
+  var a=[["Первая отметка","Отметить запись в личном дневнике",journal>=1,journal+" / 1"],["Неделя дневника","Отметить личную запись 7 дней",journal>=7,journal+" / 7"],["Спорт в ритме","Совместить душ и спорт 7 дней",sport>=7,sport+" / 7"],["Музыкальная неделя","Набрать 90 минут музыки в 7 дней",music>=7,music+" / 7"],["Осознанный выбор","Отметить 7 дней без порно",noporn>=7,noporn+" / 7"],["Четыре в одном","Закрыть все четыре направления за день",full>=1,full+" / 1"]];
+  box.innerHTML=a.map(function(x){return '<div class="dec-ach'+(x[2]?' unlocked':'')+'"><b>'+(x[2]?'🏅 ':'🔒 ')+decEsc(x[0])+'</b><small>'+decEsc(x[1])+' · '+x[3]+'</small></div>';}).join("");
+};
+
+function decPlanRealityHTML(){
+  var p=decProgress(),today=new Date(),elapsed=(today.getFullYear()===decYear&&today.getMonth()===11)?Math.max(0,Math.min(31,today.getDate())):(today.getFullYear()>decYear||(today.getFullYear()===decYear&&today.getMonth()>11)?31:0),expected=elapsed/31*100;
+  var rows=[["Без порно",p.rings[0]],["Душ + спорт",p.rings[1]],["Запись в дневнике",p.rings[2]],["Музыка + лимит соцсетей",p.rings[3]]];
+  return '<div class="plr-muted" style="margin-bottom:8px">Ориентир на сегодня: около '+Math.round(expected)+'% месячной цели. Это ориентир, а не оценка качества дня.</div>'+rows.map(function(r){var diff=r[1]-expected,txt=diff>=8?"опережает темп":diff<=-8?"отстаёт от темпа":"идёт по ориентиру";return '<div class="plr-plan-row"><b>'+decEsc(r[0])+'</b><div class="plr-plan-track"><i style="width:'+r[1]+'%"></i></div><span>'+r[1]+'% · '+txt+'</span></div>';}).join("");
+}
+function decAdvisorHTML(){
+  var p=decProgress(),m=decMonth(),today=new Date(),day=(today.getFullYear()===decYear&&today.getMonth()===11)?today.getDate():1,limit=decNum(m.settings.socialLimit,0,1440),tips=[];
+  var cold=0,sport=0;for(var d=1;d<=31;d++){var x=m.days[decKey(d)]||{};if(x.coldShower)cold++;if(x.sport)sport++;}
+  if(Math.abs(cold-sport)>=2)tips.push({title:"Раздели спортивную часть на два простых шага",text:"Зафиксировано: холодный душ — "+cold+" дней, спорт — "+sport+" дней. Отдельно запланируй короткий вариант движения на дни без полноценной тренировки: прогулку или лёгкую разминку."});
+  if(p.musicMinutes<Math.max(0,day-1)*90*.55)tips.push({title:"Музыкальную цель легче набирать блоками",text:"Сейчас учтено "+p.musicMinutes+" минут музыки. Попробуй заранее выделить один конкретный 30-минутный отрезок, например по дороге или во время бытовых дел, и запускать таймер именно на него."});
+  if(p.socialMinutes>0&&p.socialMinutes/Math.max(1,day)>limit*.9)tips.push({title:"Проверь, где именно уходит экранное время",text:"Среднее учтённое время в соцсетях — "+Math.round(p.socialMinutes/Math.max(1,day))+" минут в день при лимите "+limit+". Выбери одно приложение, которое чаще всего затягивает, и проверь его экранное время в настройках телефона."});
+  if(p.journal<Math.max(1,Math.floor(day*.55)))tips.push({title:"Сделай отметку дневника частью уже существующего ритуала",text:"Сейчас есть "+p.journal+" отметок личного дневника за "+day+" дней месяца. Поставь себе один устойчивый триггер: например, отмечать запись сразу после того, как закрыл бумажный дневник. Сам текст здесь не нужен."});
+  if(!tips.length)tips.push({title:"Не увеличивай нагрузку автоматически",text:"По текущим данным нет явного перекоса между направлениями. Сохрани текущий объём ещё на несколько дней и ориентируйся на фактические отметки, а не на желание наверстать всё сразу."});
+  return '<h3>'+decEsc(tips[0].title)+'</h3><p>'+decEsc(tips[0].text)+'</p>'+(tips.length>1?'<details style="margin-top:8px"><summary style="cursor:pointer;font-size:.78rem;font-weight:700">Ещё один наблюдаемый момент</summary><p style="margin-top:7px">'+decEsc(tips[1].text)+'</p></details>':'');
+}
+function decRenderPlanAdvisor(){var p=$("decPlanReality");if(p)p.innerHTML=decPlanRealityHTML();var a=$("decAdvisor");if(a)a.innerHTML=decAdvisorHTML();}
+function decRenderSoftReturn(){var box=$("decSoftReturn");if(!box)return;var today=new Date(),active=0,from=Math.max(1,(today.getFullYear()===decYear&&today.getMonth()===11?today.getDate():31)-5);for(var d=from;d<=(today.getFullYear()===decYear&&today.getMonth()===11?today.getDate():31);d++)if(decDayScore(d)>0)active++;var show=from<=(today.getDate()-2)&&active===0;if(!show){box.hidden=true;return;}box.hidden=false;box.innerHTML='<div class="plr-soft-return"><b>🌱 Можно вернуться с одного небольшого шага</b><div class="dec-muted">Последние дни могли быть загруженными. Не нужно догонять всё сразу: выбери одно посильное действие на сегодня и продолжай с текущего места.</div><div class="dec-actions"><button type="button" class="primary" data-dec-action="return-today">Открыть сегодняшнюю отметку</button></div></div>';}
+var _renderDecember26=renderDecember;
+renderDecember=function(){_renderDecember26();decRenderPlanAdvisor();decRenderSoftReturn();};
+/* Preserve scroll position when day controls update. */
+var decDayDetail26=$("decDayDetail");
+if(decDayDetail26){
+  decDayDetail26.addEventListener("change",function(e){var f=e.target.dataset.decField;if(f==="hardDay"){var wrap=$("decHardReasonWrap");if(wrap)wrap.hidden=!e.target.checked;}});
+}
+
+/* Extend December input handling for the diary check and hard-day tags. */
+var _decInputHandlerMarker26=true;
+if(decPage){
+  decPage.addEventListener("change",function(e){
+    var el=e.target;
+    if(el&&el.dataset&&el.dataset.decExam){decMonth().finalExam[el.dataset.decExam]=!!el.checked;decSave(true);return;}
+    var field=el&&el.dataset&&el.dataset.decField;if(!field)return;
+    if(field==="journalDone"||field==="hardDay"||field==="hardReason"){
+      if(!decCanEditDay(decSelectedDay)){toast10("Можно отмечать только сегодня или вчера.");return;}
+      var value=el.type==="checkbox"?el.checked:el.value;decSetField(field,value);decSave(true);decUpdateOverview();decRenderCalendar();decRenderAchievements();decRenderFeed();decRenderPlanAdvisor();
+      if(field==="hardDay"){var wrap=$("decHardReasonWrap");if(wrap)wrap.hidden=!value;}
+    }
+  });
+  decPage.addEventListener("change",function(e){
+    if(e.target&&e.target.dataset&&e.target.dataset.decField){decRenderPlanAdvisor();decRenderSoftReturn();}
+  });
+  decPage.addEventListener("click",function(e){var b=e.target.closest('[data-dec-action="return-today"]');if(b){var t=new Date();if(t.getFullYear()===decYear&&t.getMonth()===11){decSelectedDay=t.getDate();decRenderCalendar();decRenderDetail();decRenderBossQuest();}return;}});
+}
+/* Restrict secret daily quest marking to today or yesterday. */
+var _decRenderBoss26=decRenderBossQuest;
+decRenderBossQuest=function(){_decRenderBoss26();var b=$("decQuest");if(b&&!decCanEditDay(decSelectedDay)){var q=b.querySelector('[data-dec-action="quest"]');if(q){q.disabled=true;q.title="Задание можно отметить только за сегодня или вчера.";}}};
+
+/* December diary: migrate old text to a checked state, never expose text fields. */
+var _decRenderWrapped26=decRenderWrapped;
+decRenderWrapped=function(){
+  _decRenderWrapped26();var ex=$("decFinalExam");if(!ex)return;
+  var m=decMonth(),prompts=[["best","Главное достижение месяца"],["hard","Самое трудное"],["change","Что изменилось"],["continue","Что беру дальше"]];
+  ex.innerHTML='<div class="plr-muted" style="grid-column:1/-1">Выпиши ответы в свой личный дневник. Здесь можно только отметить, что каждый пункт уже зафиксирован.</div>'+prompts.map(function(q){var v=m.finalExam[q[0]];var legacyText=typeof v==="string"?v.trim():"",checked=v===true||v==="true"||v==="on"||(legacyText!==""&&legacyText!=="false");return '<label class="dec-checkrow"><input type="checkbox" data-dec-exam="'+q[0]+'" '+(checked?'checked':'')+'> Записал: '+decEsc(q[1])+'</label>';}).join("");
+};
+decSaveExam=function(){var m=decMonth();document.querySelectorAll("[data-dec-exam]").forEach(function(el){m.finalExam[el.dataset.decExam]=!!el.checked;});decSave(true);toast10("✓ Отметки итоговой записи сохранены локально.");};
+
+/* Frequency-configurable in-app notifications. Preferences and logs are local, not CloudStorage. */
+var PLR_NOTICE_PREF="planner:notice-prefs:v1",PLR_NOTICE_STATE="planner:notice-state:v1",PLR_REMINDERS="planner:reminders-local:v1";
+var noticeDefs=[
+  ["tips","Советы по испытаниям","Практический совет по конкретному челленджу"],
+  ["missed","Незакрытые дела","Напоминание о незавершённых задачах текущего дня"],
+  ["unusual","Необычные сообщения","Редкие короткие сообщения и сюрпризы"],
+  ["overload","Перегрузка","Предупреждение, если в плане слишком много дел"],
+  ["records","Личные рекорды","Уведомления о заметном новом результате"],
+  ["themed","Тематические уведомления","Сезонные и календарные сообщения"],
+  ["chain","Цепочка подсказок","Последовательность небольших подсказок на разных посещениях"],
+  ["context","Контекстные советы","Рекомендации по текущим данным и ситуации"]
+];
+var noticePrefs=(function(){var d={tips:"normal",missed:"normal",unusual:"rare",overload:"normal",records:"normal",themed:"rare",chain:"normal",context:"normal"};try{var o=JSON.parse(localStorage.getItem(PLR_NOTICE_PREF)||"null");if(o&&typeof o==="object")Object.keys(d).forEach(function(k){if(["off","rare","normal","often"].indexOf(o[k])>=0)d[k]=o[k];});}catch(e){}return d;})();
+var noticeState=(function(){try{var o=JSON.parse(localStorage.getItem(PLR_NOTICE_STATE)||"null");if(o&&typeof o==="object")return {last:o.last&&typeof o.last==="object"?o.last:{},lastAny:String(o.lastAny||""),chainStep:Math.max(0,+o.chainStep||0)};}catch(e){}return {last:{},lastAny:"",chainStep:0};})();
+function saveNoticePrefs(){try{localStorage.setItem(PLR_NOTICE_PREF,JSON.stringify(noticePrefs));}catch(e){}}
+function saveNoticeState(){try{localStorage.setItem(PLR_NOTICE_STATE,JSON.stringify(noticeState));}catch(e){}}
+function renderNoticePrefs(){var box=$("plrNoticePrefs");if(!box)return;var labels={off:"Выключено",rare:"Редко · раз в неделю",normal:"Умеренно · раз в 3 дня",often:"Часто · ежедневно"};box.innerHTML=noticeDefs.map(function(x){return '<div class="plr-notice-row"><div><b>'+esc(x[1])+'</b><small>'+esc(x[2])+'</small></div><select class="fld" data-notice-frequency="'+x[0]+'">'+Object.keys(labels).map(function(k){return '<option value="'+k+'" '+(noticePrefs[x[0]]===k?'selected':'')+'>'+labels[k]+'</option>';}).join("")+'</select></div>';}).join("");box.querySelectorAll("select[data-notice-frequency]").forEach(function(el){el.addEventListener("change",function(){noticePrefs[el.dataset.noticeFrequency]=el.value;saveNoticePrefs();toast10("Частота уведомления обновлена.");});});}
+renderNoticePrefs();
+function noticeInterval(kind){return noticePrefs[kind]==="rare"?7:noticePrefs[kind]==="normal"?3:noticePrefs[kind]==="often"?1:99999;}
+function noticeAllowed(kind){if(!noticePrefs[kind]||noticePrefs[kind]==="off")return false;var last=noticeState.last[kind];if(!last)return true;var days=(Date.now()-last)/86400000;return days>=noticeInterval(kind);}
+function showPlannerNotice(kind,message){var today=dkey(new Date());if(noticeState.lastAny===today||!noticeAllowed(kind))return false;noticeState.last[kind]=Date.now();noticeState.lastAny=today;saveNoticeState();toast10(message);return true;}
+function makeChallengeTip(){var items=chItems(now.getFullYear(),now.getMonth(),false);if(!items.length)return "Добавь один измеримый челлендж: укажи действие и точный критерий зачёта. Тогда прогресс будет понятнее.";var it=items[0];for(var i=0;i<items.length;i++){if(!String(items[i].description||"").trim()){it=items[i];break;}}if(!String(it.description||"").trim())return 'У челленджа «'+(it.name||"Без названия")+'» пока нет описания. Укажи действие, критерий зачёта и минимальный вариант на сложный день.';var a=challengeAdviceText();return a.text;}
+function plannerNoticeCandidates(){
+  var out=[],today=new Date(),tod=dkey(today),tasks=store[tod]||[],left=tasks.filter(function(t){return !t.d;}).length,totalDone=0;
+  Object.keys(store).forEach(function(k){if(k>tod)return;(store[k]||[]).forEach(function(t){if(t.d)totalDone++;});});
+  if(today.getHours()>=18&&left>0)out.push({kind:"missed",text:"На сегодня осталось "+left+" из "+tasks.length+" задач. Если день уже закончился, можно спокойно перенести несрочное — не обязательно закрывать всё любой ценой."});
+  if(tasks.length>=8&&left>=6)out.push({kind:"overload",text:"Сегодня в плане "+tasks.length+" задач, ещё не закрыто "+left+". Выбери 2–3 обязательных дела, остальные можно распределить по другим дням."});
+  if(noticeAllowed("records")){
+    var todayDone=tasks.filter(function(t){return !!t.d;}).length,historicalMax=0,historicalDay="";
+    Object.keys(store).forEach(function(k){if(k>=tod)return;var n=(store[k]||[]).filter(function(t){return !!t.d;}).length;if(n>historicalMax){historicalMax=n;historicalDay=k;}});
+    if(todayDone>=3&&todayDone>historicalMax)out.push({kind:"records",text:"Новый личный рекорд: сегодня выполнено "+todayDone+" задач. Предыдущий максимум — "+historicalMax+(historicalDay?" ("+historicalDay+")":"")+". Отличный результат — сохрани комфортный темп, не обязательно повышать план."});
+  }
+  if(noticeAllowed("tips"))out.push({kind:"tips",text:makeChallengeTip()});
+  if(noticeAllowed("context")){
+    var recent=[];for(var d=0;d<7;d++){var k=addDays(tod,-d),a=store[k]||[];recent.push({k:k,total:a.length,done:a.filter(function(t){return t.d;}).length});}
+    var count=recent.reduce(function(s,x){return s+x.total;},0),done=recent.reduce(function(s,x){return s+x.done;},0);
+    if(count>=5)out.push({kind:"context",text:"За последние 7 дней ты закрыл "+done+" из "+count+" задач. Посмотри, какие из оставшихся повторяются: возможно, их стоит сделать короче или убрать лишний шаг."});
+  }
+  if(noticeAllowed("chain")){
+    var seq=["Выбери одно важное дело, которое сегодня действительно хочется завершить.","Перед началом убери одно конкретное отвлечение: уведомление, лишнюю вкладку или открытый мессенджер.","После завершения зафиксируй результат и остановись на запланированном объёме — не обязательно добавлять ещё." ];
+    out.push({kind:"chain",text:"Подсказка по цепочке · шаг "+(noticeState.chainStep%3+1)+"/3: "+seq[noticeState.chainStep%3]});
+  }
+  var unusual=["Небольшой секрет продуктивности: иногда лучший следующий шаг — убрать одно лишнее дело.","Системное сообщение: твой план не обязан быть идеальным, чтобы быть полезным.","Интересный факт о привычках: конкретный сигнал «после чего я это делаю» обычно понятнее, чем обещание «сделать когда-нибудь».","Тихое напоминание: отдых — часть расписания, а не ошибка в нём."];
+  if(noticeAllowed("unusual"))out.push({kind:"unusual",text:unusual[Math.floor(Math.random()*unusual.length)]});
+  if(noticeAllowed("themed")){var month=today.getMonth(),season=month===11?"декабрьский ритм":month<=1?"зимний ритм":month<=4?"весенний ритм":month<=7?"летний ритм":"осенний ритм";out.push({kind:"themed",text:"Тематическая заметка: сейчас хороший момент настроить "+season+" под свой реальный график, а не под идеальный план."});}
+  return out;
+}
+function showDailyPlannerNotice(){
+  var today=dkey(new Date());if(noticeState.lastAny===today)return;
+  var list=plannerNoticeCandidates(),chosen=null;
+  var order=["overload","missed","records","tips","context","chain","themed","unusual"];
+  for(var i=0;i<order.length&&!chosen;i++)chosen=list.find(function(x){return x.kind===order[i]&&noticeAllowed(x.kind);})||null;
+  if(chosen&&showPlannerNotice(chosen.kind,chosen.text)&&chosen.kind==="chain"){noticeState.chainStep=(noticeState.chainStep+1)%3;saveNoticeState();}
+
+}
+setTimeout(showDailyPlannerNotice,2200);
+
+/* Personal reminders live only in localStorage. They fire while the app is open. */
+function plrLoadReminders(){try{var a=JSON.parse(localStorage.getItem(PLR_REMINDERS)||"[]");return Array.isArray(a)?a:[];}catch(e){return [];}}
+var plrReminders=plrLoadReminders();
+function savePlrReminders(){try{localStorage.setItem(PLR_REMINDERS,JSON.stringify(plrReminders));}catch(e){toast10("Не удалось сохранить напоминание в памяти браузера.");}}
+function renderPlrReminders(){var box=$("plrReminderList");if(!box)return;box.innerHTML=plrReminders.length?plrReminders.map(function(r){return '<div class="plr-reminder"><div><b>'+esc(r.text)+'</b><small>'+esc(r.time)+' · '+(r.repeat==="daily"?"ежедневно":r.repeat==="weekdays"?"по будням":r.enabled?"один раз":"выполнено")+'</small></div><button type="button" class="link" data-reminder-delete="'+esc(r.id)+'">Удалить</button></div>';}).join(""):'<div class="plr-muted">Пока нет напоминаний.</div>';}
+if($("plrReminderAdd"))$("plrReminderAdd").addEventListener("click",function(){var text=$("plrReminderText").value.trim(),time=$("plrReminderTime").value,repeat=$("plrReminderRepeat").value;if(!text||!time){toast10("Заполни текст и время напоминания.");return;}if(plrReminders.length>=30){toast10("Можно хранить до 30 напоминаний.");return;}plrReminders.push({id:uid(),text:text.slice(0,100),time:time,repeat:repeat,enabled:true,lastFired:""});savePlrReminders();renderPlrReminders();$("plrReminderText").value="";toast10("Напоминание добавлено.");});
+if($("plrReminderList"))$("plrReminderList").addEventListener("click",function(e){var b=e.target.closest("[data-reminder-delete]");if(!b)return;plrReminders=plrReminders.filter(function(r){return r.id!==b.dataset.reminderDelete;});savePlrReminders();renderPlrReminders();});
+renderPlrReminders();
+function checkPlrReminders(){var nowD=new Date(),day=dkey(nowD),hm=pad(nowD.getHours())+":"+pad(nowD.getMinutes()),dow=nowD.getDay(),changed=false;plrReminders.forEach(function(r){if(!r.enabled||r.time!==hm||r.lastFired===day)return;if(r.repeat==="weekdays"&&(dow===0||dow===6))return;r.lastFired=day;changed=true;toast10("⏰ "+r.text);if(r.repeat==="once")r.enabled=false;});if(changed){savePlrReminders();renderPlrReminders();}}
+setInterval(checkPlrReminders,30000);document.addEventListener("visibilitychange",function(){if(!document.hidden)checkPlrReminders();});
+
+/* Quick actions menu. */
+var quick=document.createElement("div");quick.innerHTML='<button id="plrQuickBtn" type="button" aria-label="Быстрые действия" title="Быстрые действия">＋</button><div id="plrQuickPanel" hidden><button type="button" data-quick="task">＋ Новая задача</button><button type="button" data-quick="today">Сегодня</button><button type="button" data-quick="schedule">Открыть расписание</button><button type="button" data-quick="challenges">Открыть испытания</button><button type="button" data-quick="stats">Моя статистика</button><button type="button" data-quick="reminder">Добавить напоминание</button></div>';
+document.body.appendChild(quick);
+$("plrQuickBtn").addEventListener("click",function(){$("plrQuickPanel").hidden=!$("plrQuickPanel").hidden;});
+$("plrQuickPanel").addEventListener("click",function(e){var b=e.target.closest("[data-quick]");if(!b)return;var a=b.dataset.quick;$("plrQuickPanel").hidden=true;if(a==="task"){showTab("plan");setTimeout(function(){$("newTask").focus();},80);}else if(a==="today"){showTab("plan");$("todayBtn").click();}else if(a==="schedule")showTab("sched");else if(a==="challenges")showTab("chal");else if(a==="stats")showTab("stat");else if(a==="reminder"){showTab("set");setTimeout(function(){$("plrReminderText").focus();},80);}});
+document.addEventListener("click",function(e){if(!e.target.closest("#plrQuickBtn,#plrQuickPanel"))$("plrQuickPanel").hidden=true;});
+
+/* Weekly quote: original short lines, one stable quote for the current ISO-like week. */
+function renderWeeklyQuote(){var box=$("plrWeeklyQuote");if(!box)return;var q=["Не обязательно видеть весь путь, чтобы сделать следующий шаг.","План — это опора, а не повод ругать себя.","Маленькое действие становится привычкой, когда для него есть место.","Последовательность важнее идеального старта.","Хороший план оставляет пространство для жизни.","Прогресс — это не только скорость, но и возвращение к важному.","Не усложняй следующий шаг: сделай его выполнимым.","Отдых помогает сохранять темп, а не терять его.","То, что измеряешь спокойно, проще улучшать разумно.","Не каждый день должен быть рекордным, чтобы месяц был ценным."];var n=new Date(),start=new Date(n.getFullYear(),0,1),week=Math.floor(((n-start)/86400000+start.getDay()+6)%365/7);var text=q[(week+ n.getFullYear())%q.length];box.innerHTML='<div class="plr-quote-label">Цитата недели · Planer</div><blockquote>«'+esc(text)+'»</blockquote><small>Новая фраза обновляется раз в неделю.</small>';}
+renderWeeklyQuote();
+
+/* Subtle metric highlights when numeric values change; no persistent data is stored. */
+if(window.MutationObserver){
+  var metricObserver=new MutationObserver(function(records){records.forEach(function(r){var el=r.target.nodeType===3?r.target.parentElement:r.target;if(!el||!el.matches||!el.matches(".stat b,.dec-metric b,.dec-ring b,.dec-overview-card strong"))return;el.classList.remove("plr-number-pop");void el.offsetWidth;el.classList.add("plr-number-pop");var parent=el.closest(".stat,.dec-metric,.dec-overview-card");if(parent){parent.classList.remove("plr-flash");void parent.offsetWidth;parent.classList.add("plr-flash");}});});
+  metricObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
+}
+
+/* Secret monthly note: hidden behind the existing seven-click logo easter egg. */
+var secretMessages=["Ты не обязан превращать каждый день в достижение.","Иногда лучший прогресс — вовремя заметить, что тебе нужен отдых.","Не сравнивай черновик своей жизни с чьей-то витриной.","Если пришлось начать заново, это всё равно продолжение пути.","Пусть в этом месяце останется место не только планам, но и неожиданным хорошим моментам.","Твои результаты важны, но ты важнее своих результатов."];
+function showMonthlySecret(){
+  var monthlySecretKey="planner:monthly-secret:"+(new Date().getFullYear())+"-"+pad(new Date().getMonth()+1),seen=false;
+  try{seen=localStorage.getItem(monthlySecretKey)==="1";}catch(e){}
+  if(!seen){var msg=secretMessages[(new Date().getMonth()+new Date().getFullYear())%secretMessages.length];toast10("✦ Секрет месяца: "+msg);try{localStorage.setItem(monthlySecretKey,"1");}catch(e){}if(S.set.fx)burst(28,.55);haptic("success");}
+  else toast10("Ты уже нашёл послание этого месяца. Следующее появится позже.");
+}
+
+/* Apply challenge date rule to numeric month selector and keep legacy data untouched. */
+renderCh();renderDailyChains();renderChallengeAdvisor();renderPlrReminders();
+if($("pageDec")&&!$("pageDec").hidden){renderDecember();}
+
 
 })();
 </script>
