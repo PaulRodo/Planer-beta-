@@ -4,7 +4,6 @@ var WORKER_URL="https://planer.p41286529.workers.dev";      // адрес Worker
 var MIN_READ=0.3;       // доля времени чтения, до которой тест закрыт
 var BONUS=20;           // бонус XP за тест без ошибок
 var items=[], loaded=false, cur=null, pending=null, bottom=false, t0=0;
-
 var page=document.createElement("div"); page.id="pageArt"; page.hidden=true;
 $("pageChal").parentNode.insertBefore(page,$("pageChal"));
 var btn=document.createElement("button"); btn.className="tab"; btn.id="tabArt"; btn.setAttribute("role","tab");
@@ -13,7 +12,6 @@ $("tabChal").insertAdjacentElement("afterend",btn);
 TABS.art=["tabArt","pageArt"];
 btn.addEventListener("click",function(){ showTab("art"); });
 try{ posInd(); }catch(e){}
-
 var st=document.createElement("style");
 st.textContent=".art-r{max-width:680px;margin:0 auto}.art-r h1{font-size:1.4rem;margin:.4em 0}.art-r h2{font-size:1.15rem;margin:1.6em 0 .4em}"
 +".art-r h3{font-size:1.02rem}.art-r p,.art-r li{line-height:1.7}.art-r blockquote{margin:12px 0;padding:10px 14px;border-left:4px solid var(--accent);background:var(--soft);border-radius:8px}"
@@ -34,13 +32,11 @@ st.textContent+=".art-fig{margin:16px 0;padding:12px;border:1px solid var(--bord
 +".bt{height:12px;background:var(--border);border-radius:6px;overflow:hidden}.bt i{display:block;height:100%;background:var(--accent);border-radius:6px}"
 +".fl{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.fs{padding:6px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:.88rem}.fa{color:var(--accent)}";
 document.head.appendChild(st);
-
 var _show=showTab; showTab=function(n){ _show(n); if(n==="art") render(); };
 
 function A(){ if(!S.g.art||typeof S.g.art!=="object") S.g.art={}; return S.g.art; }
 function xp(){ var s=0,a=(S.g&&S.g.art)||{}; Object.keys(a).forEach(function(k){ s+=+(a[k]&&a[k][1])||0; }); return s; }
 function fd(d){ var p=d.split("-"); return +p[2]+" "+MONTHS_GEN[p[1]-1]; }
-
 function chart(j){
   var d=j.data||[], mx=j.max||Math.max.apply(null,d.map(function(r){ return +r[1]||0; }).concat([1])), u=j.unit||"";
   return '<figure class="art-fig">'+(j.title?'<figcaption><b>'+esc(j.title)+'</b></figcaption>':'')+d.map(function(r){
@@ -51,7 +47,16 @@ function flow(j){
   var s=(j.steps||[]).map(function(t,i){ return '<span class="fs">'+(i+1)+'. '+esc(t)+'</span>'; }).join('<b class="fa">→</b>');
   return '<figure class="art-fig">'+(j.title?'<figcaption><b>'+esc(j.title)+'</b></figcaption>':'')+'<div class="fl">'+s+(j.loop?'<b class="fa">↻</b>':'')+'</div>'+(j.src?'<small>'+esc(j.src)+'</small>':'')+'</figure>';
 }
-function widget(kind,txt){ try{ var j=JSON.parse(txt); return kind==="chart"?chart(j):flow(j); }catch(e){ return '<figure class="art-fig">⚠ Не удалось разобрать график</figure>'; } }
+function image(j){
+  var src=String(j.src||"");
+  // Разрешаем только изображения из assets внутри content/YYYY-MM — без внешних URL и обхода каталогов.
+  if(!/^\.\/content\/\d{4}-\d{2}\/assets\/[\w.-]+\.(?:png|jpe?g|webp|svg)$/i.test(src))
+    return '<figure class="art-fig">⚠ Некорректный путь к изображению</figure>';
+  return '<figure class="art-fig">'+(j.title?'<figcaption><b>'+esc(j.title)+'</b></figcaption>':'')
+    +'<img loading="lazy" src="'+esc(src)+'" alt="'+esc(j.alt||j.title||"")+'">'
+    +(j.credit?'<small>'+esc(j.credit)+'</small>':'')+'</figure>';
+}
+function widget(kind,txt){ try{ var j=JSON.parse(txt); return kind==="chart"?chart(j):kind==="flow"?flow(j):kind==="image"?image(j):'<figure class="art-fig">⚠ Неизвестный блок</figure>'; }catch(e){ return '<figure class="art-fig">⚠ Не удалось разобрать блок</figure>'; } }
 function md(src,base){
   var out=[],list=null,para=[];
   function inl(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/(^|[^*])\*([^*\s][^*]*)\*/g,"$1<i>$2</i>"); }
@@ -60,7 +65,7 @@ function md(src,base){
   src.replace(/\r/g,"").split("\n").forEach(function(l){
     var m;
     if(!l.trim()){ fp(); fl(); return; }
-    if((m=l.match(/^@@(chart|flow)\s+(.*)$/))){ fp(); fl(); out.push(widget(m[1],m[2])); return; }
+    if((m=l.match(/^@@(chart|flow|image)\s+(.*)$/))){ fp(); fl(); out.push(widget(m[1],m[2])); return; }
     if((m=l.match(/^!\[([^\]]*)\]\(([\w.\/-]+)\)$/))&&m[2].indexOf("..")<0){ fp(); fl(); out.push('<figure class="art-fig"><img loading="lazy" src="'+(base||"")+m[2]+'" alt="'+esc(m[1])+'"><figcaption>'+esc(m[1])+'</figcaption></figure>'); return; }
     if((m=l.match(/^(#{2,3})\s+(.*)/))){ fp(); fl(); out.push("<h"+m[1].length+">"+inl(m[2])+"</h"+m[1].length+">"); return; }
     if((m=l.match(/^>\s?(.*)/))){ fp(); fl(); out.push("<blockquote>"+inl(m[1])+"</blockquote>"); return; }
@@ -69,7 +74,6 @@ function md(src,base){
   });
   fp(); fl(); return out.join("");
 }
-
 function fetchAll(cb){
   if(loaded) return cb();
   var d=new Date(), ms=[];
@@ -82,7 +86,6 @@ function fetchAll(cb){
   });
 }
 function dot(){ btn.classList.toggle("hasnew",items.some(function(a){ return a.date<=todayKey&&!A()[a.id]; })); }
-
 function render(){
   if(pending){ var p=pending; pending=null; return openArt(p); }
   if(cur) return openArt(cur.id);
@@ -105,7 +108,6 @@ page.addEventListener("click",function(e){
   if(b.dataset.id) openArt(b.dataset.id);
   if(b.id==="artBack"){ cur=null; render(); }
 });
-
 function openArt(id){
   fetchAll(function(){
     var a=items.filter(function(x){ return x.id===id; })[0];
@@ -122,7 +124,6 @@ function openArt(id){
     }).catch(function(){ $("artBody").textContent="Не удалось загрузить статью."; });
   });
 }
-
 function prog(){
   var b=$("artBody"); if(!b||!cur||!$("artPct")) return;
   var ph=document.querySelector(".art-ph"), tp=document.querySelector(".art-top"), pr=$("artProbe");
@@ -147,7 +148,6 @@ function markRead(a){
   var tg=window.Telegram&&Telegram.WebApp; if(!WORKER_URL||!tg||!tg.initData) return;
   fetch(WORKER_URL+"/read",{method:"POST",headers:{"Content-Type":"application/json","X-Init-Data":tg.initData},body:JSON.stringify({id:a.id})}).catch(function(){});
 }
-
 function quiz(a){
   var h='<h2>Проверь себя</h2>';
   a.quiz.forEach(function(q,i){
@@ -173,7 +173,6 @@ function grade(a){
   }
   $("artRes").innerHTML=pass?"Засчитано: "+ok+"/"+n+(first?"":" (XP за эту статью уже получен)"):"Пока не засчитано: "+ok+"/"+n+". Перечитай статью и попробуй ещё раз.";
 }
-
 var m=(location.search+location.hash).match(/article=([\w-]+)/);
 if(m){ pending=m[1]; showTab("art"); } else fetchAll(dot);
 window.Art={xp:xp};
