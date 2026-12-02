@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<!-- Планер задач · сборка 24 -->
+<!-- Планер задач · сборка 25 -->
 <html lang="ru">
 <head>
 <script>
 /* Самообновление. Номер сборки ОДИН и тот же здесь и в version.json — при каждом релизе поднимай оба.
    Если на сайте сборка новее, страница перезагружается с ?v=N и обходит кэш Telegram.
    Проверка идёт при запуске и каждый раз, когда мини-апп снова открывают из свёрнутого состояния. */
-window.APP_BUILD=24;
+window.APP_BUILD=25;
 (function(){
   function check(){ try{
     fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -630,6 +630,106 @@ button:active{transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){.bday-cake,.birthday-modal-cake,.birthday-modal-card,.birthday-mode .top::after{animation:none!important}}
 
 </style>
+
+<style id="build25-premium">
+/* Build 25 · спокойная premium-система: чистая типографика, глубина и мягкие акценты */
+:root{--p-shadow:0 12px 34px rgba(21,34,58,.075);--p-shadow-hover:0 18px 42px rgba(21,34,58,.12);--p-line:color-mix(in srgb,var(--border) 76%,transparent);--p-glow:color-mix(in srgb,var(--accent) 18%,transparent)}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{background:radial-gradient(ellipse at 8% 0%,color-mix(in srgb,var(--accent) 11%,transparent),transparent 42%),radial-gradient(ellipse at 95% 16%,color-mix(in srgb,#6bb9a2 9%,transparent),transparent 38%),linear-gradient(145deg,var(--bg),color-mix(in srgb,var(--bg) 88%,var(--surface)) 52%,var(--bg));background-attachment:fixed}
+.wrap{max-width:1120px;padding:24px 20px 46px}
+.top{padding:15px 18px;margin:0 0 16px;border:1px solid var(--p-line);border-radius:22px;background:color-mix(in srgb,var(--surface) 84%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:var(--p-shadow)}
+.hello h1{font-size:clamp(1.55rem,4vw,2.1rem);letter-spacing:-.045em}
+.hsub{letter-spacing:.005em}
+.tabs{gap:5px;padding:6px;border:1px solid var(--p-line);border-radius:17px;background:color-mix(in srgb,var(--surface) 82%,transparent);box-shadow:0 7px 22px rgba(25,35,55,.055);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tab{border:0!important;border-radius:11px!important;padding:10px 14px!important;font-weight:700;letter-spacing:-.01em}
+.tab.on{background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 20%,transparent),0 4px 12px color-mix(in srgb,var(--accent) 10%,transparent)}
+.tab.on::after{width:5px;height:5px;margin-left:5px;animation:ux-dot 2.2s ease-in-out infinite}
+.card{border:1px solid var(--p-line);border-radius:22px;box-shadow:var(--p-shadow);background:color-mix(in srgb,var(--surface) 96%,transparent);}
+.card:hover{transform:translateY(-1px);box-shadow:var(--p-shadow-hover)}
+.card h2,.head h2{letter-spacing:-.025em}
+.btn,.add button{border-radius:12px;box-shadow:0 7px 17px color-mix(in srgb,var(--accent) 18%,transparent);font-weight:750}
+.nav button,.today-btn,.ico,.del,.link,.theme{border-radius:11px}
+.fld,.add input,.opts select,.opts input[type=time],.sch-add input{border-radius:12px;border-color:var(--p-line);background:color-mix(in srgb,var(--bg) 78%,var(--surface))}
+.fld:focus,.add input:focus,.opts select:focus{border-color:color-mix(in srgb,var(--accent) 55%,var(--border));box-shadow:0 0 0 4px var(--p-glow)}
+.stat{border:1px solid color-mix(in srgb,var(--border) 50%,transparent);box-shadow:inset 0 1px rgba(255,255,255,.25)}
+.day{border-radius:12px;font-weight:650}
+.day.today{box-shadow:inset 0 0 0 1px var(--accent),0 0 0 3px color-mix(in srgb,var(--accent) 10%,transparent)}
+.day.all{background:linear-gradient(145deg,color-mix(in srgb,var(--ok) 90%,white),var(--ok));box-shadow:0 3px 9px color-mix(in srgb,var(--ok) 18%,transparent)}
+.task,.ev,.wd,.ach,.chc{border-color:var(--p-line)}
+.chc{overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--surface) 98%,var(--section-tone)),var(--surface))}
+#pagePlan .card,#pageSched .card,#pageStat .card,#pageAch .card,#pageSet .card{border-top-width:2px}
+#toast{border-color:color-mix(in srgb,var(--accent) 36%,var(--border));box-shadow:0 14px 36px rgba(0,0,0,.18);backdrop-filter:blur(15px)}
+.sync{border-radius:99px;background:color-mix(in srgb,var(--surface) 85%,transparent);box-shadow:0 3px 12px rgba(20,30,50,.06)}
+/* Декабрьская вкладка */
+#pageDec{display:flex;flex-direction:column;gap:15px;animation:ux-page-in .35s ease both}
+.dec-panel{min-width:0;padding:18px;border:1px solid var(--p-line);border-radius:22px;background:color-mix(in srgb,var(--surface) 96%,transparent);box-shadow:var(--p-shadow)}
+.dec-hero{position:relative;overflow:hidden;padding:clamp(20px,4vw,32px);border:1px solid color-mix(in srgb,#8bb6dc 32%,var(--border));background:radial-gradient(ellipse at 92% 5%,rgba(126,185,225,.23),transparent 42%),radial-gradient(ellipse at 0% 100%,rgba(119,161,205,.14),transparent 48%),linear-gradient(135deg,color-mix(in srgb,#162c49 95%,var(--surface)),color-mix(in srgb,#2d4d70 87%,var(--surface)));color:#f5f8fc;box-shadow:0 18px 48px rgba(20,42,70,.19)}
+.dec-hero:after{content:"✧   ·   ❄   ·   ✦   ·   ❄";position:absolute;right:22px;top:17px;color:rgba(255,255,255,.28);font-size:clamp(1.2rem,4vw,2.1rem);letter-spacing:.4em;pointer-events:none}
+.dec-kicker{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border:1px solid rgba(255,255,255,.2);border-radius:99px;background:rgba(255,255,255,.09);font-size:.68rem;letter-spacing:.16em;font-weight:850;color:#dcecff}
+.dec-hero h2{font-size:clamp(1.55rem,4.5vw,2.45rem);line-height:1.12;letter-spacing:-.045em;margin:13px 0 8px;color:#fff}
+.dec-hero p{max-width:680px;margin:0;color:rgba(244,248,255,.78);font-size:.93rem;line-height:1.55}
+.dec-hero-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative;z-index:1}
+.dec-hero-actions button{border:1px solid rgba(255,255,255,.22);border-radius:11px;padding:9px 12px;background:rgba(255,255,255,.1);color:#fff;font-size:.8rem;font-weight:750;backdrop-filter:blur(8px)}
+.dec-hero-actions button.primary{background:#e8f3ff;color:#18324e;border-color:#e8f3ff}
+.dec-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dec-overview-card{display:flex;align-items:center;gap:12px;min-width:0;padding:13px;border:1px solid var(--p-line);border-radius:18px;background:var(--surface);box-shadow:var(--p-shadow)}
+.dec-ring{--ring:0;--ring-color:var(--accent);width:54px;height:54px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ring-color) calc(var(--ring)*1%),color-mix(in srgb,var(--soft) 86%,var(--border)) 0);position:relative;box-shadow:0 4px 12px color-mix(in srgb,var(--ring-color) 12%,transparent)}
+.dec-ring:before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--surface);box-shadow:inset 0 1px 3px rgba(0,0,0,.08)}
+.dec-ring b{position:relative;font-size:.75rem;font-variant-numeric:tabular-nums}
+.dec-overview-card strong{display:block;font-size:.83rem;line-height:1.25}
+.dec-overview-card small{display:block;margin-top:3px;color:var(--muted);font-size:.7rem;line-height:1.3}
+.dec-overview-card:nth-child(2) .dec-ring{--ring-color:#4c9f83}.dec-overview-card:nth-child(3) .dec-ring{--ring-color:#a17acb}.dec-overview-card:nth-child(4) .dec-ring{--ring-color:#c9954e}
+.dec-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.dec-section-head h2{font-size:1.06rem;margin:0;letter-spacing:-.025em}
+.dec-muted{color:var(--muted);font-size:.8rem;line-height:1.5}
+.dec-map{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.dec-map-day{position:relative;min-width:0;min-height:54px;border:1px solid var(--p-line);border-radius:13px;background:var(--soft);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 2px;font-weight:750;transition:transform .16s,box-shadow .16s,border-color .16s,background .16s}
+.dec-map-day:hover{transform:translateY(-2px);box-shadow:0 7px 15px rgba(20,34,54,.09)}
+.dec-map-day.selected{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface));box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 16%,transparent)}
+.dec-map-day.today:after{content:"";position:absolute;top:5px;right:6px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.dec-map-day .dots{display:flex;gap:3px;height:5px;margin:0}.dec-map-day .dots i{width:5px;height:5px;border-radius:50%;background:var(--border)}
+.dec-map-day[data-score="1"] .dots i:nth-child(-n+1){background:#6b91cc}.dec-map-day[data-score="2"] .dots i:nth-child(-n+2){background:#8c78c7}.dec-map-day[data-score="3"] .dots i:nth-child(-n+3){background:#4b9d88}.dec-map-day[data-score="4"] .dots i{background:#d0a04e}
+.dec-map-day small{font-size:.59rem;color:var(--muted);line-height:1}
+.dec-day-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.dec-day-head h2{margin:0;font-size:1.18rem;letter-spacing:-.03em}.dec-day-head p{margin:4px 0 0;color:var(--muted);font-size:.78rem}
+.dec-challenge-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.dec-challenge{min-width:0;padding:15px;border:1px solid var(--p-line);border-radius:17px;background:linear-gradient(150deg,color-mix(in srgb,var(--surface) 96%,var(--dec-tone)),var(--surface));box-shadow:inset 0 1px rgba(255,255,255,.3)}
+.dec-challenge:nth-child(1){--dec-tone:#6f8fba}.dec-challenge:nth-child(2){--dec-tone:#6aa995}.dec-challenge:nth-child(3){--dec-tone:#a68ac3}.dec-challenge:nth-child(4){--dec-tone:#c59b5e}
+.dec-challenge-top{display:flex;align-items:center;gap:10px;margin-bottom:11px}.dec-challenge-icon{display:grid;place-items:center;width:39px;height:39px;flex:none;border-radius:13px;background:color-mix(in srgb,var(--dec-tone) 15%,var(--surface));color:var(--dec-tone);font-size:1.2rem}
+.dec-challenge h3{margin:0;font-size:.94rem;letter-spacing:-.02em}.dec-challenge p{margin:3px 0 0;font-size:.72rem;color:var(--muted)}
+.dec-checkrow{display:flex;align-items:center;gap:8px;margin:8px 0;padding:9px 10px;border:1px solid var(--p-line);border-radius:11px;background:color-mix(in srgb,var(--surface) 80%,var(--soft));font-size:.82rem;font-weight:650}
+.dec-checkrow input{width:17px;height:17px;accent-color:var(--accent)}
+.dec-field{display:flex;flex-direction:column;gap:5px;margin:9px 0}.dec-field label{font-size:.74rem;font-weight:750;color:var(--muted)}
+.dec-field input,.dec-field textarea,.dec-field select{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--p-line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit;font-size:.84rem}
+.dec-field textarea{resize:vertical;min-height:68px;line-height:1.5}
+.dec-inline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dec-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.dec-actions button{border:1px solid var(--p-line);border-radius:10px;background:var(--soft);color:var(--text);padding:8px 10px;font-weight:700;font-size:.77rem}.dec-actions button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.dec-moods{display:flex;gap:6px;flex-wrap:wrap}.dec-mood{width:38px;height:38px;border:1px solid var(--p-line);border-radius:11px;background:var(--soft);font-size:1.15rem;filter:grayscale(.45);opacity:.72}.dec-mood.on{filter:none;opacity:1;border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface));box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 9%,transparent)}
+.dec-timer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding:10px;border:1px solid var(--p-line);border-radius:12px;background:var(--soft)}.dec-timer strong{font-variant-numeric:tabular-nums;font-size:1rem}.dec-timer small{display:block;color:var(--muted);font-size:.68rem}.dec-timer button{padding:7px 10px;border:0;border-radius:9px;background:var(--accent);color:white;font-size:.75rem;font-weight:800}
+.dec-report-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.dec-report-grid textarea{min-height:78px}
+.dec-dual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dec-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.dec-metric{padding:11px;border-radius:13px;background:var(--soft);border:1px solid var(--p-line);min-width:0}.dec-metric b{font-size:1.2rem;display:block;font-variant-numeric:tabular-nums}.dec-metric small{font-size:.68rem;color:var(--muted)}
+.dec-feed{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto;padding-right:3px}.dec-feed-item{padding:11px 12px;border:1px solid var(--p-line);border-radius:12px;background:var(--soft)}.dec-feed-item b{font-size:.8rem}.dec-feed-item p{margin:4px 0 0;font-size:.8rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.dec-boss{background:radial-gradient(ellipse at 90% 0%,rgba(117,177,220,.19),transparent 45%),linear-gradient(145deg,color-mix(in srgb,#172b44 94%,var(--surface)),color-mix(in srgb,#304b68 88%,var(--surface)));color:#f3f7fc;border:1px solid rgba(130,175,215,.3)}.dec-boss h2{color:#fff}.dec-boss .dec-muted{color:rgba(238,246,255,.7)}
+.dec-meter{height:10px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.14);margin:12px 0}.dec-meter i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#6bb9e7,#b8e4f2,#e4cb8a);box-shadow:0 0 14px rgba(130,205,238,.32);transition:width .5s ease}
+.dec-quest{background:linear-gradient(145deg,color-mix(in srgb,#f0e5c7 38%,var(--surface)),var(--surface));border-color:color-mix(in srgb,#caa65a 28%,var(--border))}
+.dec-artifacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.dec-artifact{padding:12px 8px;text-align:center;border:1px solid var(--p-line);border-radius:14px;background:var(--soft);opacity:.45;filter:grayscale(1)}.dec-artifact.unlocked{opacity:1;filter:none;background:linear-gradient(145deg,color-mix(in srgb,#d9e8f5 38%,var(--surface)),var(--surface));border-color:color-mix(in srgb,#8bb7dc 48%,var(--border));box-shadow:0 6px 18px rgba(74,123,166,.1)}.dec-artifact span{display:block;font-size:1.55rem}.dec-artifact b{display:block;font-size:.72rem;margin-top:4px}.dec-artifact small{display:block;font-size:.62rem;color:var(--muted);margin-top:3px}
+.dec-achievements{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.dec-ach{padding:10px;border:1px solid var(--p-line);border-radius:12px;background:var(--soft);min-width:0}.dec-ach.unlocked{background:color-mix(in srgb,var(--ok) 8%,var(--surface));border-color:color-mix(in srgb,var(--ok) 35%,var(--border))}.dec-ach b{font-size:.75rem;display:block}.dec-ach small{font-size:.66rem;color:var(--muted)}
+.dec-wrapped{background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 42%),var(--surface)}
+.dec-archive-item{padding:11px;border:1px solid var(--p-line);border-radius:12px;margin:7px 0;background:var(--soft);font-size:.8rem}
+.dec-local-note{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#d8a34d 10%,var(--surface));border:1px solid color-mix(in srgb,#d8a34d 28%,var(--border));font-size:.75rem;color:var(--muted);line-height:1.45}
+.dec-save-status{font-size:.72rem;color:var(--ok);font-weight:700;min-height:1em}
+body.dec-winter{background:radial-gradient(ellipse at 5% 0%,rgba(111,171,218,.15),transparent 40%),radial-gradient(ellipse at 95% 12%,rgba(180,208,235,.16),transparent 38%),linear-gradient(150deg,var(--bg),color-mix(in srgb,var(--bg) 89%,#b4d2ec) 52%,var(--bg));background-attachment:fixed}
+body.dec-winter .card,body.dec-winter .dec-panel{box-shadow:0 13px 34px rgba(35,67,103,.085),inset 0 1px rgba(255,255,255,.4)}
+body.dec-winter .tabs{border-color:rgba(117,166,208,.22)}
+@media(max-width:850px){.dec-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.dec-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.wrap{padding:14px 11px 32px}.top{padding:12px 13px;border-radius:18px}.tabs{gap:3px;padding:4px;border-radius:14px}.tab{padding:9px 10px!important}.dec-challenge-grid,.dec-dual{grid-template-columns:minmax(0,1fr)}.dec-report-grid{grid-template-columns:minmax(0,1fr)}.dec-artifacts{grid-template-columns:repeat(2,minmax(0,1fr))}.dec-achievements{grid-template-columns:repeat(2,minmax(0,1fr))}.dec-map{gap:5px}.dec-map-day{min-height:48px;border-radius:10px}.dec-overview-card{padding:10px;gap:8px}.dec-ring{width:48px;height:48px}.dec-panel{padding:14px;border-radius:18px}}
+@media(prefers-reduced-motion:reduce){.dec-map-day,.dec-ring,.dec-meter i,.dec-overview-card,.dec-panel{transition:none!important;animation:none!important}}
+@media print{body>*{visibility:hidden!important}#pageDec,#pageDec *{visibility:visible!important}#pageDec{position:absolute;inset:0;width:100%;background:#fff!important}#pageDec .dec-hero{print-color-adjust:exact;-webkit-print-color-adjust:exact}#pageDec button{display:none!important}.dec-panel{break-inside:avoid;box-shadow:none!important}}
+</style>
+
 </head>
 <body>
 <div id="season" aria-hidden="true"></div>
@@ -667,6 +767,7 @@ button:active{transform:scale(.97)}
     <button class="tab on" id="tabPlan" role="tab" aria-selected="true">Задачи</button>
     <button class="tab" id="tabSched" role="tab" aria-selected="false">Расписание</button>
     <button class="tab" id="tabChal" role="tab" aria-selected="false">Испытания</button>
+    <button class="tab" id="tabDec" role="tab" aria-selected="false">❄ Декабрь</button>
     <button class="tab" id="tabStat" role="tab" aria-selected="false">Статистика</button>
     <button class="tab" id="tabAch" role="tab" aria-selected="false">Достижения</button>
     <button class="tab" id="tabSet" role="tab" aria-selected="false">Настройки</button>
@@ -820,6 +921,41 @@ button:active{transform:scale(.97)}
     </div>
     <div class="empty" id="chEmpty">В этом месяце пока нет испытаний.</div>
     <div class="chgrid" id="chList"></div>
+  </div>
+
+  <!-- ========== DECEMBER EDITION · локальные данные, не отправляются в Telegram CloudStorage ========== -->
+  <div id="pageDec" hidden>
+    <section class="dec-hero">
+      <span class="dec-kicker">❄ DECEMBER EDITION · 2026</span>
+      <h2>Четыре испытания.<br>Один месяц.</h2>
+      <p>Личная панель декабря: отмечай привычки, веди дневник, учитывай время и собирай историю месяца. Данные этого раздела хранятся отдельно на этом устройстве и не занимают место в облаке Telegram.</p>
+      <div class="dec-hero-actions">
+        <button class="primary" data-dec-action="export">↓ Скачать копию данных</button>
+        <button data-dec-action="archive">Сохранить снимок в архив</button>
+        <button data-dec-action="winter">❄ Зимнее оформление</button>
+        <button data-dec-action="print">Распечатать итоги</button>
+      </div>
+      <div class="dec-save-status" id="decSaveStatus" style="color:#c8f2dc;margin-top:10px">Данные сохраняются автоматически на этом устройстве</div>
+    </section>
+    <div id="decOverview" class="dec-overview"></div>
+    <section class="dec-panel">
+      <div class="dec-section-head"><div><h2>🗓 Карта декабря</h2><div class="dec-muted">Нажми на день, чтобы открыть его записи</div></div><span class="dec-muted" id="decMapSummary"></span></div>
+      <div id="decCalendar" class="dec-map"></div>
+    </section>
+    <section class="dec-panel" id="decDayPanel"><div id="decDayDetail"></div></section>
+    <div class="dec-dual">
+      <section class="dec-panel dec-boss" id="decBoss"></section>
+      <section class="dec-panel dec-quest" id="decQuest"></section>
+    </div>
+    <section class="dec-panel"><div class="dec-section-head"><div><h2>🌙 Вечерний отчёт</h2><div class="dec-muted">Коротко зафиксируй, каким получился день</div></div></div><div id="decReport"></div></section>
+    <section class="dec-panel"><div class="dec-section-head"><div><h2>📓 Мой дневник</h2><div class="dec-muted">Лента записей, настроений и музыкальных заметок</div></div></div><div id="decJournalFeed" class="dec-feed"></div></section>
+    <section class="dec-panel"><div class="dec-section-head"><div><h2>📊 Центр активности</h2><div class="dec-muted">Сводка по выбранному месяцу</div></div></div><div id="decActivity"></div></section>
+    <section class="dec-panel"><div class="dec-section-head"><div><h2>🏅 Достижения месяца</h2><div class="dec-muted">Отдельная коллекция — без списания и начисления XP</div></div></div><div id="decAchievements" class="dec-achievements"></div></section>
+    <section class="dec-panel"><div class="dec-section-head"><div><h2>✨ Зимние артефакты</h2><div class="dec-muted">Открываются за этапы босса и результаты месяца</div></div></div><div id="decArtifacts" class="dec-artifacts"></div></section>
+    <section class="dec-panel dec-wrapped"><div class="dec-section-head"><div><h2>🎁 December Wrapped</h2><div class="dec-muted">Итоги декабря и финальный экзамен месяца</div></div><button class="today-btn" data-dec-action="wrapped">Обновить итоги</button></div><div id="decWrapped"></div><div class="dec-report-grid" id="decFinalExam" style="margin-top:12px"></div><div class="dec-actions"><button class="primary" data-dec-action="save-exam">Сохранить ответы финального экзамена</button><button data-dec-action="print">Сохранить отчёт в PDF</button></div></section>
+    <section class="dec-panel"><div class="dec-section-head"><div><h2>🗄 Архив испытаний</h2><div class="dec-muted">Снимки добавляются в архив, исходные записи не удаляются</div></div></div><div id="decArchive"></div></section>
+    <div class="dec-local-note"><span>🔒</span><span><b>Локальное хранилище.</b> Декабрьские записи, дневник, таймеры и архив не отправляются в Telegram CloudStorage. Они не увеличивают число облачных ключей и не меняют старые данные. Чтобы перенести их на другое устройство или сохранить отдельно, скачивай локальную копию этой панели.</span></div>
+    <input type="file" id="decImportFile" accept=".json,application/json" hidden>
   </div>
 
   <!-- ========== СТАТИСТИКА ========== -->
@@ -1723,12 +1859,26 @@ function selDayOf(it){
   var isCur=(chY===now.getFullYear()&&chM===now.getMonth());
   return chSel[it.id]||(isCur?now.getDate():new Date(chY,chM+1,0).getDate());
 }
+function updateChallengeCardView(card,it){
+  if(!card||!it) return;
+  var num=it.type==="num", count=new Date(chY,chM+1,0).getDate(), done=0, total=0;
+  for(var d=1;d<=count;d++){ if(itOn(it,d)) done++; if(num) total+=(+it.vals[d]||0); }
+  var goal=+it.goal||0, pv=num?(goal?Math.round(total/goal*100):0):pct(done,count);
+  var set=chainSet(it), streak=curRun(set,(chY===now.getFullYear()&&chM===now.getMonth())?todayKey:key(chY,chM,count),(chY===now.getFullYear()&&chM===now.getMonth()));
+  var best=bestRun(set), bar=card.querySelector(".bar>div"), stats=card.querySelectorAll(".stats .stat");
+  if(bar) bar.style.width=Math.max(0,Math.min(100,pv))+"%";
+  if(stats[0]){var b0=stats[0].querySelector("b"),s0=stats[0].querySelector("span");if(b0)b0.textContent=pv+"%";if(s0)s0.textContent=num?(fmtFull(total)+(goal?" из "+fmtFull(goal):"")+(it.unit?" "+it.unit:"")):(done+" из "+count+" дней");}
+  if(stats[1]){stats[1].querySelector("b").textContent=streak;}
+  if(stats[2]){stats[2].querySelector("b").textContent=best;}
+}
 function saveVal(card,it){
   var inp=card.querySelector('[data-f="val"]'), d=selDayOf(it);
   var v=parseFloat(String(inp.value).replace(",","."));
   var before=bestRun(chainSet(it));
   if(!(v>0)) delete it.vals[d]; else it.vals[d]=Math.round(v*100)/100;
-  haptic(v>0?"light":"select"); save(); renderCh(); awardCheck(it,before);
+  var b=card.querySelector('[data-d="'+d+'"]');
+  if(b){ b.classList.toggle("all",!!it.vals[d]); b.classList.add("sel"); b.innerHTML=String(d)+(it.vals[d]?"<small>"+fmtN(it.vals[d])+"</small>":""); b.setAttribute("aria-label",d+" "+MONTHS_GEN[chM]+(it.vals[d]?", значение "+fmtN(it.vals[d]):", не отмечено")); }
+  haptic(v>0?"light":"select"); save(); updateChallengeCardView(card,it); awardCheck(it,before);
 }
 $("chList").addEventListener("click",function(e){
   var card=e.target.closest(".chc"); if(!card) return;
@@ -1747,20 +1897,31 @@ $("chList").addEventListener("click",function(e){
   }
   var b=e.target.closest("[data-d]"); if(!b) return;
   var d=+b.dataset.d;
-  if(it.type==="num"){ chSel[it.id]=d; chFocus={id:it.id,f:"val"}; haptic("select"); renderCh(); return; }
+  if(it.type==="num"){
+    chSel[it.id]=d; haptic("select");
+    card.querySelectorAll(".day[data-d]").forEach(function(x){x.classList.toggle("sel",+x.dataset.d===d);});
+    var lab=card.querySelector(".numin label"), inp=card.querySelector('[data-f="val"]');
+    if(lab) lab.textContent="Значение за "+d+" "+MONTHS_GEN[chM]+(it.unit?", "+it.unit:"");
+    if(inp){inp.value=it.vals[d]||"";}
+    return;
+  }
   var before=bestRun(chainSet(it)), was=!!it.done[d];
   if(was) delete it.done[d]; else it.done[d]=1;
-  haptic("light"); save(); renderCh();
-  if(!was){ var el=$("chList").querySelector('[data-id="'+it.id+'"] [data-d="'+d+'"]'); if(el) el.classList.add("pop"); awardCheck(it,before); }
+  /* Обновляем только одну ячейку и показатели карточки — весь список и страницу не перерисовываем. */
+  b.classList.toggle("all",!was); b.classList.remove("pop"); void b.offsetWidth;
+  b.textContent=String(d); if(!was){var sm=document.createElement("small");sm.textContent="✓";b.appendChild(sm);b.classList.add("pop");}
+  b.setAttribute("aria-label",d+" "+MONTHS_GEN[chM]+(was?", не отмечено":", выполнено"));
+  haptic("light"); save(); updateChallengeCardView(card,it);
+  if(!was) awardCheck(it,before);
 });
 $("chList").addEventListener("change",function(e){
   var f=e.target.dataset.f; if(!f||f==="val") return;
   var card=e.target.closest(".chc"), it=card&&chFind(card.dataset.id); if(!it) return;
   if(f==="name") it.name=e.target.value.slice(0,80);
-  else if(f==="type") it.type=e.target.value==="num"?"num":"check";
+  else if(f==="type"){it.type=e.target.value==="num"?"num":"check";save();renderCh();return;}
   else if(f==="goal") it.goal=Math.max(0,parseFloat(String(e.target.value).replace(",","."))||0);
   else if(f==="unit") it.unit=e.target.value.slice(0,14);
-  save(); setTimeout(renderCh,0);
+  save(); updateChallengeCardView(card,it);
 });
 $("chList").addEventListener("keydown",function(e){
   if(e.key==="Enter"&&e.target.dataset.f==="val"){
@@ -2891,7 +3052,7 @@ renderDay=function(){
 };
 
 /* ---------- Вкладки ---------- */
-var TABS={plan:["tabPlan","pagePlan"],sched:["tabSched","pageSched"],chal:["tabChal","pageChal"],stat:["tabStat","pageStat"],ach:["tabAch","pageAch"],set:["tabSet","pageSet"]};
+var TABS={plan:["tabPlan","pagePlan"],sched:["tabSched","pageSched"],chal:["tabChal","pageChal"],dec:["tabDec","pageDec"],stat:["tabStat","pageStat"],ach:["tabAch","pageAch"],set:["tabSet","pageSet"]};
 function showTab(name){
   Object.keys(TABS).forEach(function(n){
     var on=n===name;
@@ -2905,6 +3066,7 @@ function showTab(name){
   try{ $(TABS[name][0]).scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"}); }catch(e){}
   if(name==="sched") renderSched();
   if(name==="chal") renderCh();
+  if(name==="dec") renderDecember();
   if(name==="stat") renderStats();
   if(name==="ach") renderAch();
   if(name==="set") renderSettings();
@@ -4818,6 +4980,245 @@ window.Art={xp:xp};
   },900);
 
 })();
+
+
+/* ---------- Build 25: December Edition · локальная персональная панель ---------- */
+var DEC_LOCAL_KEY="planner:december-local:v1";
+var decYear=(new Date()).getFullYear();
+var decMonthKey=String(decYear)+"-12";
+var decSelectedDay=Math.min(31,Math.max(1,(new Date()).getMonth()===11?(new Date()).getDate():1));
+var decSaveTimer=null, decClockTimer=null;
+function decBlankMonth(){return {days:{},settings:{socialLimit:120,scaleName:"Энергия дня",scaleMax:10,winter:true},timer:null,archives:[],artifacts:{},secretQuests:{},finalExam:{}};}
+function decLoadLocal(){
+  var raw=null,o=null;try{raw=localStorage.getItem(DEC_LOCAL_KEY);o=raw?JSON.parse(raw):null;}catch(e){}
+  if(!o||typeof o!=="object"||o.version!==1)o={version:1,months:{},createdAt:Date.now()};
+  if(!o.months||typeof o.months!=="object")o.months={};
+  if(!o.months[decMonthKey])o.months[decMonthKey]=decBlankMonth();
+  var m=o.months[decMonthKey];
+  if(!m.days||typeof m.days!=="object")m.days={};
+  m.settings=Object.assign(decBlankMonth().settings,m.settings||{});
+  if(!m.archives)m.archives=[];if(!m.artifacts)m.artifacts={};if(!m.secretQuests)m.secretQuests={};if(!m.finalExam)m.finalExam={};
+  return o;
+}
+var decLocal=decLoadLocal();
+function decMonth(){return decLocal.months[decMonthKey];}
+function decKey(d){return decYear+"-12-"+pad(d);}
+function decDateName(d){return new Date(decYear,11,d).toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});}
+function decDay(d,create){var m=decMonth(),k=decKey(d);if(!m.days[k]&&create!==false)m.days[k]={noPorn:null,coldShower:0,sport:0,sportType:"",sportMinutes:0,journal:"",mood:"",musicDiary:"",musicMinutes:0,socialMinutes:"",report:{good:"",hard:"",next:""},scaleValue:5,secretDone:0,_touched:{}};if(m.days[k]&&!m.days[k]._touched)m.days[k]._touched={};return m.days[k]||null;}
+function decSave(show){
+  clearTimeout(decSaveTimer);decSaveTimer=setTimeout(function(){try{localStorage.setItem(DEC_LOCAL_KEY,JSON.stringify(decLocal));var el=document.getElementById("decSaveStatus");if(el)el.textContent="✓ Сохранено локально · "+new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});}catch(e){var el=document.getElementById("decSaveStatus");if(el)el.textContent="Не удалось сохранить: возможно, закончилось место браузера. Скачай локальную копию.";}},show?0:450);
+}
+function decEnsureSaved(){clearTimeout(decSaveTimer);try{localStorage.setItem(DEC_LOCAL_KEY,JSON.stringify(decLocal));}catch(e){}}
+function decEsc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function decNum(v,min,max){var n=parseFloat(String(v==null?"":v).replace(",","."));if(!isFinite(n))return min;return Math.max(min,Math.min(max,n));}
+function decProgress(){
+  var m=decMonth(),days=m.days,limit=decNum(m.settings.socialLimit,0,1440),out={noPorn:0,health:0,journal:0,digital:0,filled:0,sportMinutes:0,musicMinutes:0,socialMinutes:0,moodTotal:0,moodCount:0,points:0,allDays:0,byDay:{}};
+  for(var d=1;d<=31;d++){
+    var x=days[decKey(d)]||{},score=0;
+    if(x.noPorn===true){out.noPorn++;score++;}
+    if(x.coldShower&&x.sport){out.health++;score++;}
+    if(String(x.journal||"").trim()){out.journal++;score++;}
+    var social=x.socialMinutes===""||x.socialMinutes==null?null:decNum(x.socialMinutes,0,1440);
+    var digital=(+x.musicMinutes>=90)&&(social!==null&&social<=limit);
+    if(digital){out.digital++;score++;}
+    out.sportMinutes+=decNum(x.sportMinutes,0,1440);out.musicMinutes+=decNum(x.musicMinutes,0,1440);if(social!==null)out.socialMinutes+=social;
+    var mds=["😞","🙁","😐","🙂","😄"].indexOf(x.mood);if(mds>=0){out.moodTotal+=mds+1;out.moodCount++;}
+    if(x.journal||x.noPorn!==null||x.coldShower||x.sport||social!==null||+x.musicMinutes>0||x.report&&Object.keys(x.report).some(function(k){return !!x.report[k];}))out.filled++;
+    out.byDay[d]=score;out.points+=score;if(score===4)out.allDays++;
+  }
+  out.rings=[Math.round(out.noPorn/31*100),Math.round(out.health/31*100),Math.round(out.journal/31*100),Math.round(out.digital/31*100)];
+  out.average=Math.round(out.rings.reduce(function(a,b){return a+b;},0)/4);return out;
+}
+function decUpdateOverview(){
+  var box=document.getElementById("decOverview");if(!box)return;var p=decProgress(),names=["Недрочабрь","Ледяной душ + спорт","Дневник заметок","Соцсети + музыка"],subs=[p.noPorn+" / 31 день",p.health+" / 31 день",p.journal+" / 31 день",p.digital+" / 31 день"];
+  box.innerHTML=names.map(function(n,i){return '<div class="dec-overview-card"><div class="dec-ring" style="--ring:'+p.rings[i]+'"><b>'+p.rings[i]+'%</b></div><div><strong>'+n+'</strong><small>'+subs[i]+'</small></div></div>';}).join("");
+  var sm=document.getElementById("decMapSummary");if(sm)sm.textContent=p.filled+" дней с записями · "+p.average+"% средний прогресс";
+}
+function decDayScore(d){return decProgress().byDay[d]||0;}
+function decRenderCalendar(){
+  var box=document.getElementById("decCalendar");if(!box)return;var today=new Date(),h="";
+  for(var d=1;d<=31;d++){
+    var score=decDayScore(d),cls="dec-map-day"+(d===decSelectedDay?" selected":"")+(today.getFullYear()===decYear&&today.getMonth()===11&&today.getDate()===d?" today":"");
+    h+='<button type="button" class="'+cls+'" data-dec-day="'+d+'" data-score="'+score+'" aria-label="'+d+' декабря, выполнено '+score+' из 4 направлений"><span>'+d+'</span><span class="dots"><i></i><i></i><i></i><i></i></span><small>'+(score===4?"всё":" ")+'</small></button>';
+  }
+  box.innerHTML=h;decUpdateOverview();
+}
+function decMoodButtons(value){return ["😞","🙁","😐","🙂","😄"].map(function(x){return '<button type="button" class="dec-mood'+(value===x?" on":"")+'" data-dec-mood="'+x+'" aria-pressed="'+(value===x)+'" title="'+x+'">'+x+'</button>';}).join("");}
+function decTimerStatus(kind){var t=decMonth().timer;if(!t||t.kind!==kind)return null;return t;}
+function decTimerText(kind){var t=decTimerStatus(kind);if(!t)return "00:00";var sec=Math.max(0,Math.floor((Date.now()-t.startedAt)/1000)),mm=Math.floor(sec/60),ss=sec%60;return pad(mm)+":"+pad(ss);}
+function decTimerCard(kind,label){var t=decTimerStatus(kind);return '<div class="dec-timer"><div><small>'+label+'</small><strong class="dec-timer-value" data-dec-timer-value="'+kind+'">'+decTimerText(kind)+'</strong><small>'+(t?"Сессия идёт · день "+t.day:"Готов к запуску")+'</small></div><button type="button" data-dec-action="'+(t?"timer-stop":"timer-start")+'" data-kind="'+kind+'">'+(t?"Завершить":"Старт")+'</button></div>';}
+function decRenderDetail(){
+  var box=document.getElementById("decDayDetail");if(!box)return;var d=decSelectedDay,x=decDay(d),m=decMonth(),limit=m.settings.socialLimit;
+  var templates=[["free","Свободная запись",""],["day","Итоги дня","Сегодня произошло:\n\nЧто запомнилось больше всего:\n\nМысль дня:"],["good","Три хорошие вещи","1. \n2. \n3. "],["reflection","Самонаблюдение","Что я сегодня чувствовал:\n\nЧто оказалось сложным:\n\nЧто помогло справиться:"],["music","Музыкальный момент","Что сегодня слушал:\n\nКакая композиция особенно запомнилась и почему:"]];
+  var h='<div class="dec-day-head"><div><h2>📍 '+decEsc(decDateName(d))+'</h2><p>Все изменения сохраняются автоматически только на этом устройстве.</p></div><span class="dec-save-status" id="decDaySaveStatus"></span></div>';
+  h+='<div class="dec-challenge-grid">';
+  h+='<section class="dec-challenge"><div class="dec-challenge-top"><span class="dec-challenge-icon">🛡</span><div><h3>Недрочабрь</h3><p>Личная отметка цели без порно</p></div></div><label class="dec-checkrow"><input type="checkbox" data-dec-field="noPorn" '+(x.noPorn===true?'checked':'')+'> День без порно</label><div class="dec-muted">Отметка добровольная и хранится локально. Она не синхронизируется с Telegram.</div></section>';
+  h+='<section class="dec-challenge"><div class="dec-challenge-top"><span class="dec-challenge-icon">❄</span><div><h3>Ледяной душ + спорт</h3><p>Два независимых действия за день</p></div></div><label class="dec-checkrow"><input type="checkbox" data-dec-field="coldShower" '+(x.coldShower?'checked':'')+'> Холодный душ</label><label class="dec-checkrow"><input type="checkbox" data-dec-field="sport" '+(x.sport?'checked':'')+'> Спортивная активность</label><div class="dec-inline"><div class="dec-field"><label>Тип активности</label><input data-dec-field="sportType" maxlength="60" value="'+decEsc(x.sportType)+'" placeholder="Например, тренировка"></div><div class="dec-field"><label>Продолжительность, мин</label><input type="number" min="0" max="1440" data-dec-field="sportMinutes" value="'+decEsc(x.sportMinutes||"")+'" placeholder="30"></div></div></section>';
+  h+='<section class="dec-challenge"><div class="dec-challenge-top"><span class="dec-challenge-icon">📓</span><div><h3>Дневник заметок</h3><p>Запись, настроение и личные мысли</p></div></div><div class="dec-field"><label>Шаблон записи</label><select id="decTemplate">'+templates.map(function(t){return '<option value="'+t[0]+'">'+t[1]+'</option>';}).join("")+'</select></div><div class="dec-actions"><button type="button" data-dec-action="apply-template">Добавить шаблон</button></div><div class="dec-field"><label>Запись за день</label><textarea data-dec-field="journal" maxlength="5000" placeholder="Запиши, что произошло, о чём думал и что хочется запомнить…">'+decEsc(x.journal)+'</textarea></div><div class="dec-field"><label>Настроение</label><div class="dec-moods">'+decMoodButtons(x.mood)+'</div></div></section>';
+  h+='<section class="dec-challenge"><div class="dec-challenge-top"><span class="dec-challenge-icon">🎧</span><div><h3>Меньше соцсетей + музыка</h3><p>Цель музыки — 90 минут в день</p></div></div><div class="dec-inline"><div class="dec-field"><label>Соцсети, минут</label><input type="number" min="0" max="1440" data-dec-field="socialMinutes" value="'+decEsc(x.socialMinutes)+'" placeholder="Сколько сегодня?" /></div><div class="dec-field"><label>Музыка, минут</label><input type="number" min="0" max="1440" data-dec-field="musicMinutes" value="'+decEsc(x.musicMinutes||"")+'" placeholder="90" /></div></div><div class="dec-muted">Лимит соцсетей на день: '+decEsc(limit)+' мин · <button class="link" type="button" data-dec-action="edit-limit">изменить</button></div>'+decTimerCard("social","Таймер соцсетей")+decTimerCard("music","Таймер музыки")+'<div class="dec-field"><label>Музыкальный дневник — композиции, альбомы, впечатления</label><textarea data-dec-field="musicDiary" maxlength="1500" placeholder="Что слушал сегодня? Что особенно понравилось?">'+decEsc(x.musicDiary)+'</textarea></div></section>';
+  h+='</div>';
+  h+='<section class="dec-panel" style="margin-top:12px;padding:14px"><div class="dec-section-head"><h2>📏 Моя шкала дня</h2><span class="dec-muted">Личная оценка, не влияет на XP</span></div><div class="dec-inline"><div class="dec-field"><label>Название шкалы</label><input id="decScaleName" maxlength="24" value="'+decEsc(m.settings.scaleName)+'"></div><div class="dec-field"><label>Максимум</label><select id="decScaleMax"><option value="5" '+(m.settings.scaleMax===5?'selected':'')+'>5</option><option value="10" '+(m.settings.scaleMax===10?'selected':'')+'>10</option></select></div></div><div class="dec-field"><label id="decScaleLabel">'+decEsc(m.settings.scaleName)+' · '+x.scaleValue+' / '+m.settings.scaleMax+'</label><input type="range" id="decScaleValue" min="1" max="'+m.settings.scaleMax+'" step="1" value="'+decNum(x.scaleValue,1,m.settings.scaleMax)+'"></div></section>';
+  box.innerHTML=h;
+  var r=document.getElementById("decReport"); if(r){r.innerHTML='<div class="dec-report-grid"><div class="dec-field"><label>Что сегодня получилось?</label><textarea data-dec-field="report.good" maxlength="1000" placeholder="Даже небольшой результат имеет значение…">'+decEsc(x.report.good)+'</textarea></div><div class="dec-field"><label>Что было сложным?</label><textarea data-dec-field="report.hard" maxlength="1000" placeholder="Что помешало или потребовало усилий?">'+decEsc(x.report.hard)+'</textarea></div><div class="dec-field"><label>Что хочу попробовать завтра?</label><textarea data-dec-field="report.next" maxlength="1000" placeholder="Один небольшой следующий шаг…">'+decEsc(x.report.next)+'</textarea></div></div><div class="dec-muted">Отчёт за '+decEsc(decDateName(d))+'. Записи сохраняются автоматически.</div>';}
+}
+function decStatsHTML(){
+  var p=decProgress(),m=decMonth(),limit=decNum(m.settings.socialLimit,0,1440),avgMood=p.moodCount?(p.moodTotal/p.moodCount).toFixed(1):"—";
+  return '<div class="dec-metrics"><div class="dec-metric"><b>'+p.filled+'</b><small>дней с записями</small></div><div class="dec-metric"><b>'+p.sportMinutes+' мин</b><small>спортивной активности</small></div><div class="dec-metric"><b>'+p.musicMinutes+' мин</b><small>музыки прослушано</small></div><div class="dec-metric"><b>'+p.socialMinutes+' мин</b><small>времени в соцсетях</small></div></div><div class="dec-muted" style="margin-top:9px">Средняя оценка настроения: '+avgMood+' / 5 · дневной лимит соцсетей: '+limit+' мин · выполнено четырёх направлений в один день: '+p.allDays+'.</div>';
+}
+function decRenderFeed(){
+  var box=document.getElementById("decJournalFeed");if(!box)return;var m=decMonth(),rows=[];
+  Object.keys(m.days).sort().reverse().forEach(function(k){var x=m.days[k];if(String(x.journal||"").trim()||String(x.musicDiary||"").trim()||x.mood){rows.push('<div class="dec-feed-item"><b>'+decEsc(new Date(k+"T12:00:00").toLocaleDateString("ru-RU",{day:"numeric",month:"long",weekday:"short"}))+' '+(x.mood||"")+'</b>'+(x.journal?'<p>'+decEsc(x.journal.slice(0,650))+(x.journal.length>650?'…':'')+'</p>':'')+(x.musicDiary?'<p>🎧 '+decEsc(x.musicDiary.slice(0,250))+'</p>':'')+'</div>');}});
+  box.innerHTML=rows.length?rows.join(""):'<div class="dec-muted">Пока нет записей. Первая заметка появится здесь.</div>';
+}
+function decQuestForDay(d){
+  var tasks=["Запиши одну мысль, которую не хочется забывать.","Сделай короткую разминку и отметь, как изменилось самочувствие.","Послушай одну композицию без параллельной ленты.","Наведи порядок в одном небольшом месте.","Найди пять минут для спокойной прогулки.","Запиши три вещи, за которые благодарен сегодняшнему дню.","Сделай паузу от экрана на десять минут.","Узнай что-нибудь новое и сохрани одну полезную мысль.","Подготовь одну небольшую вещь для завтрашнего дня.","Сделай доброе сообщение человеку, о котором вспомнил.","Выбери одно дело и удели ему 15 минут полного внимания.","Сохрани любимую песню дня в музыкальный дневник.","Проведи короткую растяжку после сидячего времени.","Запиши маленькую победу сегодняшнего дня.","Выдели время на отдых без чувства вины.","Убери одно цифровое отвлечение на ближайший час."];
+  var seed=decYear*37+d*19;return tasks[seed%tasks.length];
+}
+function decBossPoints(){return decProgress().points;}
+function decUnlockedArtifacts(){
+  var m=decMonth(),p=decProgress(),pts=decBossPoints(),items=[
+    ["snowflake","❄","Снежинка","Первый этап Ледяного стража",25,pts>=25],
+    ["crystal","💎","Ледяной кристалл","Второй этап Ледяного стража",50,pts>=50],
+    ["aurora","🌌","Северное сияние","Третий этап Ледяного стража",75,pts>=75],
+    ["crown","👑","Корона зимы","Победа над Ледяным стражем",100,pts>=100],
+    ["resilience","🧭","За устойчивость","Неидеальный месяц: общий прогресс от 60%",60,p.average>=60&&p.average<100],
+    ["perfect","🎁","Секретный подарок","Все четыре испытания выполнены на 100%",100,p.rings.every(function(x){return x===100;})]
+  ];items.forEach(function(a){if(a[5])m.artifacts[a[0]]=1;});return items;
+}
+function decRenderBossQuest(){
+  var boss=document.getElementById("decBoss"),quest=document.getElementById("decQuest"),m=decMonth(),pts=decBossPoints(),pctBoss=Math.min(100,Math.round(pts));
+  if(boss){var stage=pts>=100?4:pts>=75?3:pts>=50?2:pts>=25?1:0;boss.innerHTML='<div class="dec-section-head"><h2>🧊 Ледяной страж</h2><span class="dec-kicker">БОСС МЕСЯЦА</span></div><div style="font-size:2rem;margin:4px 0">'+(stage>=4?'👑':stage>=2?'🧊':'❄')+'</div><b style="font-size:1.12rem">'+pts+' / 100 очков активности</b><div class="dec-meter"><i style="width:'+pctBoss+'%"></i></div><p class="dec-muted">Четыре направления дают до четырёх очков в день. Каждый рубеж открывает зимний артефакт. Никакого XP за эти отметки не начисляется.</p><div class="dec-muted">Этап: '+stage+' / 4 · '+(stage===4?'Страж повержен!':"До следующего этапа: "+(stage+1)*25-pts+" оч.")+'</div>';}
+  if(quest){var q=decQuestForDay(decSelectedDay),done=!!m.secretQuests[decKey(decSelectedDay)];quest.innerHTML='<div class="dec-section-head"><h2>🕯 Секретное задание дня</h2><span class="dec-kicker" style="color:var(--accent);border-color:var(--p-line);background:var(--soft)">№ '+pad(decSelectedDay)+'</span></div><p style="font-size:.95rem;line-height:1.5;margin:8px 0 14px">'+decEsc(q)+'</p><div class="dec-actions"><button type="button" class="'+(done?'':'primary')+'" data-dec-action="quest">'+(done?'✓ Задание выполнено':'Отметить выполнение')+'</button></div><div class="dec-muted" style="margin-top:8px">Задание меняется каждый день. Выполнение отмечается только в локальной декабрьской панели.</div>';}
+  decRenderArtifacts();
+}
+function decRenderAchievements(){
+  var box=document.getElementById("decAchievements");if(!box)return;var p=decProgress(),journal=0,sport=0,music=0,noporn=0,full=0;
+  for(var d=1;d<=31;d++){var x=decDay(d,false)||{};if(String(x.journal||"").trim())journal++;if(x.coldShower&&x.sport)sport++;if(+x.musicMinutes>=90)music++;if(x.noPorn===true)noporn++;if(p.byDay[d]===4)full++;}
+  var a=[["Первая запись","Сделать первую запись в дневнике",journal>=1,journal+" / 1"],["Неделя дневника","Заполнить дневник 7 дней",journal>=7,journal+" / 7"],["Спорт в ритме","Совместить душ и спорт 7 дней",sport>=7,sport+" / 7"],["Музыкальная неделя","Набрать 90 минут музыки в 7 дней",music>=7,music+" / 7"],["Осознанный выбор","Отметить 7 дней без порно",noporn>=7,noporn+" / 7"],["Четыре в одном","Закрыть все четыре направления за день",full>=1,full+" / 1"]];
+  box.innerHTML=a.map(function(x){return '<div class="dec-ach'+(x[2]?' unlocked':'')+'"><b>'+(x[2]?'🏅 ':'🔒 ')+decEsc(x[0])+'</b><small>'+decEsc(x[1])+' · '+x[3]+'</small></div>';}).join("");
+}
+function decRenderArtifacts(){
+  var box=document.getElementById("decArtifacts");if(!box)return;var a=decUnlockedArtifacts();
+  box.innerHTML=a.map(function(x){return '<div class="dec-artifact'+(x[5]?' unlocked':'')+'"><span>'+x[1]+'</span><b>'+decEsc(x[2])+'</b><small>'+(x[5]?'Открыто':decEsc(x[3]))+'</small></div>';}).join("");
+}
+function decRenderWrapped(){
+  var box=document.getElementById("decWrapped"),exam=document.getElementById("decFinalExam");if(!box)return;var p=decProgress(),m=decMonth(),today=new Date(),finished=today.getFullYear()>decYear||(today.getFullYear()===decYear&&today.getMonth()===11&&today.getDate()>=31);
+  box.innerHTML='<div class="dec-metrics"><div class="dec-metric"><b>'+p.average+'%</b><small>общий прогресс</small></div><div class="dec-metric"><b>'+p.filled+'</b><small>активных дней с записями</small></div><div class="dec-metric"><b>'+p.points+'</b><small>очков Ледяному стражу</small></div><div class="dec-metric"><b>'+m.archives.length+'</b><small>снимков в архиве</small></div></div><p class="dec-muted" style="margin-top:10px">'+(finished?'Декабрь завершён. Это твоя личная хроника месяца.':'Предварительный Wrapped: данные обновляются по мере заполнения декабря. Финальный экран будет актуален 31 декабря.')+'</p><div class="dec-metrics" style="margin-top:9px">'+["Недрочабрь","Ледяной душ + спорт","Дневник","Музыка + соцсети"].map(function(n,i){return '<div class="dec-metric"><b>'+p.rings[i]+'%</b><small>'+n+'</small></div>';}).join("")+'</div>';
+  if(exam){var prompts=[["best","Главное достижение месяца","Что получилось лучше всего?"],["hard","Самое трудное","Что оказалось сложнее, чем ожидалось?"],["change","Что изменилось","Какие изменения ты заметил в себе или распорядке?"],["continue","Что беру дальше","Что из декабрьского опыта хочу продолжить в январе?"]];exam.innerHTML=prompts.map(function(q){return '<div class="dec-field"><label>'+q[1]+'</label><textarea data-dec-exam="'+q[0]+'" maxlength="1500" placeholder="'+q[2]+'">'+decEsc(m.finalExam[q[0]]||"")+'</textarea></div>';}).join("");}
+}
+function decRenderArchive(){var box=document.getElementById("decArchive");if(!box)return;var a=decMonth().archives||[];box.innerHTML=a.length?a.slice().reverse().map(function(x){return '<div class="dec-archive-item"><b>📦 '+decEsc(x.title||"Снимок декабря")+'</b><div class="dec-muted">Создан '+new Date(x.createdAt).toLocaleString("ru-RU")+' · '+(x.dayCount||0)+' дней с данными · '+(x.progress||0)+'% общего прогресса</div></div>';}).join(""):'<div class="dec-muted">Архив пока пуст. Кнопка «Сохранить снимок в архив» добавит копию текущего состояния, не удаляя оригинальные данные.</div>';}
+function renderDecember(){
+  if(!document.getElementById("pageDec"))return;
+  var preserve=!document.getElementById("pageDec").hidden, y=window.pageYOffset||document.documentElement.scrollTop||0;
+  document.body.classList.toggle("dec-winter",!!decMonth().settings.winter);
+  decRenderCalendar();decRenderDetail();decRenderBossQuest();decRenderAchievements();decRenderArtifacts();decRenderFeed();
+  var activity=document.getElementById("decActivity");if(activity)activity.innerHTML=decStatsHTML();decRenderWrapped();decRenderArchive();
+  decUpdateTimerLabels();
+  if(preserve)requestAnimationFrame(function(){window.scrollTo(0,y);});
+}
+function decUpdateTimerLabels(){var m=decMonth();if(!m.timer)return;var el=document.querySelector('[data-dec-timer-value="'+m.timer.kind+'"]');if(el)el.textContent=decTimerText(m.timer.kind);}
+function decStartTimer(kind){var m=decMonth();if(m.timer){alert("Сначала заверши текущую сессию.");return;}m.timer={kind:kind,startedAt:Date.now(),day:decSelectedDay,year:decYear};decSave(true);decRenderDetail();decUpdateTimerLabels();decStartClock();}
+function decStopTimer(){var m=decMonth(),t=m.timer;if(!t)return;var elapsed=Math.max(1,Math.ceil((Date.now()-t.startedAt)/60000)),k=t.year+"-12-"+pad(t.day),x=m.days[k];if(!x)x=m.days[k]={noPorn:null,coldShower:0,sport:0,sportType:"",sportMinutes:0,journal:"",mood:"",musicDiary:"",musicMinutes:0,socialMinutes:"",report:{good:"",hard:"",next:""},scaleValue:5,secretDone:0,_touched:{}};if(t.kind==="music")x.musicMinutes=Math.min(1440,decNum(x.musicMinutes,0,1440)+elapsed);else x.socialMinutes=Math.min(1440,decNum(x.socialMinutes,0,1440)+elapsed);x.sessions=x.sessions||[];x.sessions.push({kind:t.kind,minutes:elapsed,at:Date.now()});m.timer=null;decSave(true);renderDecember();if(!m.timer)decStopClock();}
+function decSetField(name,value){var x=decDay(decSelectedDay),bits=name.split("."),v=value;if(bits.length===2){x[bits[0]]=x[bits[0]]||{};x[bits[0]][bits[1]]=v;}else x[name]=v;x._touched=x._touched||{};x._touched[name]=1;}
+function decExport(){decEnsureSaved();var data={app:"planer-december-local",version:1,exportedAt:Date.now(),month:decMonthKey,store:decLocal},blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="planer-december-local-"+decYear+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1500);}
+function decArchive(){var m=decMonth(),p=decProgress(),snapshot={days:JSON.parse(JSON.stringify(m.days)),settings:Object.assign({},m.settings),artifacts:Object.assign({},m.artifacts),secretQuests:Object.assign({},m.secretQuests),finalExam:Object.assign({},m.finalExam)},n=Object.keys(m.days).filter(function(k){return Object.keys(m.days[k]||{}).some(function(q){return !!m.days[k][q]||m.days[k][q]===true;});}).length;m.archives.push({id:"dec-"+Date.now(),title:"Декабрь "+decYear,createdAt:Date.now(),dayCount:n,progress:p.average,data:snapshot});decSave(true);decRenderArchive();decRenderWrapped();toast10("📦 Снимок декабря добавлен в архив. Исходные записи сохранены.");}
+function decSaveExam(){var m=decMonth();document.querySelectorAll("[data-dec-exam]").forEach(function(el){m.finalExam[el.dataset.decExam]=el.value;});decSave(true);toast10("📝 Ответы финального экзамена сохранены локально.");}
+function decApplyTemplate(){var select=document.getElementById("decTemplate"),el=document.querySelector('[data-dec-field="journal"]');if(!select||!el)return;var templates={free:"",day:"Сегодня произошло:\n\nЧто запомнилось больше всего:\n\nМысль дня:",good:"1. \n2. \n3. ",reflection:"Что я сегодня чувствовал:\n\nЧто оказалось сложным:\n\nЧто помогло справиться:",music:"Что сегодня слушал:\n\nКакая композиция особенно запомнилась и почему:"};var t=templates[select.value]||"";if(el.value.trim()&&!confirm("Добавить шаблон к существующей записи?"))return;el.value=el.value.trim()?el.value+"\n\n"+t:t;decSetField("journal",el.value);decSave(true);el.focus();}
+function decImportFile(file){
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var o=JSON.parse(r.result);
+      if(o.app!=="planer-december-local"||o.version!==1||!o.store||!o.store.months)throw new Error("bad");
+      if(!confirm("Объединить данные из локальной копии? Уже заполненные поля и явно отмеченные значения останутся без изменений; новые записи и архивы будут добавлены."))return;
+      function clone(v){return JSON.parse(JSON.stringify(v));}
+      function meaningful(day){
+        if(!day)return false;
+        if(day.noPorn!==null&&day.noPorn!==undefined)return true;
+        if(day._touched&&Object.keys(day._touched).length)return true;
+        if(day.coldShower||day.sport||String(day.sportType||"").trim()||+day.sportMinutes>0)return true;
+        if(String(day.journal||"").trim()||String(day.mood||"").trim()||String(day.musicDiary||"").trim())return true;
+        if(+day.musicMinutes>0||(day.socialMinutes!==""&&day.socialMinutes!=null))return true;
+        if(day.report&&Object.keys(day.report).some(function(k){return !!day.report[k];}))return true;
+        return !!(day.sessions&&day.sessions.length);
+      }
+      function mergeFields(dst,src,base){
+        Object.keys(src||{}).forEach(function(f){
+          if(f==="_touched")return;
+          var touched=dst._touched&&dst._touched[f];
+          var cur=dst[f],incoming=src[f];
+          if(cur&&typeof cur==="object"&&!Array.isArray(cur)&&incoming&&typeof incoming==="object"&&!Array.isArray(incoming)){
+            mergeFields(cur,incoming,base);return;
+          }
+          var empty=cur===undefined||cur===null||cur==="";
+          if((f==="coldShower"||f==="sport")&&(cur===0||cur===false)&&!touched)empty=true;
+          if((f==="sportMinutes"||f==="musicMinutes")&&cur===0&&!touched)empty=true;
+          if(empty&&!touched)dst[f]=clone(incoming);
+        });
+        dst._touched=dst._touched||{};
+      }
+      Object.keys(o.store.months).forEach(function(mk){
+        var src=o.store.months[mk]||{},dst=decLocal.months[mk];
+        if(!dst){decLocal.months[mk]=clone(src);return;}
+        dst.days=dst.days||{};
+        Object.keys(src.days||{}).forEach(function(k){
+          var incoming=src.days[k]||{},current=dst.days[k];
+          if(!current||!meaningful(current)){dst.days[k]=clone(incoming);return;}
+          mergeFields(current,incoming);
+        });
+        var defaults=decBlankMonth().settings;dst.settings=dst.settings||{};
+        Object.keys(src.settings||{}).forEach(function(k){if(k==="_touched")return;var touched=dst.settings._touched&&dst.settings._touched[k];if((dst.settings[k]===undefined||dst.settings[k]===defaults[k])&&!touched)dst.settings[k]=clone(src.settings[k]);});
+        dst.artifacts=dst.artifacts||{};Object.keys(src.artifacts||{}).forEach(function(k){if(src.artifacts[k])dst.artifacts[k]=1;});
+        ["secretQuests","finalExam"].forEach(function(group){dst[group]=dst[group]||{};Object.keys(src[group]||{}).forEach(function(k){if(dst[group][k]===undefined||dst[group][k]==="")dst[group][k]=clone(src[group][k]);});});
+        (src.archives||[]).forEach(function(a){if(!(dst.archives||[]).some(function(x){return x.id===a.id;})){dst.archives=dst.archives||[];dst.archives.push(clone(a));}});
+      });
+      decEnsureSaved();renderDecember();toast10("Локальная копия объединена без удаления существующих записей.");
+    }catch(e){alert("Не удалось прочитать локальную копию Planer December.");}
+  };
+  r.readAsText(file);
+}
+var decPage=document.getElementById("pageDec");
+if(decPage){
+  decPage.addEventListener("click",function(e){
+    var day=e.target.closest("[data-dec-day]");if(day){decSelectedDay=+day.dataset.decDay;decRenderCalendar();decRenderDetail();decRenderBossQuest();return;}
+    var mood=e.target.closest("[data-dec-mood]");if(mood){decSetField("mood",mood.dataset.decMood);decSave(true);decPage.querySelectorAll("[data-dec-mood]").forEach(function(x){var on=x===mood;x.classList.toggle("on",on);x.setAttribute("aria-pressed",String(on));});decRenderAchievements();decRenderFeed();return;}
+    var b=e.target.closest("[data-dec-action]");if(!b)return;var a=b.dataset.decAction,kind=b.dataset.kind;
+    if(a==="export")decExport();
+    else if(a==="archive")decArchive();
+    else if(a==="winter"){decMonth().settings.winter=!decMonth().settings.winter;document.body.classList.toggle("dec-winter",!!decMonth().settings.winter);decSave(true);toast10(decMonth().settings.winter?"❄ Зимнее оформление включено":"Зимнее оформление выключено");}
+    else if(a==="print")window.print();
+    else if(a==="timer-start")decStartTimer(kind);
+    else if(a==="timer-stop")decStopTimer();
+    else if(a==="edit-limit"){var val=prompt("Лимит времени в соцсетях за день, в минутах:",String(decMonth().settings.socialLimit));if(val!==null){decMonth().settings.socialLimit=decNum(val,0,1440);decSave(true);renderDecember();}}
+    else if(a==="apply-template")decApplyTemplate();
+    else if(a==="quest"){var k=decKey(decSelectedDay);decMonth().secretQuests[k]=!decMonth().secretQuests[k];decSave(true);decRenderBossQuest();decRenderArtifacts();}
+    else if(a==="wrapped"){decRenderWrapped();toast10("🎁 Предварительные итоги обновлены.");}
+    else if(a==="save-exam")decSaveExam();
+  });
+  decPage.addEventListener("input",function(e){
+    var el=e.target,field=el.dataset.decField;
+    if(el.dataset.decExam){decMonth().finalExam[el.dataset.decExam]=el.value;decSave(false);}
+    if(field){var v=el.type==="checkbox"?el.checked:el.value;if(el.type==="number"){v=el.value===""?"":decNum(el.value,0,1440);}decSetField(field,v);decSave(false);decUpdateOverview();decRenderCalendar();decRenderBossQuest();decRenderAchievements();decRenderArtifacts();decRenderFeed();var status=document.getElementById("decDaySaveStatus");if(status)status.textContent="Сохраняется…";}
+    if(el.id==="decScaleValue"){decDay(decSelectedDay).scaleValue=+el.value;decDay(decSelectedDay)._touched.scaleValue=1;var l=document.getElementById("decScaleLabel");if(l)l.textContent=decMonth().settings.scaleName+" · "+el.value+" / "+decMonth().settings.scaleMax;decSave(false);}
+    if(el.id==="decScaleName"){decMonth().settings.scaleName=el.value.slice(0,24);decMonth().settings._touched=decMonth().settings._touched||{};decMonth().settings._touched.scaleName=1;var l=document.getElementById("decScaleLabel");if(l)l.textContent=decMonth().settings.scaleName+" · "+decDay(decSelectedDay).scaleValue+" / "+decMonth().settings.scaleMax;decSave(false);}
+  });
+  decPage.addEventListener("change",function(e){
+    var el=e.target;if(el.id==="decScaleMax"){decMonth().settings.scaleMax=+el.value===5?5:10;var r=document.getElementById("decScaleValue");if(r){r.max=decMonth().settings.scaleMax;r.value=Math.min(+r.value,decMonth().settings.scaleMax);decDay(decSelectedDay).scaleValue=+r.value;}var l=document.getElementById("decScaleLabel");if(l)l.textContent=decMonth().settings.scaleName+" · "+decDay(decSelectedDay).scaleValue+" / "+decMonth().settings.scaleMax;decSave(true);}
+    if(el.id==="decImportFile"&&el.files&&el.files[0]){decImportFile(el.files[0]);el.value="";}
+    if(el.id==="decTemplate")return;
+  });
+  var importBtn=document.createElement("button");importBtn.type="button";importBtn.className="today-btn";importBtn.textContent="Восстановить / объединить локальную копию";importBtn.setAttribute("data-dec-import-open","1");
+  var heroActions=decPage.querySelector(".dec-hero-actions");if(heroActions)heroActions.appendChild(importBtn);
+  importBtn.addEventListener("click",function(){document.getElementById("decImportFile").click();});
+}
+var decClockTimer=null;
+function decStartClock(){if(decClockTimer)return;decClockTimer=setInterval(function(){decUpdateTimerLabels();},1000);}
+function decStopClock(){if(decClockTimer){clearInterval(decClockTimer);decClockTimer=null;}}
+window.addEventListener("pagehide",decEnsureSaved);
+document.addEventListener("visibilitychange",function(){if(document.hidden){decEnsureSaved();decStopClock();}else if(decMonth().timer){decStartClock();decUpdateTimerLabels();}});
+if(decMonth().timer)decStartClock();
+/* Данные декабрьской панели никогда не вызывают touch()/schedulePush(): они не попадают в Telegram CloudStorage. */
+if(decMonth().settings.winter&&(new Date()).getMonth()===11)document.body.classList.add("dec-winter");
 
 })();
 </script>
