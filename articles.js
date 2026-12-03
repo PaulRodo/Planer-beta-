@@ -1,8 +1,8 @@
 /* Статьи с тестами для планера. Подключение: <script src="articles.js"></script> перед </body> в index.html. */
 (function(){
 var WORKER_URL="https://planer.p41286529.workers.dev";      // адрес Worker, например https://planer.xxx.workers.dev (пусто = без синхронизации «прочитано»)
-var MIN_READ=0.3;       // доля времени чтения, до которой тест закрыт
-var BONUS=20;           // бонус XP за тест без ошибок
+var MIN_READ=0.5;       // минимальная доля расчётного времени чтения перед тестом
+var XP_PER_CORRECT=6;   // XP за каждый правильный ответ
 var items=[], loaded=false, cur=null, pending=null, bottom=false, t0=0;
 var page=document.createElement("div"); page.id="pageArt"; page.hidden=true;
 $("pageChal").parentNode.insertBefore(page,$("pageChal"));
@@ -49,9 +49,10 @@ function flow(j){
 }
 function image(j){
   var src=String(j.src||"");
-  // Разрешаем только изображения из assets внутри content/YYYY-MM — без внешних URL и обхода каталогов.
-  if(!/^\.\/content\/\d{4}-\d{2}\/assets\/[\w.-]+\.(?:png|jpe?g|webp|svg)$/i.test(src))
-    return '<figure class="art-fig">⚠ Некорректный путь к изображению</figure>';
+  // Разрешаем локальные assets и HTTPS-изображения только с Wikimedia Commons.
+  var localOK=/^\.\/content\/\d{4}-\d{2}\/assets\/[\w.-]+\.(?:png|jpe?g|webp|svg)$/i.test(src);
+  var webOK=/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/[\w./-]+\.(?:png|jpe?g|webp|svg)$/i.test(src)&&src.indexOf("..")<0;
+  if(!localOK&&!webOK) return '<figure class="art-fig">⚠ Некорректный путь к изображению</figure>';
   return '<figure class="art-fig">'+(j.title?'<figcaption><b>'+esc(j.title)+'</b></figcaption>':'')
     +'<img loading="lazy" src="'+esc(src)+'" alt="'+esc(j.alt||j.title||"")+'">'
     +(j.credit?'<small>'+esc(j.credit)+'</small>':'')+'</figure>';
@@ -66,7 +67,11 @@ function md(src,base){
     var m;
     if(!l.trim()){ fp(); fl(); return; }
     if((m=l.match(/^@@(chart|flow|image)\s+(.*)$/))){ fp(); fl(); out.push(widget(m[1],m[2])); return; }
-    if((m=l.match(/^!\[([^\]]*)\]\(([\w.\/-]+)\)$/))&&m[2].indexOf("..")<0){ fp(); fl(); out.push('<figure class="art-fig"><img loading="lazy" src="'+(base||"")+m[2]+'" alt="'+esc(m[1])+'"><figcaption>'+esc(m[1])+'</figcaption></figure>'); return; }
+    if((m=l.match(/^!\[([^\]]*)\]\(([^ )]+)\)$/))){
+      var img=m[2], localImg=/^[\w.\/-]+$/.test(img)&&img.indexOf("..")<0;
+      var remoteImg=/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/[\w./-]+\.(?:png|jpe?g|webp|svg)$/i.test(img)&&img.indexOf("..")<0;
+      if(localImg||remoteImg){ fp(); fl(); out.push('<figure class="art-fig"><img loading="lazy" src="'+(remoteImg?img:(base||"")+img)+'" alt="'+esc(m[1])+'"><figcaption>'+esc(m[1])+'</figcaption></figure>'); return; }
+    }
     if((m=l.match(/^(#{2,3})\s+(.*)/))){ fp(); fl(); out.push("<h"+m[1].length+">"+inl(m[2])+"</h"+m[1].length+">"); return; }
     if((m=l.match(/^>\s?(.*)/))){ fp(); fl(); out.push("<blockquote>"+inl(m[1])+"</blockquote>"); return; }
     if((m=l.match(/^(?:-|\d+\.)\s+(.*)/))){ fp(); var t=/^\d/.test(l)?"ol":"ul"; if(list!==t){ fl(); out.push("<"+t+">"); list=t; } out.push("<li>"+inl(m[1])+"</li>"); return; }
@@ -91,13 +96,13 @@ function render(){
   if(cur) return openArt(cur.id);
   fetchAll(function(){
     dot();
-    var h='<p class="sub">Статьи открываются по расписанию. После каждой короткий тест, за прочтение даётся XP.</p>';
+    var h='<p class="sub">За прочтение и завершение теста — 40 XP, плюс 6 XP за каждый правильный ответ. Максимум — 100 XP.</p>';
     if(!items.length) h+='<div class="empty">Статей пока нет.</div>';
     items.forEach(function(a){
       var done=A()[a.id], lock=a.date>todayKey;
       h+='<section class="card art-c"><div class="head"><h2>'+esc(a.title)+'</h2><span class="gmuted">'
         +(lock?"🔒 "+fd(a.date):done?"✓ "+done[0]+"/"+a.quiz.length:"≈ "+a.readMin+" мин")+'</span></div>'
-        +'<div class="gmuted" style="margin-bottom:8px">'+(done?"Получено "+done[1]+" XP":"+"+a.xp+" XP")+'</div>'
+        +'<div class="gmuted" style="margin-bottom:8px">'+(done?"Получено "+done[1]+" XP":"до "+(a.maxXP||((a.xp||40)+(a.quiz.length*XP_PER_CORRECT)))+" XP")+'</div>'
         +(lock?"":'<button class="btn" data-id="'+esc(a.id)+'">'+(done?"Перечитать":"Читать")+'</button>')+'</section>';
     });
     page.innerHTML=h+'<p class="gmuted" style="text-align:center;margin-top:14px">Читалка v6 · графики и схемы включены</p>';
@@ -116,7 +121,7 @@ function openArt(id){
     page.innerHTML='<div class="art-r"><i id="artProbe" style="position:fixed;left:0;width:0;height:0;top:calc(var(--tg-safe-area-inset-top,env(safe-area-inset-top,0px)) + var(--tg-content-safe-area-inset-top,0px))"></i><div class="art-ph"><div class="art-top"><button class="art-b" id="artBack" aria-label="К списку">‹</button>'
       +'<div class="art-t"><small>'+esc((a.cat||"Статья").toUpperCase())+'</small><b>'+esc(a.title)+'</b></div>'
       +'<div class="art-p"><svg viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15.9155"/><circle class="fg" id="artRing" cx="18" cy="18" r="15.9155" transform="rotate(-90 18 18)"/></svg><span id="artPct">0%</span></div></div></div>'
-      +'<div class="gmuted">⏱ '+a.readMin+' мин чтения · +'+a.xp+' XP</div><h1>'+esc(a.title)+'</h1><div id="artBody">Загрузка…</div></div>';
+      +'<div class="gmuted">⏱ '+a.readMin+' мин чтения · до '+(a.maxXP||((a.xp||40)+(a.quiz.length*XP_PER_CORRECT)))+' XP</div><h1>'+esc(a.title)+'</h1><div id="artBody">Загрузка…</div></div>';
     window.scrollTo(0,0);
     fetch("content/"+a._m+"/"+a.file,{cache:"no-cache"}).then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(t){
       if(cur!==a) return;
@@ -149,7 +154,7 @@ function markRead(a){
   fetch(WORKER_URL+"/read",{method:"POST",headers:{"Content-Type":"application/json","X-Init-Data":tg.initData},body:JSON.stringify({id:a.id})}).catch(function(){});
 }
 function quiz(a){
-  var h='<h2>Проверь себя</h2>';
+  var h='<h2>Проверь себя</h2><p class="gmuted">Ответь на все 10 вопросов. За чтение начисляется 40 XP, за каждый правильный ответ — ещё 6 XP. Максимум — 100 XP.</p>';
   a.quiz.forEach(function(q,i){
     var ix=q.options.map(function(_,k){ return k; }).sort(function(){ return Math.random()-.5; });
     h+='<div class="art-q" data-i="'+i+'"><b>'+(i+1)+'. '+esc(q.q)+'</b>'+ix.map(function(k){
@@ -160,18 +165,25 @@ function quiz(a){
 }
 function grade(a){
   var n=a.quiz.length, ok=0, els=a.quiz.map(function(q,i){ return document.querySelector('.art-q[data-i="'+i+'"]'); });
-  if(els.some(function(el){ return !el.querySelector("input:checked"); })){ $("artRes").textContent="Ответь на все вопросы."; return; }
+  if(els.some(function(el){ return !el.querySelector("input:checked"); })){ $("artRes").textContent="Ответь на все вопросы, чтобы получить результат."; return; }
   a.quiz.forEach(function(q,i){
     var good=+els[i].querySelector("input:checked").value===q.correct; if(good) ok++;
     els[i].querySelector(".art-e").innerHTML=(good?"✅ ":"❌ ")+esc(q.explain);
   });
-  var pass=ok>=Math.max(1,n-1), first=pass&&!A()[a.id];
-  if(first){
-    var gain=a.xp+(ok===n?BONUS:0); A()[a.id]=[ok,gain]; save();
-    try{ toast10("📖 +"+gain+" XP"); checkLevel(levelInfo()); if(window.renderGame) renderGame(); }catch(e){}
+  var baseXP=typeof a.xp==="number"?a.xp:40;
+  var perCorrect=typeof a.quizCorrectXP==="number"?a.quizCorrectXP:XP_PER_CORRECT;
+  var maxXP=typeof a.maxXP==="number"?a.maxXP:(baseXP+n*perCorrect);
+  // XP присуждаются после ответа на все вопросы: базовые за чтение + за правильные ответы.
+  var total=Math.min(maxXP,baseXP+ok*perCorrect);
+  var prev=A()[a.id], prevGain=prev?(+prev[1]||0):0, delta=Math.max(0,total-prevGain);
+  if(delta>0){
+    A()[a.id]=[ok,total]; save();
+    try{ toast10("📖 +"+delta+" XP"); checkLevel(levelInfo()); if(window.renderGame) renderGame(); }catch(e){}
     dot();
+    $("artRes").innerHTML="Результат: "+ok+"/"+n+". За чтение: "+baseXP+" XP; за правильные ответы: "+(ok*perCorrect)+" XP. Всего: "+total+"/"+maxXP+" XP. "+(prevGain?"Начислена разница за улучшение: +"+delta+" XP.":"Начислено: +"+delta+" XP.");
+  }else{
+    $("artRes").innerHTML="Результат: "+ok+"/"+n+". Лучший заработок за эту статью уже сохранён ("+prevGain+" XP); повторно XP не начисляются. Попробуй улучшить результат, чтобы получить разницу.";
   }
-  $("artRes").innerHTML=pass?"Засчитано: "+ok+"/"+n+(first?"":" (XP за эту статью уже получен)"):"Пока не засчитано: "+ok+"/"+n+". Перечитай статью и попробуй ещё раз.";
 }
 var m=(location.search+location.hash).match(/article=([\w-]+)/);
 if(m){ pending=m[1]; showTab("art"); } else fetchAll(dot);
