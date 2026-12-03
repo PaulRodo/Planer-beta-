@@ -4,6 +4,10 @@ var WORKER_URL="https://planer.p41286529.workers.dev";      // адрес Worker
 var MIN_READ=0.5;       // минимальная доля расчётного времени чтения перед тестом
 var XP_PER_CORRECT=6;   // XP за каждый правильный ответ
 var items=[], loaded=false, cur=null, pending=null, bottom=false, t0=0;
+// Предпросмотр открывает только явно указанную статью и не меняет прогресс/XP.
+var previewMatch=(location.search+location.hash).match(/[?&#]preview=([\w-]+)/);
+var previewId=previewMatch?previewMatch[1]:null;
+var previewMode=!!previewId;
 var page=document.createElement("div"); page.id="pageArt"; page.hidden=true;
 $("pageChal").parentNode.insertBefore(page,$("pageChal"));
 var btn=document.createElement("button"); btn.className="tab"; btn.id="tabArt"; btn.setAttribute("role","tab");
@@ -28,6 +32,7 @@ st.textContent+=".art-ph{min-height:56px;margin:10px 0 8px}.art-top{display:flex
 +".art-p span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:800}";
 st.textContent+=".art-fig{margin:16px 0;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--soft)}.art-fig img{max-width:100%;border-radius:8px;display:block;margin:0 auto}"
 +".art-fig figcaption{margin-bottom:8px}.art-fig small{display:block;color:var(--muted);margin-top:8px;font-size:.78rem}"
++".art-preview-banner{padding:10px 12px;margin:8px 0 12px;border:1px solid var(--accent);border-radius:10px;background:var(--soft);font-size:.88rem;line-height:1.45}"
 +".bc{display:grid;grid-template-columns:minmax(90px,36%) 1fr auto;gap:8px;align-items:center;margin:6px 0;font-size:.88rem}"
 +".bt{height:12px;background:var(--border);border-radius:6px;overflow:hidden}.bt i{display:block;height:100%;background:var(--accent);border-radius:6px}"
 +".fl{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.fs{padding:6px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:.88rem}.fa{color:var(--accent)}";
@@ -116,12 +121,19 @@ page.addEventListener("click",function(e){
 function openArt(id){
   fetchAll(function(){
     var a=items.filter(function(x){ return x.id===id; })[0];
-    if(!a||a.date>todayKey){ cur=null; return render(); }
+    if(!a){
+      cur=null;
+      if(previewMode&&id===previewId){ page.innerHTML='<div class="art-r"><button class="btn" id="artBack">‹ К списку</button><div class="card">Не удалось найти эту статью в манифестах. Проверь ID статьи и наличие её месяца в content/.</div></div>'; }
+      else render();
+      return;
+    }
+    if(a.date>todayKey&&!(previewMode&&id===previewId)){ cur=null; return render(); }
     cur=a; bottom=false; t0=Date.now();
+    var previewBanner=(previewMode&&id===previewId)?'<div class="art-preview-banner"><b>Предпросмотр статьи</b><br>Дата публикации: '+esc(fd(a.date))+'. Тест доступен сразу, XP не начисляются, прогресс и отметка о прочтении не сохраняются.</div>':'';
     page.innerHTML='<div class="art-r"><i id="artProbe" style="position:fixed;left:0;width:0;height:0;top:calc(var(--tg-safe-area-inset-top,env(safe-area-inset-top,0px)) + var(--tg-content-safe-area-inset-top,0px))"></i><div class="art-ph"><div class="art-top"><button class="art-b" id="artBack" aria-label="К списку">‹</button>'
       +'<div class="art-t"><small>'+esc((a.cat||"Статья").toUpperCase())+'</small><b>'+esc(a.title)+'</b></div>'
       +'<div class="art-p"><svg viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15.9155"/><circle class="fg" id="artRing" cx="18" cy="18" r="15.9155" transform="rotate(-90 18 18)"/></svg><span id="artPct">0%</span></div></div></div>'
-      +'<div class="gmuted">⏱ '+a.readMin+' мин чтения · до '+(a.maxXP||((a.xp||40)+(a.quiz.length*XP_PER_CORRECT)))+' XP</div><h1>'+esc(a.title)+'</h1><div id="artBody">Загрузка…</div></div>';
+      +(previewMode&&id===previewId?previewBanner:'<div class="gmuted">⏱ '+a.readMin+' мин чтения · до '+(a.maxXP||((a.xp||40)+(a.quiz.length*XP_PER_CORRECT)))+' XP</div>')+'<h1>'+esc(a.title)+'</h1><div id="artBody">Загрузка…</div></div>';
     window.scrollTo(0,0);
     fetch("content/"+a._m+"/"+a.file,{cache:"no-cache"}).then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(t){
       if(cur!==a) return;
@@ -138,6 +150,11 @@ function prog(){
 }
 window.addEventListener("scroll",prog,{passive:true}); window.addEventListener("resize",prog);
 function watch(a){
+  if(previewMode&&a.id===previewId){
+    bottom=true;
+    quiz(a);
+    return;
+  }
   var need=a.readMin*60*MIN_READ*1000;
   if("IntersectionObserver" in window) new IntersectionObserver(function(es,o){ if(es[0].isIntersecting){ bottom=true; o.disconnect(); } }).observe($("artEnd"));
   else bottom=true;
@@ -150,11 +167,12 @@ function watch(a){
   })();
 }
 function markRead(a){
+  if(previewMode) return;
   var tg=window.Telegram&&Telegram.WebApp; if(!WORKER_URL||!tg||!tg.initData) return;
   fetch(WORKER_URL+"/read",{method:"POST",headers:{"Content-Type":"application/json","X-Init-Data":tg.initData},body:JSON.stringify({id:a.id})}).catch(function(){});
 }
 function quiz(a){
-  var h='<h2>Проверь себя</h2><p class="gmuted">Ответь на все 10 вопросов. За чтение начисляется 40 XP, за каждый правильный ответ — ещё 6 XP. Максимум — 100 XP.</p>';
+  var h='<h2>Проверь себя</h2><p class="gmuted">'+((previewMode&&a.id===previewId)?'Тест открыт для проверки статьи. Ответы и результат не сохраняются, XP не начисляются.':'Ответь на все 10 вопросов. За чтение начисляется 40 XP, за каждый правильный ответ — ещё 6 XP. Максимум — 100 XP.')+'</p>';
   a.quiz.forEach(function(q,i){
     var ix=q.options.map(function(_,k){ return k; }).sort(function(){ return Math.random()-.5; });
     h+='<div class="art-q" data-i="'+i+'"><b>'+(i+1)+'. '+esc(q.q)+'</b>'+ix.map(function(k){
@@ -175,6 +193,10 @@ function grade(a){
   var maxXP=typeof a.maxXP==="number"?a.maxXP:(baseXP+n*perCorrect);
   // XP присуждаются после ответа на все вопросы: базовые за чтение + за правильные ответы.
   var total=Math.min(maxXP,baseXP+ok*perCorrect);
+  if(previewMode){
+    $("artRes").innerHTML="Результат проверки: "+ok+"/"+n+". Это предварительный просмотр: результат не сохранён, XP не начислены.";
+    return;
+  }
   var prev=A()[a.id], prevGain=prev?(+prev[1]||0):0, delta=Math.max(0,total-prevGain);
   if(delta>0){
     A()[a.id]=[ok,total]; save();
@@ -185,7 +207,9 @@ function grade(a){
     $("artRes").innerHTML="Результат: "+ok+"/"+n+". Лучший заработок за эту статью уже сохранён ("+prevGain+" XP); повторно XP не начисляются. Попробуй улучшить результат, чтобы получить разницу.";
   }
 }
-var m=(location.search+location.hash).match(/article=([\w-]+)/);
-if(m){ pending=m[1]; showTab("art"); } else fetchAll(dot);
+var m=(location.search+location.hash).match(/[?&#]article=([\w-]+)/);
+if(previewMode){ pending=previewId; showTab("art"); }
+else if(m){ pending=m[1]; showTab("art"); }
+else fetchAll(dot);
 window.Art={xp:xp};
 })();
