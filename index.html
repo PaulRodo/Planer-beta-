@@ -6,7 +6,7 @@
 /* Самообновление. Номер сборки ОДИН и тот же здесь и в version.json — при каждом релизе поднимай оба.
    Если на сайте сборка новее, страница перезагружается с ?v=N и обходит кэш Telegram.
    Проверка идёт при запуске и каждый раз, когда мини-апп снова открывают из свёрнутого состояния. */
-window.APP_BUILD=26;
+window.APP_BUILD=27;
 (function(){
   function check(){ try{
     fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -4328,6 +4328,258 @@ page.addEventListener("click",function(e){ if(e.target.closest("#artBack")){ rea
 var m=(location.search+location.hash).match(/article=([\w-]+)/);
 if(m){ pending=m[1]; showTab("art"); } else fetchAll(dot);
 window.Art={xp:xp};
+   /*
+ * PLANER — встроенный патч модуля статей
+ * ВСТАВИТЬ В index.html сразу после строки window.Art={xp:xp};
+ * и ПЕРЕД закрывающимся })(); текущего модуля статей.
+ * Не загружать этот файл в корень репозитория как отдельный JS.
+ */
+(function installPlanerArticleFix(){
+  "use strict";
+  if(window.__PLANER_ARTICLE_FIX_27__) return;
+  window.__PLANER_ARTICLE_FIX_27__=true;
+  window.APP_BUILD=27;
+
+  // Текущий сеанс предпросмотра. В нём ничего не записывается в прогресс или XP.
+  var curPreview=false;
+
+  // 1. Разрешаем изображения непосредственно с upload.wikimedia.org,
+  // но только HTTPS и только из /wikipedia/commons/.
+  WID.image=function(j){
+    var src=String(j.src||"").trim();
+    var isLocal=/^\.\/content\/2026-11\/assets\/[A-Za-z0-9._-]+\.(?:png|webp|jpe?g)$/i.test(src);
+    var isCommons=/^https:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\/[A-Za-z0-9_%_().-]+$/i.test(src);
+    var isUpload=false;
+    try{
+      var u=new URL(src);
+      isUpload=u.protocol==="https:" && u.hostname==="upload.wikimedia.org"
+        && /^\/wikipedia\/commons\//.test(u.pathname)
+        && /\.(?:png|jpe?g|svg|webp)$/i.test(u.pathname);
+    }catch(e){}
+    if(!isLocal&&!isCommons&&!isUpload){
+      return fig({title:j.title||"Иллюстрация",note:"Источник изображения не разрешён: используйте локальные assets-файлы или Wikimedia Commons."},"");
+    }
+    var alt=esc(j.alt||j.title||"Иллюстрация");
+    return fig({title:j.title||"",note:j.credit||j.note||""},
+      '<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(src)+'" alt="'+alt+'" style="display:block;width:100%;height:auto;max-height:440px;object-fit:contain;border-radius:10px;margin:0 auto">');
+  };
+
+  // Стиль отдельной кнопки предпросмотра у закрытых по дате статей.
+  var previewStyle=document.createElement("style");
+  previewStyle.textContent=
+    ".al-preview-wrap{display:flex;align-items:stretch;gap:8px;margin:0 0 14px}"+
+    ".al-preview-wrap>.al-i{flex:1;min-width:0;margin:0}"+
+    ".al-preview-btn{flex:none;align-self:center;border:1px solid var(--accent);background:var(--soft);color:var(--text);border-radius:10px;padding:9px 10px;font:inherit;font-size:.78rem;font-weight:700;white-space:nowrap}"+
+    ".al-preview-btn:active{transform:scale(.98)}";
+  document.head.appendChild(previewStyle);
+
+  // У заблокированной по дате карточки добавляем самостоятельную кнопку.
+  function attachPreviewButtons(){
+    if(!page||!items) return;
+    Array.prototype.forEach.call(page.querySelectorAll(".al-i.lk"),function(row){
+      if(row.dataset.previewWrapped==="1") return;
+      var titleNode=row.querySelector(".al-tt");
+      if(!titleNode) return;
+      var title=(titleNode.textContent||"").trim();
+      var article=items.filter(function(a){ return String(a.title||"").trim()===title; })[0];
+      if(!article) return;
+      row.dataset.previewWrapped="1";
+      var wrap=document.createElement("div");
+      wrap.className="al-preview-wrap";
+      var button=document.createElement("button");
+      button.type="button";
+      button.className="al-preview-btn";
+      button.dataset.previewId=article.id;
+      button.textContent="👁 Предпросмотр";
+      button.setAttribute("aria-label","Предпросмотр: "+article.title);
+      row.parentNode.insertBefore(wrap,row);
+      wrap.appendChild(row);
+      wrap.appendChild(button);
+    });
+    // В карточке показываем максимальную награду, а не только базовые 40 XP.
+    Array.prototype.forEach.call(page.querySelectorAll(".al-m"),function(el){
+      el.textContent=el.textContent.replace(/\+\s*40\s*XP/g,"до 100 XP");
+    });
+  }
+
+  var previewObserver=null;
+  if(typeof MutationObserver!=="undefined" && page){
+    previewObserver=new MutationObserver(attachPreviewButtons);
+    previewObserver.observe(page,{childList:true,subtree:true});
+  }
+
+  // Сохраняем исходный рендер списка, но не выходим из предпросмотра
+  // при повторном открытии вкладки «Статьи».
+  var renderOriginal=render;
+  render=function(){
+    if(cur && curPreview) return openArt(cur.id,true);
+    renderOriginal();
+    attachPreviewButtons();
+  };
+
+  // Перехватываем кнопки предпросмотра и переходы между статьями серии.
+  page.addEventListener("click",function(e){
+    var previewButton=e.target.closest?e.target.closest("[data-preview-id]"):null;
+    if(previewButton){
+      e.preventDefault(); e.stopPropagation();
+      if(e.stopImmediatePropagation) e.stopImmediatePropagation();
+      openArt(previewButton.dataset.previewId,true);
+      return;
+    }
+    var backButton=e.target.closest?e.target.closest("#artBack"):null;
+    if(backButton && curPreview){ curPreview=false; }
+    var seriesButton=e.target.closest?e.target.closest("[data-series-id]"):null;
+    if(seriesButton && curPreview){
+      e.preventDefault(); e.stopPropagation();
+      if(e.stopImmediatePropagation) e.stopImmediatePropagation();
+      openArt(seriesButton.dataset.seriesId,true);
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+  },true);
+
+  // Подавляем сохранение прогресса при просмотре будущей статьи.
+  var rememberOriginal=remember;
+  remember=function(id,value){
+    if(curPreview) return;
+    return rememberOriginal(id,value);
+  };
+  var markReadOriginal=markRead;
+  markRead=function(a){
+    if(curPreview) return;
+    return markReadOriginal(a);
+  };
+
+  // 2. Открываем будущие статьи внутри той же читалки.
+  openArt=function(id,isPreview){
+    isPreview=!!isPreview;
+    fetchAll(function(){
+      var a=items.filter(function(x){ return x.id===id; })[0];
+      if(!a || (a.date>todayKey && !isPreview)){
+        cur=null; curPreview=false; render(); return;
+      }
+      cur=a;
+      curPreview=isPreview;
+      bottom=false; t0=Date.now(); lastSaved=P()[a.id]||0; dirty=false;
+      var readLineNow=document.getElementById("artReadLine");
+      if(readLineNow) readLineNow.style.display="block";
+      page.innerHTML='<div class="art-r"><i id="artProbe" style="position:fixed;left:0;width:0;height:0;top:calc(env(safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px))"></i><div class="art-ph"><div class="art-top"><button class="art-b" id="artBack" aria-label="К списку">‹</button>'
+        +'<div class="art-t"><b>'+esc(a.title)+'</b></div>'
+        +'<div class="art-p"><svg viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15.9155"/><circle class="fg" id="artRing" cx="18" cy="18" r="15.9155" transform="rotate(-90 18 18)" style="stroke-dasharray:0 100"/></svg><span id="artPct">0%</span></div></div></div>'
+        +(isPreview?'<div style="padding:10px 12px;margin:8px 0 12px;border:1px solid var(--accent);border-radius:10px;background:var(--soft);font-size:.88rem"><b>👁 Режим предпросмотра.</b> Тест доступен для проверки; XP, прогресс и отметка о прочтении не сохраняются.</div>':'')
+        +'<div class="gmuted">⏱ '+a.readMin+' мин чтения · до '+(a.maxXP||100)+' XP</div><h1>'+esc(a.title)+'</h1>'
+        +'<div class="art-actions"><button data-art-action="speak">🔊 Слушать</button><button data-art-action="compare">⇄ Сравнить</button>'
+        +(isPreview?'':'<button class="primary" data-art-action="read" id="artReadToggle">✓ '+(isArticleRead(a)?"Прочитано":"Отметить прочитанной")+'</button>')
+        +'</div><div class="art-compare" id="artCompare" hidden></div><div id="artBody"><div class="art-loading"></div></div></div>';
+      window.scrollTo(0,0);
+      fetch("content/"+a._m+"/"+a.file,{cache:"no-cache"}).then(function(r){
+        if(!r.ok) throw new Error("article fetch failed");
+        return r.text();
+      }).then(function(t){
+        if(cur!==a) return;
+        currentArticleText=t;
+        $("artBody").innerHTML=md(t)+'<div id="artSeriesNav"></div><div id="artEnd"></div><div id="artQuiz"></div>';
+        renderArticleNavigator(a);
+        initArticleImages();
+        watch(a);
+        prog();
+        Array.prototype.forEach.call($("artBody").querySelectorAll("img"),function(img){
+          img.addEventListener("load",prog,{once:true});
+        });
+      }).catch(function(){ $("artBody").textContent="Не удалось загрузить статью."; });
+    });
+  };
+
+  // 3. Показываем именно текущую позицию прокрутки, а не старый максимум.
+  prog=function(){
+    var body=document.getElementById("artBody");
+    var end=document.getElementById("artEnd");
+    if(!body || !end || !cur || !document.getElementById("artPct")) return;
+    var start=body.getBoundingClientRect().top+window.pageYOffset;
+    var finish=end.getBoundingClientRect().top+window.pageYOffset;
+    var travel=Math.max(1,finish-start-window.innerHeight);
+    var value=Math.round(Math.max(0,Math.min(1,(window.pageYOffset-start)/travel))*100);
+    if(!curPreview && !A()[cur.id]) remember(cur.id,value);
+    $("artPct").textContent=value+"%";
+    $("artRing").style.strokeDasharray=value+" 100";
+    var line=document.getElementById("artReadLine");
+    if(line && line.firstElementChild) line.firstElementChild.style.width=value+"%";
+  };
+  window.addEventListener("scroll",prog,{passive:true});
+  window.addEventListener("resize",prog);
+
+  // Полностью прокрученная статья открывает тест; предпросмотр не вызывает Worker.
+  watch=function(a){
+    var startedAt=0, delay=10000;
+    var end=document.getElementById("artEnd");
+    if("IntersectionObserver" in window && end){
+      var observer=new IntersectionObserver(function(entries){
+        if(cur!==a || !entries[0].isIntersecting) return;
+        bottom=true; startedAt=Date.now(); observer.disconnect();
+        if(!curPreview && !A()[a.id]) remember(a.id,100);
+        prog();
+      });
+      observer.observe(end);
+    }else if(end){
+      var checkEnd=function(){
+        if(cur!==a || bottom || end.getBoundingClientRect().top>window.innerHeight) return;
+        bottom=true; startedAt=Date.now();
+        if(!curPreview && !A()[a.id]) remember(a.id,100);
+        prog();
+      };
+      window.addEventListener("scroll",checkEnd,{passive:true});
+      checkEnd();
+    }
+    (function tick(){
+      if(cur!==a || !$("artQuiz")) return;
+      var left=bottom?delay-(Date.now()-startedAt):delay;
+      if(bottom && left<=0){ quiz(a); if(!curPreview) markRead(a); return; }
+      $("artQuiz").innerHTML='<p class="gmuted">'+(bottom?"Тест откроется через "+Math.ceil(left/1000)+" с.":"Дочитай статью до конца, чтобы открыть тест.")+'</p>';
+      setTimeout(tick,500);
+    })();
+  };
+
+  // 4. Награда: 40 XP за прочтение + 6 XP за каждый правильный ответ.
+  // При повторном прохождении начисляется только разница до нового лучшего результата.
+  grade=function(a){
+    var n=a.quiz.length, correct=0;
+    var els=a.quiz.map(function(q,i){ return document.querySelector('.art-q[data-i="'+i+'"]'); });
+    if(els.some(function(el){ return !el || !el.querySelector("input:checked"); })){
+      $("artRes").textContent="Ответь на все вопросы."; return;
+    }
+    a.quiz.forEach(function(q,i){
+      var good=+els[i].querySelector("input:checked").value===q.correct;
+      if(good) correct++;
+      els[i].querySelector(".art-e").innerHTML=(good?"✅ ":"❌ ")+esc(q.explain);
+    });
+    var baseXP=typeof a.xp==="number"?a.xp:40;
+    var perCorrect=typeof a.quizCorrectXP==="number"?a.quizCorrectXP:6;
+    var maxXP=typeof a.maxXP==="number"?a.maxXP:100;
+    var total=Math.min(maxXP,baseXP+correct*perCorrect);
+    if(curPreview){
+      $("artRes").innerHTML="Результат предпросмотра: "+correct+"/"+n+". Награда составила бы "+total+"/"+maxXP+" XP, но ничего не сохранено.";
+      return;
+    }
+    var prev=A()[a.id], prevXP=prev?(+prev[1]||0):0;
+    var delta=Math.max(0,total-prevXP);
+    if(delta>0){
+      A()[a.id]=[correct,total];
+      P()[a.id]=100;
+      if(S.g.apl===a.id) S.g.apl="";
+      save();
+      try{ toast10("📖 +"+delta+" XP"); checkLevel(levelInfo()); if(window.renderGame) renderGame(); }catch(e){}
+      dot();
+      $("artRes").innerHTML="Результат: "+correct+"/"+n+". За прочтение: "+baseXP+" XP; за правильные ответы: "+(correct*perCorrect)+" XP. Всего: "+total+"/"+maxXP+" XP. "+(prevXP?"Дополнительно начислена разница: +"+delta+" XP.":"Начислено: +"+delta+" XP.");
+    }else{
+      $("artRes").innerHTML="Результат: "+correct+"/"+n+". Лучший заработок за эту статью уже сохранён ("+prevXP+" XP); повторно XP не начисляются.";
+    }
+  };
+
+  // Обновление списка после повторного рендера.
+  attachPreviewButtons();
+  window.Art=window.Art||{};
+  window.Art.previewEnabled=true;
+  window.Art.maxXP=100;
+})();
 })();
 
 /* ---------- BUILD 21: прогрессия, магазин, серии, секреты и события ---------- */
