@@ -1,11 +1,12 @@
-/* Статьи с тестами для планера. Подключение: <script src="articles.js"></script> перед </body> в index.html. */
+/* Planer Articles v8 — встроенный предпросмотр и прогресс чтения.
+   Этот файл подключается из index.html; не вставляйте его как отдельный snippet. */
 (function(){
 var WORKER_URL="https://planer.p41286529.workers.dev";      // адрес Worker, например https://planer.xxx.workers.dev (пусто = без синхронизации «прочитано»)
 var MIN_READ=0.5;       // минимальная доля расчётного времени чтения перед тестом
 var XP_PER_CORRECT=6;   // XP за каждый правильный ответ
 var items=[], loaded=false, cur=null, pending=null, bottom=false, t0=0;
-// Предпросмотр включается кнопкой внутри вкладки «Статьи», без URL-параметров.
-var previewEnabled=false, curPreview=false;
+// Предпросмотр запускается отдельной кнопкой в каждой карточке и не зависит от URL.
+var curPreview=false;
 var scrollHost=null, progressRO=null, progressFrame=0, readObserver=null;
 var page=document.createElement("div"); page.id="pageArt"; page.hidden=true;
 $("pageChal").parentNode.insertBefore(page,$("pageChal"));
@@ -103,9 +104,8 @@ function render(){
   if(cur) return openArt(cur.id,curPreview);
   fetchAll(function(){
     dot();
-    var h='<div class="art-list-tools"><div class="sub">За прочтение и завершение теста — 40 XP, плюс 6 XP за каждый правильный ответ. Максимум — 100 XP.</div>'
-      +'<button type="button" class="art-preview-toggle" id="artPreviewToggle">'+(previewEnabled?'Выключить предпросмотр':'Включить предпросмотр')+'</button></div>';
-    if(previewEnabled) h+='<div class="art-preview-banner"><b>Режим предпросмотра включён.</b><br>Можно открыть любую загруженную статью до даты публикации. Тест доступен, но ответы, прогресс и XP не сохраняются.</div>';
+    var h='<div class="art-list-tools"><div class="sub">За прочтение и завершение теста — 40 XP, плюс 6 XP за каждый правильный ответ. Максимум — 100 XP.</div></div>'
+      +'<div class="art-preview-banner"><b>Предпросмотр материалов</b><br>Кнопка «Предпросмотр» открывает статью и тест без сохранения ответов, прогресса и начисления XP.</div>';
     if(!items.length) h+='<div class="empty">Статей пока нет.</div>';
     items.forEach(function(a){
       var done=A()[a.id], lock=a.date>todayKey;
@@ -113,15 +113,14 @@ function render(){
         +(lock?'🔒 '+fd(a.date):done?'✓ '+done[0]+'/'+a.quiz.length:'≈ '+a.readMin+' мин')+'</span></div>'
         +'<div class="gmuted" style="margin-bottom:8px">'+(done?'Получено '+done[1]+' XP':(lock?'Публикация: ':'До ')+(a.maxXP||((a.xp||40)+(a.quiz.length*XP_PER_CORRECT)))+' XP')+'</div>'
         +(lock?'': '<button class="btn" data-id="'+esc(a.id)+'">'+(done?'Перечитать':'Читать')+'</button>')
-        +(previewEnabled?'<div class="art-preview-actions"><button type="button" class="btn" data-preview-id="'+esc(a.id)+'">Предпросмотр</button></div>':'')
+        +'<div class="art-preview-actions"><button type="button" class="btn" data-preview-id="'+esc(a.id)+'">Предпросмотр</button></div>'
         +'</section>';
     });
-    page.innerHTML=h+'<p class="gmuted" style="text-align:center;margin-top:14px">Читалка v7 · предпросмотр и точный индикатор чтения</p>';
+    page.innerHTML=h+'<p class="gmuted" style="text-align:center;margin-top:14px">Читалка v8 · предпросмотр и индикатор чтения</p>';
   });
 }
 page.addEventListener("click",function(e){
   var b=e.target.closest("button"); if(!b) return;
-  if(b.id==="artPreviewToggle"){ previewEnabled=!previewEnabled; render(); return; }
   if(b.dataset.previewId){ openArt(b.dataset.previewId,true); return; }
   if(b.dataset.id){ openArt(b.dataset.id,false); return; }
   if(b.id==="artBack"){ cur=null; curPreview=false; detachProgress(); render(); }
@@ -281,8 +280,7 @@ function grade(a){
     $("artRes").innerHTML="Результат: "+ok+"/"+n+". Лучший заработок за эту статью уже сохранён ("+prevGain+" XP); повторно XP не начисляются. Попробуй улучшить результат, чтобы получить разницу.";
   }
 }
-var m=(location.search+location.hash).match(/[?&#]article=([\w-]+)/);
-if(m){ pending=m[1]; showTab("art"); }
-else fetchAll(dot);
+// Нет автоматического открытия по URL: предпросмотр запускается только из интерфейса.
+fetchAll(dot);
 window.Art={xp:xp};
 })();
