@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<!-- Планер задач · сборка 26 -->
+<!-- Планер задач · сборка 28 -->
 <html lang="ru">
 <head>
 <script>
 /* Самообновление. Номер сборки ОДИН и тот же здесь и в version.json — при каждом релизе поднимай оба.
    Если на сайте сборка новее, страница перезагружается с ?v=N и обходит кэш Telegram.
    Проверка идёт при запуске и каждый раз, когда мини-апп снова открывают из свёрнутого состояния. */
-window.APP_BUILD=27;
+window.APP_BUILD=28;
 (function(){
   function check(){ try{
     fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -3906,7 +3906,7 @@ function wAge(j){
 }
 function wImage(j){
   var src=String(j.src||"").trim();
-  var isLocal=/^\.\/content\/2026-11\/assets\/[A-Za-z0-9._-]+\.(?:png|webp|jpe?g)$/i.test(src);
+  var isLocal=/^\.\/content\/\d{4}-\d{2}\/assets\/[A-Za-z0-9._-]+\.(?:png|webp|jpe?g)$/i.test(src);
   var isCommons=/^https:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\/[A-Za-z0-9_%_().-]+$/i.test(src);
   var isUpload=false;
   try{
@@ -3952,6 +3952,22 @@ function md(src){
     if((m=l.match(/^@@fold\s+(.*)$/))){ fa(); cs(); out.push('<details class="ac-fold" id="as'+(++hid)+'"><summary>'+inl(m[1])+'</summary><div class="ac-fb">'); sec="fold"; return; }
     if(/^@@end\s*$/.test(l)){ fa(); cs(); return; }
     if((m=l.match(/^@@(\w+)\s+(.*)$/))){ fa(); out.push(artWidget(m[1],m[2])); return; }
+    // PLANER_MARKDOWN_IMAGE_RENDER_FIX_V1
+    // Supports article-local images written as ![description](assets/file.png)
+    // and the escaped variant ![description]\(assets/file.png\).
+    if((m=l.match(/^!\[([^\]]*)\]\\?\(([^)]+)\\?\)$/))){
+      fa();
+      var rawSrc=m[2].trim().replace(/\\$/,""), resolvedSrc="";
+      if(/^(?:\.\/)?assets\/[A-Za-z0-9._-]+\.(?:png|webp|jpe?g)$/i.test(rawSrc)&&cur&&cur._m){
+        resolvedSrc="./content/"+cur._m+"/"+rawSrc.replace(/^\.\//,"");
+      }
+      if(resolvedSrc){
+        out.push(artWidget("image",JSON.stringify({src:resolvedSrc,title:m[1],alt:m[1]})));
+      }else{
+        out.push("<p>"+inl(l)+"</p>");
+      }
+      return;
+    }
     if((m=l.match(/^(#{2,3})\s+(.*)/))){
       fa(); var lv=m[1].length, tx=m[2];
       if(/^коротко(?![а-яёa-z])/i.test(tx)){ cs(); out.push('<section class="ac-brief"><h3>'+inl(tx)+'</h3>'); sec="brief"; return; }
