@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<!-- Планер задач · сборка 28 -->
+<!-- Планер задач · сборка 29 -->
 <html lang="ru">
 <head>
 <script>
 /* Самообновление. Номер сборки ОДИН и тот же здесь и в version.json — при каждом релизе поднимай оба.
    Если на сайте сборка новее, страница перезагружается с ?v=N и обходит кэш Telegram.
    Проверка идёт при запуске и каждый раз, когда мини-апп снова открывают из свёрнутого состояния. */
-window.APP_BUILD=28;
+window.APP_BUILD=29;
 (function(){
   function check(){ try{
     fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -5627,6 +5627,203 @@ function showMonthlySecret(){
 renderCh();renderDailyChains();renderChallengeAdvisor();renderPlrReminders();
 if($("pageDec")&&!$("pageDec").hidden){renderDecember();}
 
+
+
+/* ---------- BUILD 29: вкладка «Тренировки» ---------- */
+(function installTrainingTab(){
+  "use strict";
+  if(window.__PLANER_TRAINING_TAB__) return;
+  window.__PLANER_TRAINING_TAB__=true;
+
+  var TRAIN_KEY="planner:training:v1";
+  var DAY_NAMES=["Понедельник","Вторник","Среда","Четверг","Пятница","Суббота","Воскресенье"];
+  var DAY_SHORT=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
+  var templates=[
+    {id:"start",name:"Мягкий старт",tag:"Начальный уровень",minutes:10,goal:"Спокойно включить всё тело в движение",desc:"Короткий комплекс без оборудования. Начни с одного комфортного круга.",items:[
+      {id:"warmup",dose:"2–3 минуты",note:"Спокойная ходьба на месте, круги плечами и мягкие движения суставами"},
+      {id:"chair-squat",dose:"8–10 повторений",note:"Приседай неглубоко, направляя колени туда же, куда смотрят носки"},
+      {id:"wall-push",dose:"6–10 повторений",note:"Отжимания от стены: держи корпус ровно, не прогибай поясницу"},
+      {id:"bridge",dose:"8–12 повторений",note:"Поднимай таз плавно, не переразгибай поясницу"},
+      {id:"bird-dog",dose:"5–6 на каждую сторону",note:"На четвереньках вытягивай противоположные руку и ногу без раскачивания"}
+    ]},
+    {id:"whole",name:"Всё тело",tag:"Начальный · умеренный",minutes:15,goal:"Познакомиться с базовыми движениями для основных групп мышц",desc:"Выполняй без спешки. Если техника начинает теряться, уменьши повторения или остановись.",items:[
+      {id:"warmup",dose:"3 минуты",note:"Разогрейся спокойной ходьбой и динамичными движениями без рывков"},
+      {id:"chair-squat",dose:"8–12 повторений",note:"Контролируй движение; при необходимости используй устойчивый стул как ориентир"},
+      {id:"wall-push",dose:"8–10 повторений",note:"Выбери расстояние от стены, при котором сохраняется ровное положение тела"},
+      {id:"bridge",dose:"10–12 повторений",note:"Не выталкивай таз слишком высоко и не задерживай дыхание"},
+      {id:"dead-bug",dose:"5–6 на каждую сторону",note:"Лёжа на спине, медленно опускай противоположные руку и ногу, сохраняя комфортное положение поясницы"},
+      {id:"calf-raise",dose:"10–12 повторений",note:"Поднимайся на носки рядом с опорой, если нужен баланс"}
+    ]},
+    {id:"mobility",name:"Подвижность и восстановление",tag:"Лёгкий день",minutes:8,goal:"Мягко подвигаться в день отдыха или после долгого сидения",desc:"Это не силовая тренировка. Двигайся в приятной амплитуде, не тянись через боль.",items:[
+      {id:"cat-cow",dose:"6–8 циклов",note:"На четвереньках мягко округляй и выпрямляй спину, не запрокидывая голову"},
+      {id:"shoulder-circles",dose:"8–10 кругов",note:"Делай небольшие плавные круги плечами вперёд и назад"},
+      {id:"hip-hinge",dose:"8 повторений",note:"Отводи таз назад с ровной спиной, словно закрываешь дверь бёдрами"},
+      {id:"walk",dose:"2–3 минуты",note:"Заверши спокойной ходьбой по комнате"}
+    ]},
+    {id:"walk",name:"Прогулка",tag:"Улица · по сезону",minutes:20,goal:"Добавить умеренную активность на свежем воздухе",desc:"Иди в темпе, при котором можешь говорить полными предложениями. Маршрут и длительность выбирай по самочувствию и погоде.",items:[
+      {id:"walk",dose:"Около 20 минут",note:"Начни спокойно, затем иди чуть энергичнее и в конце замедлись. Можно сократить прогулку или разделить её на части"}
+    ]}
+  ];
+  var exercises=[
+    {id:"warmup",name:"Разминка и ходьба на месте",group:"Разминка",target:"Всё тело",desc:"Несколько минут спокойной ходьбы на месте, кругов плечами и мягких движений в суставах.",tip:"Начни медленно и постепенно увеличивай амплитуду. Разминка должна разогреть, а не утомить.",easy:"Уменьши темп и длительность."},
+    {id:"chair-squat",name:"Приседание к стулу",group:"Ноги",target:"Бёдра и ягодицы",desc:"Отведи таз назад и согни ноги, как будто собираешься сесть на устойчивый стул. Затем плавно выпрямись.",tip:"Стопы полностью стоят на полу, колени направлены примерно туда же, куда носки. Не стремись присесть как можно глубже.",easy:"Используй более высокий стул или делай неглубокое движение."},
+    {id:"wall-push",name:"Отжимание от стены",group:"Верх тела",target:"Грудь, плечи и руки",desc:"Поставь ладони на стену на уровне груди, отойди на удобное расстояние и плавно сгибай и выпрямляй руки.",tip:"Сохраняй тело ровным, не проваливай поясницу и не задерживай дыхание.",easy:"Подойди ближе к стене — так нагрузка станет легче."},
+    {id:"bridge",name:"Ягодичный мост",group:"Ноги и корпус",target:"Ягодицы и задняя поверхность бедра",desc:"Лёжа на спине с согнутыми ногами, плавно подними таз и так же спокойно опусти.",tip:"Не прогибай поясницу и не пытайся подняться выше комфортной точки.",easy:"Поднимай таз совсем невысоко или сделай меньше повторений."},
+    {id:"bird-dog",name:"Птица-собака",group:"Корпус",target:"Мышцы корпуса и координация",desc:"Стоя на четвереньках, вытягивай противоположные руку и ногу, затем меняй стороны.",tip:"Таз остаётся устойчивым; лучше вытянуть конечности невысоко, чем раскачивать корпус.",easy:"Поднимай только руку или только ногу."},
+    {id:"dead-bug",name:"Мёртвый жук",group:"Корпус",target:"Мышцы живота и координация",desc:"Лёжа на спине, согни ноги и поднимай руки. Медленно опускай противоположные руку и ногу, затем меняй сторону.",tip:"Двигайся плавно и в небольшой амплитуде. Не нужно силой прижимать поясницу к полу.",easy:"Двигай только ногами или только руками."},
+    {id:"calf-raise",name:"Подъём на носки",group:"Ноги",target:"Икроножные мышцы и голеностоп",desc:"Стоя рядом с устойчивой опорой, плавно поднимись на носки и опустись.",tip:"Не раскачивайся и не падай на пятки. Опора нужна только для равновесия.",easy:"Поднимайся не так высоко или выполняй сидя."},
+    {id:"cat-cow",name:"Кошка-корова",group:"Подвижность",target:"Подвижность позвоночника",desc:"На четвереньках мягко округляй спину, затем возвращайся к нейтральному положению и слегка раскрывай грудную клетку.",tip:"Движение плавное, без резких прогибов и запрокидывания головы.",easy:"Уменьши амплитуду или пропусти движение, если оно неприятно."},
+    {id:"shoulder-circles",name:"Круги плечами",group:"Подвижность",target:"Плечевой пояс",desc:"Медленно поднимай, отводи назад и опускай плечи, затем повтори в обратную сторону.",tip:"Не поднимай плечи через напряжение шеи.",easy:"Делай маленькие круги."},
+    {id:"hip-hinge",name:"Наклон с отведением таза",group:"Техника движения",target:"Тазобедренные суставы и задняя поверхность бедра",desc:"Слегка согни колени и отведи таз назад, сохраняя спину в удобном нейтральном положении.",tip:"Представь, что закрываешь дверцу шкафчика тазом. Не округляй спину ради большей глубины.",easy:"Сократи амплитуду и потренируй движение без веса."},
+    {id:"walk",name:"Ходьба",group:"Кардио и улица",target:"Общая выносливость",desc:"Начни с удобного темпа и при желании постепенно ускорься до умеренного.",tip:"Ориентир — возможность говорить во время движения. Время можно набрать несколькими короткими прогулками.",easy:"Выбери спокойный темп, короткий маршрут или ходьбу дома."}
+  ];
+  var groups=["Все","Разминка","Ноги","Верх тела","Корпус","Подвижность","Техника движения","Кардио и улица"];
+  var state=loadTrain();
+  var currentView="overview", filterGroup="Все", searchText="";
+  function obj(x){return x&&typeof x==="object"&&!Array.isArray(x)?x:{};}
+  function loadTrain(){
+    try{
+      var raw=JSON.parse(localStorage.getItem(TRAIN_KEY)||"null");
+      if(raw&&typeof raw==="object") return {plan:obj(raw.plan),sessions:Array.isArray(raw.sessions)?raw.sessions.slice(-200):[],active:raw.active&&typeof raw.active==="object"?raw.active:null};
+    }catch(e){}
+    return {plan:{},sessions:[],active:null};
+  }
+  function saveTrain(){
+    try{localStorage.setItem(TRAIN_KEY,JSON.stringify(state));return true;}
+    catch(e){try{if(typeof toast10==="function")toast10("Не удалось сохранить тренировку. Освободи место в памяти браузера и экспортируй историю.");}catch(_){}return false;}
+  }
+  function todayKey(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1<10?"0":"")+(d.getMonth()+1)+"-"+(d.getDate()<10?"0":"")+d.getDate();}
+  function dateFromKey(k){var p=String(k||"").split("-");return new Date(+p[0],(+p[1]||1)-1,+p[2]||1);}
+  function dateLabel(k){return dateFromKey(k).toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"});}
+  function dayIndex(d){return (d.getDay()+6)%7;}
+  function mondayOf(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-dayIndex(x));return x;}
+  function template(id){for(var i=0;i<templates.length;i++)if(templates[i].id===id)return templates[i];return null;}
+  function exercise(id){for(var i=0;i<exercises.length;i++)if(exercises[i].id===id)return exercises[i];return null;}
+  function sessionStats(){
+    var start=mondayOf(new Date()),end=new Date(start);end.setDate(end.getDate()+7);
+    var sk=state.sessions.filter(function(s){var d=dateFromKey(s.date);return d>=start&&d<end;});
+    return {count:sk.length,minutes:sk.reduce(function(n,s){return n+(+s.minutes||0);},0),days:Object.keys(sk.reduce(function(o,s){o[s.date]=1;return o;},{})).length};
+  }
+  var page=document.createElement("div");page.id="pageTrain";page.hidden=true;
+  page.innerHTML='<section class="tr-hero"><div class="tr-kicker">PLANER · ДВИЖЕНИЕ</div><h2>Тренируйся в своём ритме</h2><p>Домашние комплексы, прогулки и мягкое восстановление. Без спортзала, гонки за рекордами и обязательных тренировок через силу.</p><div class="tr-hero-foot"><span>🏠 Дома</span><span>🌿 На улице</span><span>🧘 Восстановление</span></div></section><div class="tr-metrics" id="trainMetrics"></div><div class="tr-subnav" role="tablist" aria-label="Разделы тренировок"><button type="button" data-tr-view="overview" class="on">Обзор</button><button type="button" data-tr-view="library">Упражнения</button><button type="button" data-tr-view="history">История</button></div><div id="trainContent"></div>';
+  var style=document.createElement("style");
+  style.textContent=
+    "#pageTrain{display:flex;flex-direction:column;gap:15px;animation:ux-page-in .35s ease both}"
+    +".tr-hero{position:relative;overflow:hidden;padding:clamp(22px,4vw,32px);border:1px solid color-mix(in srgb,#72b8a2 30%,var(--border));border-radius:24px;color:#f5fbf8;background:radial-gradient(ellipse at 90% 0%,rgba(143,220,192,.27),transparent 42%),radial-gradient(ellipse at 0% 100%,rgba(99,171,166,.18),transparent 50%),linear-gradient(135deg,#153f3d,#276c60 58%,#3b7c69);box-shadow:0 18px 48px rgba(21,69,60,.18)}"
+    +".tr-hero:after{content:'✦   ·   ◌   ·   ✧';position:absolute;right:20px;top:15px;color:rgba(255,255,255,.25);font-size:clamp(1.2rem,4vw,2rem);letter-spacing:.3em;pointer-events:none}"
+    +".tr-kicker{font-size:.68rem;letter-spacing:.16em;font-weight:850;color:#c9eee1}.tr-hero h2{position:relative;z-index:1;margin:13px 0 8px;color:#fff;font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.1;letter-spacing:-.045em}.tr-hero p{max-width:650px;margin:0;color:rgba(245,251,248,.82);font-size:.92rem;line-height:1.6}.tr-hero-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.tr-hero-foot span{padding:7px 10px;border:1px solid rgba(255,255,255,.18);border-radius:99px;background:rgba(255,255,255,.1);font-size:.76rem;font-weight:750}"
+    +".tr-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tr-metric{min-width:0;padding:13px 14px;border:1px solid var(--p-line,var(--border));border-radius:17px;background:var(--surface);box-shadow:var(--p-shadow,0 8px 20px rgba(20,30,60,.05))}.tr-metric b{display:block;font-size:1.45rem;font-weight:850;letter-spacing:-.04em}.tr-metric span{display:block;color:var(--muted);font-size:.75rem;line-height:1.35}"
+    +".tr-subnav{display:flex;gap:6px;padding:5px;border:1px solid var(--p-line,var(--border));border-radius:15px;background:color-mix(in srgb,var(--surface) 86%,var(--soft));overflow-x:auto}.tr-subnav button{flex:1;min-width:0;padding:9px 12px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-weight:750;white-space:nowrap}.tr-subnav button.on{background:var(--surface);color:var(--accent);box-shadow:0 3px 12px rgba(20,30,60,.08)}"
+    +".tr-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:14px;align-items:start}.tr-stack{display:flex;flex-direction:column;gap:14px;min-width:0}.tr-card{min-width:0;padding:17px;border:1px solid var(--p-line,var(--border));border-radius:20px;background:var(--surface);box-shadow:var(--p-shadow,0 8px 22px rgba(20,30,60,.05))}.tr-card h2{margin:0;font-size:1.05rem;letter-spacing:-.025em}.tr-muted{color:var(--muted);font-size:.82rem;line-height:1.5}.tr-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px;flex-wrap:wrap}.tr-day{display:grid;grid-template-columns:42px minmax(0,1fr) minmax(125px,.8fr);gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border)}.tr-day:last-child{border-bottom:0}.tr-day-num{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:var(--soft);font-size:.78rem;font-weight:850}.tr-day.today .tr-day-num{background:var(--accent);color:#fff}.tr-day strong{display:block;font-size:.86rem}.tr-day small{display:block;color:var(--muted);font-size:.7rem}.tr-day select{width:100%;min-width:0;font-size:.78rem;padding:7px 8px}.tr-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 13px;border:0;border-radius:11px;background:var(--accent);color:#fff;font:inherit;font-size:.82rem;font-weight:800;box-shadow:0 5px 13px color-mix(in srgb,var(--accent) 18%,transparent)}.tr-btn.secondary{background:var(--soft);color:var(--text);border:1px solid var(--border);box-shadow:none}.tr-btn.danger{background:var(--soft);color:#b64242;border:1px solid var(--border);box-shadow:none}.tr-btn:disabled{opacity:.5;cursor:not-allowed}.tr-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tr-template{padding:14px;border:1px solid var(--border);border-radius:16px;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 5%,var(--surface)),var(--surface));margin-top:9px}.tr-template:first-child{margin-top:0}.tr-template h3{margin:0;font-size:.94rem}.tr-tag{display:inline-block;margin:0 0 6px;padding:4px 8px;border-radius:99px;background:color-mix(in srgb,var(--ok) 11%,transparent);color:var(--ok);font-size:.67rem;font-weight:850}.tr-template p{margin:6px 0;color:var(--muted);font-size:.79rem;line-height:1.45}.tr-template details{margin-top:8px;font-size:.78rem}.tr-template summary{cursor:pointer;color:var(--accent);font-weight:750}.tr-template ul{margin:8px 0 0;padding-left:18px;list-style:disc}.tr-template li{margin:4px 0;color:var(--muted)}.tr-note{padding:12px 14px;border:1px solid color-mix(in srgb,var(--accent) 20%,var(--border));border-radius:14px;background:color-mix(in srgb,var(--accent) 5%,var(--surface));font-size:.79rem;line-height:1.55}.tr-season-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tr-season{padding:12px;border:1px solid var(--border);border-radius:14px;background:var(--soft)}.tr-season b{display:block;margin-bottom:4px;font-size:.84rem}.tr-season p{margin:0;color:var(--muted);font-size:.75rem;line-height:1.45}.tr-ex{padding:14px 0;border-bottom:1px solid var(--border)}.tr-ex:last-child{border-bottom:0}.tr-ex h3{margin:0 0 3px;font-size:.92rem}.tr-ex p{margin:5px 0;color:var(--muted);font-size:.79rem;line-height:1.5}.tr-chip{display:inline-block;padding:3px 7px;margin:3px 4px 0 0;border-radius:99px;background:var(--soft);color:var(--muted);font-size:.67rem}.tr-filters{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tr-filters button{padding:6px 10px;border:1px solid var(--border);border-radius:99px;background:var(--soft);font-size:.74rem}.tr-filters button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface));color:var(--accent);font-weight:800}.tr-search{width:100%;margin:2px 0 8px;padding:10px 12px;border:1px solid var(--border);border-radius:11px;background:var(--bg);color:var(--text);font:inherit}.tr-session-item{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}.tr-session-item:last-child{border-bottom:0}.tr-session-item b{display:block;font-size:.88rem}.tr-session-item small{display:block;margin-top:3px;color:var(--muted);font-size:.75rem}.tr-status{display:inline-block;margin-top:5px;padding:3px 7px;border-radius:99px;background:color-mix(in srgb,var(--ok) 12%,transparent);color:var(--ok);font-size:.67rem;font-weight:800}.tr-status.partial{background:color-mix(in srgb,var(--warn) 13%,transparent);color:var(--warn)}.tr-active{border:1px solid color-mix(in srgb,var(--accent) 28%,var(--border));background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 7%,var(--surface)),var(--surface))}.tr-check{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--border)}.tr-check:last-child{border-bottom:0}.tr-check input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--ok)}.tr-check label{flex:1;min-width:0;font-size:.86rem;font-weight:750}.tr-check small{display:block;margin-top:3px;color:var(--muted);font-size:.76rem;font-weight:400;line-height:1.45}.tr-progress{height:7px;margin:10px 0;border-radius:99px;overflow:hidden;background:var(--soft)}.tr-progress i{display:block;height:100%;background:var(--ok);transition:width .25s}.tr-empty{padding:18px;border:1px dashed var(--border);border-radius:14px;color:var(--muted);font-size:.84rem;line-height:1.5;text-align:center}.tr-field{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}.tr-field input{width:95px;padding:8px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text);font:inherit}@media(max-width:720px){.tr-layout{grid-template-columns:minmax(0,1fr)}.tr-day{grid-template-columns:38px minmax(0,1fr) minmax(110px,.9fr);gap:7px}.tr-metric{padding:11px}.tr-season-grid{grid-template-columns:minmax(0,1fr)}}@media(max-width:420px){.tr-day{grid-template-columns:34px minmax(0,1fr)}.tr-day select{grid-column:2;max-width:100%}.tr-metrics{gap:7px}.tr-metric b{font-size:1.2rem}.tr-subnav button{padding:8px 7px;font-size:.8rem}}";
+  document.head.appendChild(style);
+  var artPage=$("pageArt");
+  if(artPage&&artPage.parentNode)artPage.parentNode.insertBefore(page,artPage.nextSibling);
+  else $("pageChal").parentNode.insertBefore(page,$("pageChal"));
+  var tab=document.createElement("button");tab.type="button";tab.className="tab";tab.id="tabTrain";tab.setAttribute("role","tab");tab.setAttribute("aria-selected","false");tab.textContent="🏋️ Тренировки";
+  var artTab=$("tabArt");if(artTab&&artTab.parentNode)artTab.insertAdjacentElement("afterend",tab);else $("tabChal").insertAdjacentElement("afterend",tab);
+  TABS.train=["tabTrain","pageTrain"];
+  tab.addEventListener("click",function(){showTab("train");});
+
+  function renderMetrics(){
+    var s=sessionStats(),el=$("trainMetrics");
+    el.innerHTML='<div class="tr-metric"><b>'+s.count+'</b><span>занятий на этой неделе</span></div><div class="tr-metric"><b>'+s.minutes+'</b><span>минут движения</span></div><div class="tr-metric"><b>'+s.days+'</b><span>дней с активностью</span></div>';
+  }
+  function templateOptions(selected){return '<option value="">Без тренировки</option>'+templates.map(function(t){return '<option value="'+t.id+'" '+(selected===t.id?'selected':'')+'>'+esc(t.name)+' · '+t.minutes+' мин</option>';}).join("");}
+  function renderTemplateCard(t){
+    var list=t.items.map(function(it){var ex=exercise(it.id);return '<li><b>'+esc(ex?ex.name:it.id)+'</b> — '+esc(it.dose)+'</li>';}).join("");
+    return '<article class="tr-template"><span class="tr-tag">'+esc(t.tag)+' · '+t.minutes+' мин</span><h3>'+esc(t.name)+'</h3><p>'+esc(t.goal)+'. '+esc(t.desc)+'</p><details><summary>Состав комплекса</summary><ul>'+list+'</ul></details><div class="tr-actions"><button type="button" class="tr-btn" data-tr-start="'+t.id+'">Начать занятие</button><button type="button" class="tr-btn secondary" data-tr-plan-today="'+t.id+'">Поставить на сегодня</button></div></article>';
+  }
+  function renderOverview(){
+    var today=todayKey(),di=dayIndex(new Date()),planned=state.plan[String(di)]||"",pt=template(planned),todays=state.sessions.filter(function(s){return s.date===today;});
+    var h='<div class="tr-stack">';
+    h+='<div class="tr-layout"><section class="tr-card"><div class="tr-head"><div><h2>Сегодня · '+esc(dateLabel(today))+'</h2><div class="tr-muted">'+(pt?'В плане: '+esc(pt.name):'На сегодня пока нет запланированного комплекса')+'</div></div><span class="tr-chip">'+todays.length+' записей</span></div>';
+    if(todays.length)h+='<div class="tr-muted">Сегодня уже записано: '+todays.map(function(s){return esc(s.title);}).join(", ")+'. Хорошая работа — дополнительная нагрузка не обязательна.</div>';
+    if(pt)h+='<div class="tr-actions"><button type="button" class="tr-btn" data-tr-start="'+pt.id+'">Начать по плану</button><button type="button" class="tr-btn secondary" data-tr-view="history">История</button></div>';
+    else h+='<div class="tr-muted" style="margin-top:12px">Выбери один из коротких комплексов ниже или оставь день свободным.</div>'; 
+    h+='<div class="tr-muted" style="margin-top:10px">Можно перенести занятие, заменить его прогулкой или выбрать только лёгкую подвижность. План — ориентир, а не обязанность.</div></section>';
+    h+='<section class="tr-card"><div class="tr-head"><h2>План на неделю</h2><span class="tr-muted">Настраивается по дням</span></div>';
+    for(var i=0;i<7;i++){
+      var d=new Date(mondayOf(new Date()));d.setDate(d.getDate()+i);var keyi=String(i),sel=state.plan[keyi]||"",isToday=i===di;
+      h+='<div class="tr-day'+(isToday?' today':'')+'"><span class="tr-day-num">'+DAY_SHORT[i]+'</span><div><strong>'+DAY_NAMES[i]+'</strong><small>'+(isToday?'Сегодня':d.toLocaleDateString("ru-RU",{day:"numeric",month:"short"}))+'</small></div><select class="fld" data-tr-plan-day="'+keyi+'">'+templateOptions(sel)+'</select></div>';
+    }
+    h+='</section></div>';
+    h+='<div class="tr-layout"><section class="tr-card"><div class="tr-head"><h2>Готовые комплексы</h2><span class="tr-muted">Без оборудования</span></div>'+templates.map(renderTemplateCard).join("")+'</section>';
+    h+='<div class="tr-stack"><section class="tr-card"><div class="tr-head"><h2>По сезону</h2></div><div class="tr-season-grid"><div class="tr-season"><b>❄️ Зимой</b><p>Перед улицей разомнись в тепле, надень нескользящую обувь и несколько слоёв одежды. На гололёде лучше выбрать ходьбу в помещении.</p></div><div class="tr-season"><b>☀️ Летом</b><p>Выбирай тень и более прохладное время суток, бери воду и снижай темп в жару.</p></div></div></section>';
+    h+='<section class="tr-card"><div class="tr-head"><h2>Небольшие правила</h2></div><div class="tr-muted">• Начинай с разминки и спокойной нагрузки.<br>• Оставляй дни для отдыха и чередуй виды активности.<br>• Не задерживай дыхание и не выполняй движения через боль.<br>• При головокружении, резкой боли или необычном ухудшении самочувствия остановись.</div></section></div></div>';
+    h+='<div class="tr-note">Эта вкладка — практическая часть спортивного направления Planer. В статье №6 разберём технику, принципы составления недельного плана и сезонные варианты подробнее. После публикации добавим переходы из упражнений к нужным фрагментам статьи.</div>';
+    h+='</div>';
+    return h;
+  }
+  function renderLibrary(){
+    var visible=exercises.filter(function(e){return (filterGroup==="Все"||e.group===filterGroup)&&(!searchText||[e.name,e.group,e.target,e.desc].join(" ").toLowerCase().indexOf(searchText)>=0);});
+    var h='<section class="tr-card"><div class="tr-head"><div><h2>Библиотека движений</h2><div class="tr-muted">Сначала освой удобную технику, а затем постепенно добавляй объём.</div></div></div><input class="tr-search" id="trSearch" type="search" value="'+esc(searchText)+'" placeholder="Найти упражнение" aria-label="Поиск упражнений"><div class="tr-filters">'+groups.map(function(g){return '<button type="button" data-tr-filter="'+esc(g)+'" class="'+(filterGroup===g?'on':'')+'">'+esc(g)+'</button>';}).join("")+'</div>';
+    if(!visible.length)h+='<div class="tr-empty">Ничего не найдено. Попробуй другое название или категорию.</div>';
+    visible.forEach(function(e){h+='<article class="tr-ex"><h3>'+esc(e.name)+'</h3><span class="tr-chip">'+esc(e.group)+'</span><span class="tr-chip">'+esc(e.target)+'</span><p>'+esc(e.desc)+'</p><p><b>Техника:</b> '+esc(e.tip)+'</p><p><b>Упрощение:</b> '+esc(e.easy)+'</p></article>';});
+    h+='</section><div class="tr-note">Количество повторений в примерах — ориентир, а не норматив. Подбирай амплитуду и темп под себя; не нужно соревноваться с приложением или другими людьми.</div>';
+    return h;
+  }
+  function renderHistory(){
+    var list=state.sessions.slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date))||(+b.createdAt||0)-(+a.createdAt||0);});
+    var h='<section class="tr-card"><div class="tr-head"><div><h2>История занятий</h2><div class="tr-muted">Записи хранятся на этом устройстве отдельно от Telegram CloudStorage.</div></div><button type="button" class="tr-btn secondary" data-tr-export>Экспорт JSON</button></div>';
+    if(!list.length)h+='<div class="tr-empty">Здесь появятся занятия, которые ты сохранишь после выполнения комплекса. Можно начать с короткой прогулки или мягкого старта.</div>';
+    list.forEach(function(s){var done=+s.doneCount||0,total=+s.totalCount||0,full=s.status==="done";h+='<div class="tr-session-item"><div><b>'+esc(s.title||"Тренировка")+'</b><small>'+esc(dateLabel(s.date))+' · '+(+s.minutes||0)+' мин · '+done+'/'+total+' пунктов</small><span class="tr-status '+(full?'':'partial')+'">'+(full?'Завершено':'Частично выполнено')+'</span></div><button type="button" class="tr-btn danger" data-tr-delete="'+esc(s.id)+'" aria-label="Удалить запись">Удалить</button></div>';});
+    h+='</section><div class="tr-note">Экспорт создаёт резервную копию журнала в формате JSON. Файл можно сохранить отдельно; автоматически в облако эти записи пока не отправляются.</div>';
+    return h;
+  }
+  function renderActive(){
+    var a=state.active,t=template(a&&a.templateId);if(!a||!t){state.active=null;return renderOverview();}
+    var done=0,items=t.items.map(function(it,i){var ex=exercise(it.id),checked=!!(a.checks&&a.checks[String(i)]);if(checked)done++;return '<div class="tr-check"><input type="checkbox" id="trcheck'+i+'" data-tr-check="'+i+'" '+(checked?'checked':'')+'><label for="trcheck'+i+'">'+esc(ex?ex.name:it.id)+' · '+esc(it.dose)+'<small>'+esc(it.note)+'</small></label></div>';}).join("");
+    return '<section class="tr-card tr-active"><div class="tr-head"><div><span class="tr-tag">ТЕКУЩЕЕ ЗАНЯТИЕ</span><h2>'+esc(t.name)+'</h2><div class="tr-muted">'+esc(t.desc)+'</div></div><span class="tr-chip">'+done+' / '+t.items.length+'</span></div><div class="tr-progress"><i style="width:'+Math.round(done/t.items.length*100)+'%"></i></div>'+items+'<div class="tr-field"><label for="trActualMinutes">Сколько минут заняло занятие?</label><input id="trActualMinutes" type="number" min="1" max="180" step="1" value="'+(+a.minutes||t.minutes)+'"></div><div class="tr-actions"><button type="button" class="tr-btn" data-tr-finish>Сохранить результат</button><button type="button" class="tr-btn secondary" data-tr-cancel>Отменить занятие</button></div><p class="tr-muted" style="margin:12px 0 0">Можно закончить раньше и сохранить частичный результат. Не нужно выполнять все пункты любой ценой.</p></section>';
+  }
+  function render(){
+    renderMetrics();
+    var sub=page.querySelectorAll("[data-tr-view]");sub.forEach(function(b){b.classList.toggle("on",b.dataset.trView===currentView);});
+    var box=$("trainContent");
+    if(state.active)box.innerHTML=renderActive();
+    else if(currentView==="library")box.innerHTML=renderLibrary();
+    else if(currentView==="history")box.innerHTML=renderHistory();
+    else box.innerHTML=renderOverview();
+  }
+  function setPlan(day,id){if(id)state.plan[day]=id;else delete state.plan[day];saveTrain();render();}
+  function startWorkout(id){var t=template(id);if(!t)return;if(state.active&&!confirm("Текущее занятие ещё не сохранено. Заменить его новым?"))return;state.active={templateId:id,date:todayKey(),startedAt:Date.now(),minutes:t.minutes,checks:{}};saveTrain();render();window.scrollTo({top:0,behavior:"smooth"});}
+  function finishWorkout(){
+    var a=state.active,t=template(a&&a.templateId);if(!a||!t)return;
+    var done=Object.keys(a.checks||{}).filter(function(k){return a.checks[k];}).length;
+    var input=$("trActualMinutes"),minutes=Math.max(1,Math.min(180,Math.round(+(input&&input.value)||t.minutes)));
+    state.sessions.push({id:uid(),date:a.date||todayKey(),createdAt:Date.now(),templateId:t.id,title:t.name,minutes:minutes,doneCount:done,totalCount:t.items.length,status:done===t.items.length?"done":"partial"});
+    state.sessions=state.sessions.slice(-200);state.active=null;saveTrain();currentView="history";render();
+    try{if(typeof toast10==="function")toast10(done===t.items.length?"Тренировка сохранена. Отличная работа!":"Результат сохранён — частичный прогресс тоже считается.");}catch(_){}
+  }
+  function exportHistory(){
+    var payload={app:"Planer training log",version:1,exportedAt:new Date().toISOString(),plan:state.plan,sessions:state.sessions};
+    var blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="planer-training-"+todayKey()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1200);
+  }
+  page.addEventListener("click",function(e){
+    var v=e.target.closest("[data-tr-view]");if(v){currentView=v.dataset.trView;render();return;}
+    var st=e.target.closest("[data-tr-start]");if(st){startWorkout(st.dataset.trStart);return;}
+    var pt=e.target.closest("[data-tr-plan-today]");if(pt){setPlan(String(dayIndex(new Date())),pt.dataset.trPlanToday);try{toast10("Комплекс добавлен в план на сегодня.");}catch(_){}return;}
+    var f=e.target.closest("[data-tr-filter]");if(f){filterGroup=f.dataset.trFilter;render();return;}
+    if(e.target.closest("[data-tr-finish]")){finishWorkout();return;}
+    if(e.target.closest("[data-tr-cancel]")){if(confirm("Отменить текущее занятие? Отметки не сохранятся.")){state.active=null;saveTrain();render();}return;}
+    if(e.target.closest("[data-tr-export]")){exportHistory();return;}
+    var del=e.target.closest("[data-tr-delete]");if(del){if(confirm("Удалить эту запись из истории?")){state.sessions=state.sessions.filter(function(s){return s.id!==del.dataset.trDelete;});saveTrain();render();}return;}
+  });
+  page.addEventListener("change",function(e){
+    var p=e.target.closest("[data-tr-plan-day]");if(p){setPlan(p.dataset.trPlanDay,p.value);return;}
+    var c=e.target.closest("[data-tr-check]");if(c&&state.active){
+      state.active.checks=state.active.checks||{};state.active.checks[c.dataset.trCheck]=c.checked;saveTrain();
+      var t=template(state.active.templateId),done=Object.keys(state.active.checks).filter(function(k){return state.active.checks[k];}).length;
+      var chip=page.querySelector(".tr-active .tr-head .tr-chip"),bar=page.querySelector(".tr-active .tr-progress i");
+      if(chip&&t)chip.textContent=done+" / "+t.items.length;
+      if(bar&&t)bar.style.width=Math.round(done/t.items.length*100)+"%";
+    }
+  });
+  page.addEventListener("input",function(e){
+    if(e.target.id==="trActualMinutes"&&state.active){state.active.minutes=Math.max(1,Math.min(180,Math.round(+e.target.value||1)));saveTrain();return;}
+    if(e.target.id==="trSearch"){searchText=e.target.value.toLowerCase();var pos=e.target.selectionStart;render();var n=$("trSearch");if(n){n.focus();try{n.setSelectionRange(pos,pos);}catch(_){}}}
+  });
+  render();
+})();
 
 })();
 </script>
