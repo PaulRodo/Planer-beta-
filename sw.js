@@ -1,5 +1,5 @@
-/* Planer offline shell cache · build 30 */
-const CACHE_NAME = "planer-shell-v30";
+/* Planer offline shell cache · build 31 */
+const CACHE_NAME = "planer-shell-v31";
 const SHELL_FILES = ["./", "./index.html", "./version.json"];
 
 self.addEventListener("install", (event) => {
