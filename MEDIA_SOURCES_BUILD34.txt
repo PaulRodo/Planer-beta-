@@ -1,0 +1,64 @@
+PLANER · BUILD 34 — ИСТОЧНИКИ И ЛИЦЕНЗИИ МЕДИА
+
+1. ФОТОГРАФИИ УПРАЖНЕНИЙ
+
+Каталог: Free Exercise DB / yuhonas/free-exercise-db
+Репозиторий: https://github.com/yuhonas/free-exercise-db
+README и способ прямого доступа к изображениям: https://github.com/yuhonas/free-exercise-db#how-do-i-use-them
+Формат прямого URL:
+https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/<Exercise_Name>/<0-or-1>.jpg
+
+Атрибуция фотографий в карточках: Everkinetic via Free Exercise DB.
+Для фотографий использована CC BY-SA 4.0 как более строгая отдельная атрибуция изображения, указанная в публичной странице media licences SSF WORKOUTS:
+https://ssfworkout.com/en/legal/licenses
+Текст лицензии: https://creativecommons.org/licenses/by-sa/4.0/
+
+Примечание о лицензиях: README Free Exercise DB описывает сам набор данных как Unlicense, но страница media licences SSF WORKOUTS отдельно указывает для фотографий упражнений происхождение от Everkinetic и CC BY-SA 4.0. Поэтому Planer сохраняет более подробную атрибуцию фотографий Everkinetic и ссылку CC BY-SA 4.0. Текстовые описания упражнений каталога и сами фотографии следует различать.
+
+Изображения не скачиваются в репозиторий Planer. Карточки формируют прямые ссылки на два исходных кадра 0.jpg и 1.jpg и загружают их через loading="lazy". В карточках используется object-fit: contain, поэтому фотография не обрезается намеренно. Кадры организованы рядом в одном блоке «Исходное положение / Движение».
+
+Используемые папки изображений:
+- Arm_Circles
+- Bodyweight_Squat
+- Incline_Push-Up
+- Butt_Lift_Bridge
+- Dead_Bug
+- Standing_Calf_Raises
+- Cat_Stretch
+- Trail_Running_Walking
+- Upper_Back_Stretch
+- Side_Bridge
+- Childs_Pose
+- Bodyweight_Walking_Lunge
+- Side_Leg_Raises
+- Pushups
+- Plank
+- Walking_Treadmill
+- Standing_Hip_Circles
+- Ankle_Circles
+- Single_Leg_Glute_Bridge
+- Leg-Up_Hamstring_Stretch
+- Kneeling_Hip_Flexor
+- Calf_Stretch_Hands_Against_Wall
+- Dynamic_Chest_Stretch
+- Step-up_with_Knee_Raise
+- Standing_Toe_Touches
+- Shoulder_Stretch
+
+Некоторые фотографии показывают родственное базовое движение: например, общий выпад вместо поддерживаемого бокового выпада, базовую позу ребёнка вместо бокового вытяжения или обычное приседание вместо приседания с паузой. Такие карточки явно помечают это в подписи. В подобных случаях русская пошаговая инструкция важнее фотографии.
+
+2. ОТДЕЛЬНАЯ ФОТОГРАФИЯ «ПТИЦА-СОБАКА»
+
+Файл: Bird_dog_exercise.jpg
+Страница: https://commons.wikimedia.org/wiki/File:Bird_dog_exercise.jpg
+Автор/источник, указанный в карточке: PTPioneer
+Лицензия: CC BY 2.0
+Текст лицензии: https://creativecommons.org/licenses/by/2.0/
+
+3. АНАТОМИЧЕСКАЯ КАРТА
+
+assets/training/body-front.webp и assets/training/body-back.webp — изображения проекта Planer, созданные для интерфейса анатомической карты. Это иллюстративная карта групп мышц, а не медицинская визуализация и не точное измерение нагрузки.
+
+4. ИЗМЕНЕНИЯ
+
+Оригинальные JPG-файлы из Free Exercise DB используются по прямым ссылкам без локального изменения файлов. В Planer добавлены русские подписи, объединение пар кадров, оформление рамок и резервная схема на случай недоступности внешнего изображения.
