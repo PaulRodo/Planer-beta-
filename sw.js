@@ -1,6 +1,12 @@
-/* Planer offline shell cache · build 31 */
-const CACHE_NAME = "planer-shell-v31";
-const SHELL_FILES = ["./", "./index.html", "./version.json"];
+/* Planer offline shell cache · build 32 */
+const CACHE_NAME = "planer-shell-v32";
+const SHELL_FILES = [
+  "./",
+  "./index.html",
+  "./version.json",
+  "./assets/training/body-front.webp",
+  "./assets/training/body-back.webp"
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
