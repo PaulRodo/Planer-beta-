@@ -1,5 +1,5 @@
-/* Planer offline shell cache · build 32 */
-const CACHE_NAME = "planer-shell-v32";
+/* Planer offline shell cache · build 33 */
+const CACHE_NAME = "planer-shell-v33";
 const SHELL_FILES = [
   "./",
   "./index.html",

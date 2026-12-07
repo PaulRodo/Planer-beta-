@@ -1,0 +1,44 @@
+PLANER · BUILD 33 — ИСТОЧНИКИ ИЗОБРАЖЕНИЙ
+
+Фотографии упражнений подключаются напрямую с GitHub (raw.githubusercontent.com) по мере прокрутки. Они не включаются в локальное хранилище Planer и не добавляются в Service Worker cache. Для второй фазы движения используется второй JPG, который загружается лениво только при раскрытии инструкции.
+
+Основной каталог: Free Exercise DB / yuhonas/free-exercise-db
+Репозиторий: https://github.com/yuhonas/free-exercise-db
+Путь к изображениям: https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/<Exercise_Name>/<0-or-1>.jpg
+README описывает способ прямой загрузки с raw.githubusercontent.com.
+
+Атрибуция фотоматериалов: Everkinetic via Free Exercise DB. Для набора фотографий указывается Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0); при повторном распространении или адаптации сохраняйте ссылку на автора и лицензию. Репозиторий Free Exercise DB отдельно помечает состав каталога как Unlicense; в Planer в качестве более строгой практики для фотографий сохранена атрибуция CC BY-SA 4.0 по опубликованной странице media licences SSF Workouts.
+Лицензия: https://creativecommons.org/licenses/by-sa/4.0/
+Источник/авторский каталог: https://github.com/yuhonas/free-exercise-db
+
+Используемые коллекции изображений (для каждого упражнения — кадры 0.jpg и 1.jpg):
+- Bodyweight_Squat — приседание к стулу, широкое приседание, наклон с отведением таза и удержание у стены (для последних трёх подписано, что это ориентир, а не точная копия движения).
+- Incline_Push-Up — отжимание от стены и от устойчивой опоры.
+- Butt_Lift_Bridge — ягодичный мост.
+- Dead_Bug — мёртвый жук и близкий пример положения корпуса лёжа для скольжения пяткой.
+- Standing_Calf_Raises — подъём на носки.
+- Cat_Stretch — кошка-корова.
+- Arm_Circles — круги плечами и пример разминки.
+- Trail_Running_Walking / Walking_Treadmill — ходьба и марш на месте.
+- Upper_Back_Stretch — упражнения для верхней части спины, скольжение руками по стене и сведение лопаток (похожие по области работы, но не буквальная демонстрация движения).
+- Side_Bridge — боковая опора; для варианта с коленями см. русскую инструкцию.
+- Childs_Pose — поза ребёнка и мягкое завершение занятия.
+- Bodyweight_Walking_Lunge — выпады; для бокового/поддерживаемого варианта следуй отдельной инструкции.
+- Side_Leg_Raises — подъём ноги лёжа на боку и ориентир для отведения ноги стоя.
+- Plank — планка на предплечьях.
+- Pushups — отжимания от пола и вариант с колен.
+- Standing_Hip_Circles — близкая демонстрация движения в стойке для шага в сторону.
+- Ankle_Circles — подвижность голеностопа.
+- Single_Leg_Glute_Bridge — ягодичный мост на одной ноге.
+- Leg-Up_Hamstring_Stretch — растяжка задней поверхности бедра лёжа.
+- Kneeling_Hip_Flexor — растяжка сгибателей бедра с колена.
+- Calf_Stretch_Hands_Against_Wall — растяжка икр у стены.
+- Dynamic_Chest_Stretch — раскрытие грудной клетки.
+
+Отдельное изображение для «Птица-собака»: PTPioneer, Wikimedia Commons, CC BY 2.0.
+Файл: https://commons.wikimedia.org/wiki/File:Bird_dog_exercise.jpg
+Лицензия: https://creativecommons.org/licenses/by/2.0/
+
+Встроенные анатомические изображения body-front.webp и body-back.webp — собственные иллюстрации проекта Planer; остаются в assets/training/.
+
+Примечание: некоторые фотографии из открытого каталога показывают близкий вариант, а не точную модификацию упражнения (например, отжимание с колен или вариант у стены). В карточках это отмечено подписью. Текстовая инструкция и безопасная модификация остаются главным ориентиром.
